@@ -90,7 +90,10 @@ def met_busca(termos: str, grego: bool = False, n: int = 8):
             f"&hasImages=true&isPublicDomain=true{dep}&limit={n}&offset=0")
     out = []
     for oid in (r.get("objectIDs") or [])[:n]:
-        o = get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{oid}")
+        try:
+            o = get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{oid}", tentativas=1)
+        except SystemExit:                      # objeto retirado do acervo (404): pula
+            continue
         out.append((oid, o.get("title", ""), o.get("objectDate", ""), o.get("department", ""),
                     o.get("primaryImageSmall") or o.get("primaryImage")))
     return out
