@@ -7,6 +7,13 @@ Duas fontes, as que o curso usa:
   python3 tools/foto.py commons "Colosseo 2020.jpg" coliseu
       — Wikimedia Commons, só licenças CC0, CC BY e CC BY-SA, com o autor.
 
+  python3 tools/foto.py met-busca "donkey" [grego]
+      — lista candidatos do Met (domínio público, com foto); `grego` limita ao departamento de
+        arte grega e romana. Não baixa nada;
+  python3 tools/foto.py met-folha "donkey" "wine jar" ...
+      — monta uma folha de contato (scratchpad/folha.png) com os 8 primeiros candidatos de cada
+        busca, numerados, para escolher a imagem de cada palavra de uma vez.
+
 A imagem é reduzida a 960 px de largura (JPEG). A saída é o JSON da entrada; `alt` e
 `expl` ficam vazios de propósito, para o `validate.py` reprovar até alguém escrever o que
 a foto mostra e por que ela está ali. O crédito já vem preenchido.
@@ -75,7 +82,51 @@ def commons(titulo: str, chave: str) -> dict:
             "page": "https://commons.wikimedia.org/wiki/" + nome.replace(" ", "_")}
 
 
+def met_busca(termos: str, grego: bool = False, n: int = 8):
+    """Candidatos do Met (API v1.1): [(id, título, data, departamento, url_miniatura)]."""
+    q = urllib.parse.quote(termos)
+    dep = "&departmentId=13" if grego else ""
+    r = get(f"https://collectionapi.metmuseum.org/public/collection/v1.1/search?q={q}"
+            f"&hasImages=true&isPublicDomain=true{dep}&limit={n}&offset=0")
+    out = []
+    for oid in (r.get("objectIDs") or [])[:n]:
+        o = get(f"https://collectionapi.metmuseum.org/public/collection/v1/objects/{oid}")
+        out.append((oid, o.get("title", ""), o.get("objectDate", ""), o.get("department", ""),
+                    o.get("primaryImageSmall") or o.get("primaryImage")))
+    return out
+
+
+def met_folha(buscas: list, destino: pathlib.Path):
+    """Uma linha por busca, até 8 miniaturas numeradas; imprime os ids de cada coluna."""
+    from PIL import Image, ImageDraw
+    L, A = 150, 150
+    folha = Image.new("RGB", (L * 8, (A + 14) * len(buscas)), "white")
+    d = ImageDraw.Draw(folha)
+    for li, b in enumerate(buscas):
+        grego = b.startswith("grego:")
+        termos = b.removeprefix("grego:")
+        cands = met_busca(termos, grego)
+        print(f"[{li}] {b}")
+        for ci, (oid, tit, dt_, dep, url) in enumerate(cands):
+            print(f"   {ci}: {oid} | {tit[:60]} | {dt_} | {dep}")
+            if not url:
+                continue
+            im = Image.open(__import__("io").BytesIO(get(url, bruto=True))).convert("RGB")
+            im.thumbnail((L, A))
+            folha.paste(im, (ci * L, li * (A + 14) + 14))
+            d.text((ci * L + 3, li * (A + 14) + 1), f"{li}.{ci}", fill="black")
+    folha.save(destino)
+    print("folha:", destino)
+
+
 def main() -> int:
+    if len(sys.argv) >= 3 and sys.argv[1] == "met-busca":
+        for c in met_busca(sys.argv[2], len(sys.argv) > 3 and sys.argv[3] == "grego"):
+            print(" | ".join(str(x) for x in c[:4]))
+        return 0
+    if len(sys.argv) >= 3 and sys.argv[1] == "met-folha":
+        met_folha(sys.argv[2:], pathlib.Path(__import__("os").environ.get("FOLHA", "folha.png")))
+        return 0
     if len(sys.argv) != 4 or sys.argv[1] not in ("met", "commons"):
         print(__doc__)
         return 2

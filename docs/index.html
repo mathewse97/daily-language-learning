@@ -199,6 +199,10 @@
   .il.step-none .w:not(.known) .tr,
   .il.step-none .w:not(.known) .pt{visibility:hidden}
   .br{flex-basis:100%;height:0;margin:0}
+  /* tradução corrida da frase, no lugar da glosa palavra a palavra (a glosa de cada palavra vem ao toque) */
+  .il.has-spt .w .pt{display:none}
+  .il .spt{flex-basis:100%;font-size:13.5px;line-height:1.45;color:var(--ink-soft);font-style:italic}
+  .il.step-none .spt{visibility:hidden}
 
   .foot{border-top:1px solid var(--rule);margin-top:26px;padding-top:14px;font-size:12.5px;color:var(--ink-faint);display:flex;flex-direction:column;gap:.5em}
   .err{border:1px solid var(--flag);border-radius:6px;padding:14px 16px;color:var(--flag);font-family:var(--mono);font-size:12px;white-space:pre-wrap}
@@ -4864,11 +4868,12 @@ nav.days{position:static;top:auto}
     }).join("") + '</' + tag + '>';
   }
 
-  function interlinear(sentences, upTo, from) {
+  function interlinear(sentences, upTo, from, pts) {
     var out = [];
     for (var s = 0; s < upTo && s < sentences.length; s++) {
       if (s) out.push('<span class="br"></span>');
       out.push('<button class="sp" type="button" data-s="' + s + '" aria-label="Ouvir a frase">▶</button>');
+      if (pts && pts[s]) out.push('<span class="spt">' + esc(pts[s]) + '</span>');
       var isNew = s >= from;
       sentences[s].forEach(function (w, wi) {
         var cls = "w";
@@ -4880,7 +4885,7 @@ nav.days{position:static;top:auto}
           '<span class="tr">' + esc(w[2]) + '</span></span>');
       });
     }
-    return '<p class="il" data-n="' + Math.min(upTo, sentences.length) + '">' + out.join("") + '</p>';
+    return '<p class="il' + (pts && pts.length ? " has-spt" : "") + '" data-n="' + Math.min(upTo, sentences.length) + '">' + out.join("") + '</p>';
   }
 
   function recall(r, title) {
@@ -4995,9 +5000,9 @@ nav.days{position:static;top:auto}
     if (has(c.fix)) h.push('<div class="fix"><p class="sect">Correções do mês</p>' + list("ul", c.fix) + '</div>');
     if (has(c.setting)) h.push('<p class="setting">' + rich(c.setting) + '</p>');
     h.push(recall(c.recall, "Ἀνάμνησις"));
-    h.push(interlinear(g.sentences, c.upTo, c.__from));
+    h.push(interlinear(g.sentences, c.upTo, c.__from, g.pt));
     h.push(vizBlocks(c));
-    if (has(c.pt)) h.push(details("Em português corrido", '<p class="muted">' + rich(c.pt) + '</p>'));
+    if (has(c.pt) && !has(g.pt)) h.push(details("Em português corrido", '<p class="muted">' + rich(c.pt) + '</p>'));
     if (has(c.form)) h.push('<p class="form"><b>Forma.</b> ' + rich(c.form) + '</p>');
     if (has(c.sound)) h.push('<p class="sound"><b>Som do dia.</b> ' + rich(c.sound) + '</p>');
     if (has(c.curio)) h.push('<p class="curio"><b>Curiosidade.</b> ' + rich(c.curio) + '</p>');
@@ -5532,11 +5537,11 @@ nav.days{position:static;top:auto}
 
     // teste de sábado
     var sat = document.querySelector('section.day[data-d="6"]');
-    if (sat && week.phase === 1) {
+    if (sat) {
       var box = document.createElement("article");
       box.className = "card";
-      box.innerHTML = '<header><span class="b tag">Teste do portão</span><span class="min">~2 min</span></header>' +
-        '<p class="muted">Esconda a glosa e a transliteração (botão abaixo do texto de grego). Leia as 13 frases e conte quantas entendeu.</p>' +
+      box.innerHTML = '<header><span class="b tag">Teste das 13 frases</span><span class="min">~2 min</span></header>' +
+        '<p class="muted">Esconda a tradução e a transliteração (toque no texto de grego). Leia as 13 frases e conte quantas entendeu.</p>' +
         '<div class="stepper"><button type="button" data-s="-1">−</button><output id="frases"></output><button type="button" data-s="1">+</button></div>' +
         '<p class="small" id="frasesMsg"></p>';
       sat.insertBefore(box, sat.children[1] || null);

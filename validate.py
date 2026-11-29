@@ -263,6 +263,10 @@ def validar_midia(d: dict) -> None:
                 if glosa is None and _norm_forma(grego) not in glos:
                     erro(f"week.json · frase {i}: {grego!r} está sem apoio e não tem "
                          f"entrada em greek.glossary — o card ao toque ficaria vazio")
+    pts = g.get("pt")
+    if pts is not None:
+        if not (isinstance(pts, list) and len(pts) == len(frases) and all(isinstance(x, str) and x.strip() for x in pts)):
+            erro(f"week.json · greek.pt: esperado uma tradução corrida por frase ({len(frases)}), em lista")
     au = (d.get("audio") or {}).get("greek")
     if au:
         exige_audio(au.get("file", ""), "audio.greek")

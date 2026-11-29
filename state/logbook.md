@@ -74,6 +74,12 @@ agendada anterior e não se aplicam mais; ver "Pendências registradas")
 
 ## Pendências registradas
 
+**29/11 · divergência relatada, não corrigida (invariante 6): `RULES.md` 17 ficou desatualizada.** A página
+passou a mostrar, acima de cada frase grega, a tradução corrida dela (`greek.pt`), e a glosa de cada palavra
+vem só ao toque; a invariante 17 ainda diz que a glosa palavra a palavra fica acima de cada palavra e que há
+um controle "Em português corrido" no fim. Pedido de Mathews em conversa (29/11); reescrever a invariante é
+decisão dele. Também em `RULES.md`: dizer que toda palavra representável por imagem leva foto ao toque.
+
 **24/11 · vozes dos diálogos, decisão de Mathews:** nada de par masculino e feminino; só vozes masculinas,
 diferentes entre si. Inglês: `am_michael` e `am_adam`. Italiano: `im_nicola` (única voz masculina italiana do
 Kokoro) e uma mistura 60/40 de `im_nicola` com `em_santa`, ainda não ouvida por ninguém; se o sotaque ou o

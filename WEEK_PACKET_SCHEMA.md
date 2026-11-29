@@ -104,6 +104,10 @@ objeto e por que está ali** (se for de outra época ou lugar, diz isso); `cred`
 com autor e licença; `page` é o link da página da foto. Foto sem `cred` e sem `expl` não
 entra (invariante 23): o validador reprova.
 
+**`greek.pt`** — lista com a **tradução corrida de cada frase**, na ordem de `greek.sentences` (uma
+por frase). A página a mostra acima de cada frase, no lugar da glosa palavra a palavra, e o botão de
+apoio a esconde. Sem `greek.pt`, a página volta ao desenho antigo (glosa por palavra e "Em
+português corrido" no fim). O `pt` de cada dia continua obrigatório.
 **`greek.glossary`** — `{forma: [glosa, transliteração]}` de **toda** palavra do texto, até
 as que já perderam o apoio (`null` nas frases). É o que o card ao toque mostra. O validador
 reprova palavra sem apoio que falte aqui.
@@ -111,7 +115,10 @@ reprova palavra sem apoio que falte aqui.
 "ver mais" abre só se o aluno pedir. Nunca repita a glosa na dica.
 **`greek.family`** — `{forma: [palavra, explicação]}`: uma palavra que o aluno já conhece
 ou do português que vem da mesma raiz, **com a fonte consultada** (invariante 23).
-**`greek.photos`** — `{forma: chave}`: a foto que aparece no card daquela palavra.
+**`greek.photos`** — `{forma: chave}`: a foto que aparece no card daquela palavra. **Toda palavra
+que possa ser representada por uma imagem leva foto** (em geral, os substantivos: `ὁ ὄνος`, `ὁ ἄρτος`,
+`ὁ βωμός`), e a que remete à cultura vence a genérica (achado arqueológico, vaso, estatueta). O mesmo
+vale para italiano e inglês, em `tap.f` e `tap.p`.
 **`greek.cast`** aceita um terceiro item por par — `fam`, `casa`, `fora` ou `mito` — que
 agrupa o "Quem é quem".
 **`audio.greek`** — `{file, sent, t, words}`: a faixa com as frases do texto, `sent` os
