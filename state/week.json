@@ -1020,6 +1020,20 @@
         "expl": "Um monitor de computador (a screen do texto) mostrando código: o texto fala de olhar as cores reais numa tela.",
         "cred": "Foto: Markus Spiske markusspiske, CC0, via Wikimedia Commons.",
         "page": "https://commons.wikimedia.org/wiki/File:Code_on_computer_monitor_(Unsplash).jpg"
+      },
+      "sella": {
+        "file": "sella.jpg",
+        "alt": "Sela de couro escuro sobre uma manta, com duas bolsas de lona e um estribo pendurado",
+        "expl": "Uma sela de couro, com manta e bolsas de lona: é a sella do texto. Não é do Palio — lá os cavalos correm senza sella, isto é, sem sela.",
+        "cred": "Foto: not researched, CC BY 4.0, via Wikimedia Commons.",
+        "page": "https://commons.wikimedia.org/wiki/File:Saddle_(AM_1995.95.59).jpg"
+      },
+      "palio": {
+        "file": "palio.jpg",
+        "alt": "Cavaleiro de capacete e casaca azul e vermelha montado num cavalo escuro, com o público atrás",
+        "expl": "Um fantino (jóquei) no Palio de Siena, de capacete e casaca nas cores da sua contrada, entre o público. O Palio acontece em 2 de julho e 16 de agosto.",
+        "cred": "Foto: Paolo Menchetti, CC BY-SA 4.0, via Wikimedia Commons.",
+        "page": "https://commons.wikimedia.org/wiki/File:Velluto_2025.jpg"
       }
     }
   },
@@ -3192,7 +3206,8 @@
               ],
               "ogni corsa": [
                 "cada corrida",
-                "ogni + singular."
+                "ogni + singular.",
+                "palio"
               ],
               "meno di due minuti": [
                 "menos de dois minutos",
@@ -3200,7 +3215,8 @@
               ],
               "senza sella": [
                 "sem sela",
-                ""
+                "",
+                "sella"
               ],
               "tre volte": [
                 "três vezes",
@@ -3208,7 +3224,8 @@
               ],
               "anche senza il fantino": [
                 "mesmo sem o jóquei",
-                ""
+                "",
+                "palio"
               ],
               "vince il cavallo": [
                 "vence o cavalo",
@@ -3224,7 +3241,12 @@
               "cavalli": "cavalo",
               "cavallo": "cavalo",
               "contrada": "contrada",
-              "contrade": "contrada"
+              "contrade": "contrada",
+              "palio": "palio",
+              "sella": "sella",
+              "corsa": "palio",
+              "gara": "palio",
+              "fantino": "palio"
             }
           },
           "questions": [

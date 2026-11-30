@@ -134,7 +134,10 @@ fazem, relate e não conserte.
      (folha de contato com os candidatos) e baixe com `met <id> <chave>`; ou `commons "<arquivo>" <chave>`. E
      escreva `alt` e `expl` — o que é o objeto e por que está ali, dizendo quando é de outra
      época ou lugar. Só objetos com domínio público e licenças CC0/CC BY/CC BY-SA, e o
-     crédito vem da própria ferramenta;
+     crédito vem da própria ferramenta. Para italiano e inglês use `commons-busca "<termo>"` (lista título,
+     licença e autor; as miniaturas da Wikimedia falham muito) e confira a imagem baixada antes de escrever
+     o `alt`. Uma `p` vence a palavra solta: se a palavra de `tap.f` cai dentro de uma `p`, ponha a chave da
+     foto no 3º item da `p` (o validador reprova se faltar);
    · áudio: `python3 tools/audio.py --modelos <pasta>` (precisa do Kokoro; pedir
      autorização a Mathews se for a primeira vez na sessão). Ele grava `audio` no pacote.
    Rode o áudio por último: ele reescreve `state/week.json`.
