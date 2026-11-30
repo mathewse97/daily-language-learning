@@ -18,7 +18,12 @@ A imagem é reduzida a 960 px de largura (JPEG). A saída é o JSON da entrada; 
 `expl` ficam vazios de propósito, para o `validate.py` reprovar até alguém escrever o que
 a foto mostra e por que ela está ali. O crédito já vem preenchido.
 
-Wikimedia limita pedidos seguidos (HTTP 429): se acontecer, espere alguns minutos.
+  python3 tools/foto.py commons-folha "campfire" "fishing rod" ...
+      — como met-folha, mas na Wikimedia Commons (só licenças aceitas); imprime título, licença e autor
+        de cada miniatura. Escolhido o arquivo, use `commons "<título>" <chave>`.
+
+Wikimedia limita pedidos seguidos (HTTP 429, retry-after de poucos segundos): o script espera 5 s
+entre pedidos à Wikimedia e, se mesmo assim cair em 429, espera e repete.
 """
 import json
 import pathlib
@@ -35,8 +40,14 @@ UA = {"User-Agent": "DailyLanguageLearning/1.0 (estudo pessoal)"}
 LICENCAS = ("CC0", "CC BY", "CC BY-SA", "Public domain", "PD")
 
 
+_ULTIMO = [0.0]
+
+
 def get(url: str, bruto: bool = False, tentativas: int = 4):
     for i in range(tentativas):
+        if "wiki" in url:                            # a Wikimedia só aceita ~1 pedido a cada 4-5 s
+            time.sleep(max(0.0, 5.0 - (time.time() - _ULTIMO[0])))
+            _ULTIMO[0] = time.time()
         try:
             dado = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
             return dado if bruto else json.loads(dado)
@@ -122,7 +133,52 @@ def met_folha(buscas: list, destino: pathlib.Path):
     print("folha:", destino)
 
 
+def commons_busca(termos: str, n: int = 6):
+    """Candidatos da Commons com licença aceita: [(título, licença, autor, url_miniatura)]."""
+    q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search"
+         "&gsrnamespace=6&gsrlimit=%d&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=240&gsrsearch=%s"
+         % (n * 2, urllib.parse.quote(termos + " filetype:bitmap")))
+    pags = (get(q).get("query") or {}).get("pages", {}).values()
+    out = []
+    for p in sorted(pags, key=lambda p: p.get("index", 0)):
+        ii = (p.get("imageinfo") or [{}])[0]
+        m = ii.get("extmetadata") or {}
+        lic = (m.get("LicenseShortName") or {}).get("value", "")
+        if not any(lic.startswith(l) for l in LICENCAS):
+            continue
+        autor = re.sub(r"<[^>]+>", "", (m.get("Artist") or {}).get("value", "")).strip()
+        out.append((p["title"].removeprefix("File:"), lic, autor[:40], ii.get("thumburl")))
+    return out[:n]
+
+
+def commons_folha(buscas: list, destino: pathlib.Path):
+    from PIL import Image, ImageDraw
+    import io
+    L, A = 150, 150
+    folha = Image.new("RGB", (L * 6, (A + 14) * len(buscas)), "white")
+    d = ImageDraw.Draw(folha)
+    for li, b in enumerate(buscas):
+        print(f"[{li}] {b}", flush=True)
+        for ci, (tit, lic, autor, url) in enumerate(commons_busca(b)):
+            print(f"   {ci}: {tit} | {lic} | {autor}", flush=True)
+            if not url:
+                continue
+            try:
+                im = Image.open(io.BytesIO(get(url.replace("thumb.wikimedia.org", "upload.wikimedia.org"),
+                                                bruto=True))).convert("RGB")
+            except Exception:
+                continue
+            im.thumbnail((L, A))
+            folha.paste(im, (ci * L, li * (A + 14) + 14))
+            d.text((ci * L + 3, li * (A + 14) + 1), f"{li}.{ci}", fill="black")
+    folha.save(destino)
+    print("folha:", destino)
+
+
 def main() -> int:
+    if len(sys.argv) >= 3 and sys.argv[1] == "commons-folha":
+        commons_folha(sys.argv[2:], pathlib.Path(__import__("os").environ.get("FOLHA", "folha.png")))
+        return 0
     if len(sys.argv) >= 3 and sys.argv[1] == "met-busca":
         for c in met_busca(sys.argv[2], len(sys.argv) > 3 and sys.argv[3] == "grego"):
             print(" | ".join(str(x) for x in c[:4]))
