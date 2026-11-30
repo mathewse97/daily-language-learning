@@ -323,6 +323,12 @@ def validar_midia(d: dict) -> None:
                     exige_foto(v[2], f"{rot} · tap.p[{p!r}]")
             for p, ch in (tap.get("f") or {}).items():
                 exige_foto(ch, f"{rot} · tap.f[{p!r}]")
+                # uma `p` vence a palavra solta: se a palavra com foto cai dentro de uma `p` sem foto,
+                # o toque abre o card da expressão e a foto some (foi o que escondeu as fotos de 22/11)
+                for pk, pv in (tap.get("p") or {}).items():
+                    if len(pv) < 3 and p in re.findall(r"[\w'-]+", pk.lower()):
+                        erro(f"week.json · {rot}: tap.f[{p!r}] tem foto, mas a expressão {pk!r} "
+                             f"(tap.p) a cobre sem foto — ponha a chave da foto no 3º item da `p`")
             if tap:
                 # toda palavra do texto abre um card: glosa em `w` ou dentro de uma `p`
                 nk = lambda x: re.sub(r"[^\w'-]", "", x.lower().replace("\u2019", "'"))
