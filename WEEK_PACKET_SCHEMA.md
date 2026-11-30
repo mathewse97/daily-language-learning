@@ -119,6 +119,8 @@ ou do português que vem da mesma raiz, **com a fonte consultada** (invariante 2
 que possa ser representada por uma imagem leva foto** (em geral, os substantivos: `ὁ ὄνος`, `ὁ ἄρτος`,
 `ὁ βωμός`), e a que remete à cultura vence a genérica (achado arqueológico, vaso, estatueta). O mesmo
 vale para italiano e inglês, em `tap.f` e `tap.p`.
+Atenção: uma `p` vence a palavra solta. Se a palavra de `tap.f` cai dentro de uma `p` (ex.: `marmo` em
+`grandi colonnati di marmo`), a chave da foto vai também no 3º item dessa `p`; o validador reprova se faltar.
 **`greek.cast`** aceita um terceiro item por par — `fam`, `casa`, `fora` ou `mito` — que
 agrupa o "Quem é quem".
 **`audio.greek`** — `{file, sent, t, words}`: a faixa com as frases do texto, `sent` os
