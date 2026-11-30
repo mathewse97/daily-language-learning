@@ -12,11 +12,11 @@
 Campos e contrato em `STATE_SCHEMA.md`.
 
 ```
-UPDATED: 2026-11-29
-DAY: 84
+UPDATED: 2026-11-30
+DAY: 85
 STREAK: 0
 LAST_REPORT: 2026-11-29 GR3 IT3 EN3
-probed: —
+probed: ὁ καρπός, φέρει, πρός (+ac), παίζει
 
 [GREEK]
 phase: 2
