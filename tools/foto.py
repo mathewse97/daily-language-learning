@@ -18,6 +18,9 @@ A imagem é reduzida a 960 px de largura (JPEG). A saída é o JSON da entrada; 
 `expl` ficam vazios de propósito, para o `validate.py` reprovar até alguém escrever o que
 a foto mostra e por que ela está ali. O crédito já vem preenchido.
 
+  python3 tools/foto.py commons-busca "campfire" "fishing rod" ...
+      — só lista (título, licença, autor), sem baixar miniaturas: é o que passa quando a Wikimedia
+        está limitando os downloads. Escolhido o arquivo, use `commons "<título>" <chave>`.
   python3 tools/foto.py commons-folha "campfire" "fishing rod" ...
       — como met-folha, mas na Wikimedia Commons (só licenças aceitas); imprime título, licença e autor
         de cada miniatura. Escolhido o arquivo, use `commons "<título>" <chave>`.
@@ -179,6 +182,12 @@ def commons_folha(buscas: list, destino: pathlib.Path):
 
 
 def main() -> int:
+    if len(sys.argv) >= 3 and sys.argv[1] == "commons-busca":
+        for b in sys.argv[2:]:
+            print(f"[{b}]", flush=True)
+            for ci, (tit, lic, autor, _) in enumerate(commons_busca(b, 8)):
+                print(f"   {ci}: {tit} | {lic} | {autor}", flush=True)
+        return 0
     if len(sys.argv) >= 3 and sys.argv[1] == "commons-folha":
         commons_folha(sys.argv[2:], pathlib.Path(__import__("os").environ.get("FOLHA", "folha.png")))
         return 0
