@@ -52,7 +52,7 @@ Para quem for mexer no renderizador — não para quem compõe.
 | `.b.tag` | etiqueta neutra: registro, `composto`, `adaptado`, `autêntico` |
 | `.min` | duração, alinhada à direita |
 | `.setting` | a linha de contexto |
-| `.il` + `.w` (`.pt` `.gr` `.tr`) | o texto interlinear, uma pilha por palavra |
+| `.il` + `.w` (`.pt` `.gr` `.tr`) | o texto interlinear, uma pilha por palavra; com `greek.pt`, a tradução da frase (`.spt`) vai acima da linha e a glosa `.pt` de cada palavra some (vem ao toque) |
 | `.w.known` | palavra com `exp` ≥ 5: glosa e transliteração escondidas |
 | `.w.new` | palavra de uma frase acrescentada hoje |
 | `.br` | quebra entre frases |

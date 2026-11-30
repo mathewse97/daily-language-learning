@@ -15,55 +15,54 @@ Campos e contrato em `STATE_SCHEMA.md`.
 UPDATED: 2026-11-29
 DAY: 84
 STREAK: 0
-LAST_REPORT: 2026-11-22 GR4 IT4 EN4
+LAST_REPORT: 2026-11-29 GR3 IT3 EN3
 probed: —
 
 [GREEK]
 phase: 2
-lesson: 23 — semana 11, dia 7/7 (texto novo, cresce 3 → 13 frases)
+lesson: 24 — semana 12, dia 1/7 (texto novo, cresce 3 → 13 frases)
 apoio: por FORMA desde 04/10 — forma nova de palavra conhecida volta a ter glosa
   ([GR-FORMA] no léxico); exp do lema governa só o teste. Nota de forma, curiosidade
   e "Quem é quem" no cartão (RULES 14)
 setting: Ἀχαρναί, primavera de 432 a.C.
-words: 83 — 2 palavras novas na semana 11 (ὁ ὄνος e ἡ ὁδός); nenhum nome novo
+words: 85 — 2 palavras novas na semana 12 (ὁ λύχνος e ἡ ἄμπελος); nenhum nome novo
 unlocked: presente ativo 3sg/3pl (-ουσι(ν) explicado na semana 5 e retomado na 6);
   artigo; 1ª/2ª decl. nom./ac.; plural nom. masc. (οἱ θεοί) e neutro em -α (τὰ ὀστᾶ),
   explicados em nota de forma; ἐν+dat. como bloco; πατήρ/μήτηρ só nom., como bloco;
   εἰς+ac; masc. em -ης (ὁ δεσπότης); τίς como sujeito; fase 2: genitivo sing. de posse (τοῦ Σίμου,
-  τοῦ Κλεισθένους); ἡ ὁδός feminina em -ος, com adjetivo feminino (μακρά, καλή)
+  τοῦ Κλεισθένους) e feminino (τῆς Μελίττης, τῆς ἀμπέλου); ἡ ὁδός e ἡ ἄμπελος, femininas em -ος
 cast: Κλεισθένης, Μέλιττα, Νικίας, Χλόη, Δᾶος, Σῖμος, Ἄργος; reais ou míticos, só em cena
   pontual: Δημήτηρ (semana 9), Ὀδυσσεύς (8), Σωκράτης (7), Προμηθεύς e Ζεύς (6)
-recent: Odisseu e Argos (semana 8); o grão e Deméter (9); a colheita e a oferenda (10); Simo e o
-  burro a caminho da ágora (11)
-weak: εἰς e παίζει, `missed` em 22/11 (caixa 1); voltam no texto e no Ἀνάμνησις
+recent: Odisseu e Argos (semana 8); o grão e Deméter (9); a oferenda (10); Simo na ágora (11);
+  Simo volta com uma lamparina (12)
+weak: ὁ καρπός, `missed` em 29/11 (caixa 1); volta no texto e no Ἀνάμνησις
 gate: 3 sábados seguidos com ≥10 das 13 frases entendidas, com o apoio escondido (coluna
-  `frases` do checkin_log). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11
-  (nota 4). Portão da fase 2: particípio presente sem glosa em 2 textos seguidos
-next: semana 12: genitivo de novo (τῆς, τοῦ) e mais voz da aldeia; ὅτι só depois; nota 4, ritmo normal
+  `frases` do checkin_log). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11.
+  Portão da fase 2: particípio presente sem glosa em 2 textos seguidos
+next: semana 13: mais genitivo e a aldeia; ὅτι só depois; ritmo normal (nota 3)
 
 [ITALIAN]
 phase: 1
-lesson: 15 — semana 11: Ravenna (seg) / bar, diálogo (qua) / Arena di Verona (sex)
+lesson: 16 — semana 12: Foro Romano (seg) / como chegar ao Coliseu, diálogo (qua) / Palio (sex)
 unlocked: artigos; preposições articuladas (nel/dal/sul/del/al); essere e avere completos;
   presente regular (-are, -ere, -ire); andare, venire, fare, potere, volere, dovere; in/a/di + artigo
   (nel, nella, nei, alla, della, al); di + artigo no plural (dei, delle); il ponte masculino;
   nessuno sem non; gli/i; da + cidade; chi = quem; clítico mi; ogni + singular
-recent: Pompei, Duomo e Siracusa (semana 10); Ravenna, bar e Verona (11)
-weak: la folla, devono, può: terceira semana sem lembrar; agora também num diálogo (bar)
+recent: Ravenna, bar e Verona (semana 11); Foro, Coliseu (direções) e Palio (12)
+weak: la folla, la cenere, il marmo, devono, i coloni, il signore: não vieram em 28/11
 gate: artigos + preposições articuladas sem erro em 2 produções
-next: 1 de 3 dias é diálogo do cotidiano (quarta): 12 Coliseu (direções), depois tempo e
-  cidade, trem, mercado, pensão, restaurante; passato prossimo é fase 2
+next: diálogo na quarta: 13 tempo e cidade na rua, depois trem, mercado, pensão, restaurante
 
 [ENGLISH]
 register_last: public writing
-lesson: 16 — semana 11, ritmo normal (nota 4): diálogo numa loja de outdoor (ter) / check-in
-  num camping em Montana (qui) / alt text e acessibilidade (sáb)
+lesson: 17 — semana 12, ritmo normal (nota 3): churrasco no Tennessee (ter) / licença de pesca
+  em Montana (qui) / contraste e acessibilidade (sáb)
 topics_done: hierarquia visual; API de componente; acessibilidade; escaneabilidade;
   handoff; estudo de caso; pricing e scoping; design tokens; teste de usabilidade;
   rationale ao cliente; crítica assíncrona; problema no estudo de caso; rodada de revisões;
   pedir feedback; bio de portfólio; dizer não ao cliente; propor componente; resultados;
-  layout fluido; movimento; mensagens de erro; vida nos EUA (loja de outdoor, camping)
-collocations: 130
+  layout fluido; movimento; mensagens de erro; vida nos EUA (loja, camping, restaurante, pesca)
+collocations: 145
 weak: —
 next: novo tópico; seguir rotação client/async/public; 5 colocações por texto
 
@@ -73,6 +72,21 @@ agendada anterior e não se aplicam mais; ver "Pendências registradas")
 ```
 
 ## Pendências registradas
+
+**29/11 · check-in da semana 11 consumido; semana 12 composta.** Notas GR 3 · IT 3 · EN 3; seis dias lidos; frases do
+sábado `—` (o campo do teste sumiu na fase 2; corrigido). Não vieram: ὁ καρπός, la folla, la cenere, il marmo, devono,
+i coloni, il signore. Pedidos de Mathews na conversa: (1) a tradução visível do texto grego passa a ser a corrida, por
+frase, acima do texto (`greek.pt`), e a de cada palavra vem só ao toque; (2) toda palavra representável por imagem
+mostra a imagem ao toque, de preferência um achado ou objeto da cultura (o planejador não vinha cumprindo isso);
+(3) o teste das 13 frases aparece em qualquer fase. Sobre (1) e a invariante 17 de `RULES.md`: ver a divergência acima.
+Limite técnico: a Wikimedia segue bloqueando (HTTP 429) e o Openverse é barrado pelo proxy; as fotos da semana 12
+vêm do Met (domínio público), o que cobre bem o grego e pouco as palavras modernas do italiano e do inglês.
+
+**29/11 · divergência relatada, não corrigida (invariante 6): `RULES.md` 17 ficou desatualizada.** A página
+passou a mostrar, acima de cada frase grega, a tradução corrida dela (`greek.pt`), e a glosa de cada palavra
+vem só ao toque; a invariante 17 ainda diz que a glosa palavra a palavra fica acima de cada palavra e que há
+um controle "Em português corrido" no fim. Pedido de Mathews em conversa (29/11); reescrever a invariante é
+decisão dele. Também em `RULES.md`: dizer que toda palavra representável por imagem leva foto ao toque.
 
 **24/11 · vozes dos diálogos, decisão de Mathews:** nada de par masculino e feminino; só vozes masculinas,
 diferentes entre si. Inglês: `am_michael` e `am_adam`. Italiano: `im_nicola` (única voz masculina italiana do
