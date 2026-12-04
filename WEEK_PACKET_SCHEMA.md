@@ -111,10 +111,16 @@ português corrido" no fim). O `pt` de cada dia continua obrigatório.
 **`greek.glossary`** — `{forma: [glosa, transliteração]}` de **toda** palavra do texto, até
 as que já perderam o apoio (`null` nas frases). É o que o card ao toque mostra. O validador
 reprova palavra sem apoio que falte aqui.
+**`greek.lemma`** — `{forma: [lema, classe e forma]}` de **toda** palavra de `greek.glossary` (o validador
+reprova a que faltar). O card ao toque mostra "dicionário": a forma de dicionário e o que a forma do texto é
+(`πονεῖ` → `πονέω`, "verbo contrato: πονέ-ει → πονεῖ; 3ª pessoa do singular"; `λύχνον` → `λύχνος`, "substantivo
+masculino; aqui no acusativo"). O lema de verbo é a 1ª pessoa (`πονέω`), mesmo quando o curso cita a 3ª.
 **`greek.notes`** — `{forma: [dica, ver mais]}`: a dica é uma linha em português simples;
 "ver mais" abre só se o aluno pedir. Nunca repita a glosa na dica.
-**`greek.family`** — `{forma: [palavra, explicação]}`: uma palavra que o aluno já conhece
-ou do português que vem da mesma raiz, **com a fonte consultada** (invariante 23).
+**`greek.family`** — `{forma: [palavra, explicação]}`: onde a palavra grega chegou ao português — palavras
+(`hidroponia`, `economia`, `pedagogia`), nomes (`Teodoro`, `Melissa`, `Nicolau`), termos técnicos — **com a fonte
+consultada** (invariante 23; o validador exige "Fonte:" no texto). Toda palavra com um uso assim leva esse bloco: ele
+fixa a palavra. Só entra o que uma fonte consultada na sessão confirma; sem fonte, sem bloco.
 **`greek.photos`** — `{forma: chave}`: a foto que aparece no card daquela palavra. **Toda palavra
 que possa ser representada por uma imagem leva foto** (em geral, os substantivos: `ὁ ὄνος`, `ὁ ἄρτος`,
 `ὁ βωμός`), e a que remete à cultura vence a genérica (achado arqueológico, vaso, estatueta). O mesmo

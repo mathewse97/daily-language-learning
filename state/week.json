@@ -721,6 +721,62 @@
       "δῶρον": [
         "Teodoro, Dorotéia",
         "= θεός “deus” + δῶρον “presente”: “presente de deus”. Fontes: Wikipedia, “Theodore (given name)”; Etymonline."
+      ],
+      "πονεῖ": [
+        "hidroponia, hidropônico",
+        "= ὕδωρ “água” + πόνος “trabalho”; o verbo πονέω (πονεῖ) vem de πόνος. Fontes: Etymonline, “hydroponics”; Oklahoma State University Extension, “Hydroponics”."
+      ],
+      "μικρός": [
+        "micro-, micróbio",
+        "= μικρός “pequeno”: o prefixo micro- vem dele. Fontes: Etymonline, “micro-”; Oxford Learner’s Dictionaries, “micro-”."
+      ],
+      "καλός": [
+        "caleidoscópio",
+        "= καλός “belo” + εἶδος “forma” + -scópio “ver”: “ver formas belas”. Fonte: Merriam-Webster, “kaleidoscope”."
+      ],
+      "φέρει": [
+        "fósforo, metáfora",
+        "fósforo = φῶς “luz” + -φόρος “que leva”, de φέρω “levar”: “portador de luz”; metáfora = μετά + φέρειν, “transferência”. Fontes: Etymonline, “phosphor” e “metaphor”."
+      ],
+      "ἀγρῷ": [
+        "agronomia, agrônomo",
+        "agro- vem de ἀγρός “campo”. Fontes: Etymonline, “agro-”; Merriam-Webster, “agronomy”."
+      ],
+      "οἶνον": [
+        "enologia, enófilo",
+        "eno- (oeno-) vem de οἶνος “vinho”: enologia é o estudo do vinho. Fontes: Etymonline, “oeno-”; Merriam-Webster, “oenology”."
+      ],
+      "οἰκίαν": [
+        "economia",
+        "= οἶκος “casa” + νέμειν “administrar”: “administração da casa”; οἰκία “casa” é da mesma família de οἶκος. Fonte: Etymonline, “economy”."
+      ],
+      "παίζει": [
+        "pedagogia, pedagogo",
+        "παίζω “brincar” deriva de παῖς “criança”; pedagogo = παῖς + ἀγωγός “condutor”: “quem leva a criança”. Fontes: Wiktionary, “παίζω”; Merriam-Webster, “pedagogue”."
+      ],
+      "Χλόη": [
+        "clorofila, cloro",
+        "Χλόη é “broto verde, tenro”, da família de χλωρός “verde-amarelado”, de onde vêm cloro e clorofila. Fonte: Etymonline, “Chloe”."
+      ],
+      "Νικίας": [
+        "Nicolau",
+        "o nome vem da mesma raiz de νίκη “vitória”: Νικόλαος = νίκη + λαός “povo”. Fontes: Etymonline, “Nicholas”; Wikipedia, “Nicholas”."
+      ],
+      "Μέλιττα": [
+        "Melissa",
+        "Μέλιττα (ática) e Μέλισσα (jônica) são “abelha”, de μέλι “mel”. Fonte: Etymonline, “Melissa”."
+      ],
+      "Μελίττης": [
+        "Melissa",
+        "Μέλιττα (ática) e Μέλισσα (jônica) são “abelha”, de μέλι “mel”. Fonte: Etymonline, “Melissa”."
+      ],
+      "καρπὸς": [
+        "pericarpo",
+        "-carpo vem de καρπός “fruto”: pericarpo é a parede que envolve o fruto. Fontes: Merriam-Webster, “pericarp”; Affixes.org, “-carp”."
+      ],
+      "καρπὸν": [
+        "pericarpo",
+        "-carpo vem de καρπός “fruto”: pericarpo é a parede que envolve o fruto. Fontes: Merriam-Webster, “pericarp”; Affixes.org, “-carp”."
       ]
     },
     "photos": {
@@ -800,7 +856,173 @@
         "Zeus — o deus maior, também só no mito",
         "mito"
       ]
-    ]
+    ],
+    "lemma": {
+      "Ὁ": [
+        "ὁ",
+        "artigo definido, masculino, nominativo"
+      ],
+      "Τὸ": [
+        "τό",
+        "artigo definido, neutro, nominativo"
+      ],
+      "Ἡ": [
+        "ἡ",
+        "artigo definido, feminino, nominativo"
+      ],
+      "τὴν": [
+        "ἡ",
+        "artigo definido, feminino, acusativo"
+      ],
+      "τὸν": [
+        "ὁ",
+        "artigo definido, masculino, acusativo"
+      ],
+      "τοῦ": [
+        "ὁ",
+        "artigo definido, genitivo (“do”)"
+      ],
+      "τῆς": [
+        "ἡ",
+        "artigo definido, feminino, genitivo (“da”)"
+      ],
+      "τῷ": [
+        "ὁ",
+        "artigo definido, dativo"
+      ],
+      "Σῖμος": [
+        "Σῖμος",
+        "nome próprio masculino"
+      ],
+      "εἰς": [
+        "εἰς",
+        "preposição, com acusativo"
+      ],
+      "οἰκίαν": [
+        "οἰκία",
+        "substantivo feminino; aqui no acusativo"
+      ],
+      "Κλεισθένους": [
+        "Κλεισθένης",
+        "nome próprio masculino; aqui no genitivo"
+      ],
+      "βαδίζει": [
+        "βαδίζω",
+        "verbo; βαδίζει é a 3ª pessoa do singular do presente"
+      ],
+      "λύχνον": [
+        "λύχνος",
+        "substantivo masculino; aqui no acusativo"
+      ],
+      "λύχνος": [
+        "λύχνος",
+        "substantivo masculino"
+      ],
+      "ἔχει": [
+        "ἔχω",
+        "verbo; ἔχει é a 3ª pessoa do singular do presente"
+      ],
+      "μικρός": [
+        "μικρός",
+        "adjetivo"
+      ],
+      "ἐστιν": [
+        "εἰμί",
+        "verbo “ser”; ἐστίν é a 3ª pessoa do singular do presente"
+      ],
+      "ἀλλὰ": [
+        "ἀλλά",
+        "conjunção"
+      ],
+      "καλός": [
+        "καλός",
+        "adjetivo"
+      ],
+      "δῶρον": [
+        "δῶρον",
+        "substantivo neutro"
+      ],
+      "Μελίττης": [
+        "Μέλιττα",
+        "nome próprio feminino; aqui no genitivo"
+      ],
+      "Μέλιττα": [
+        "Μέλιττα",
+        "nome próprio feminino"
+      ],
+      "ὁρᾷ": [
+        "ὁράω",
+        "verbo contrato: ὁρά-ει → ὁρᾷ; 3ª pessoa do singular"
+      ],
+      "καὶ": [
+        "καί",
+        "conjunção"
+      ],
+      "χαίρει": [
+        "χαίρω",
+        "verbo; χαίρει é a 3ª pessoa do singular do presente"
+      ],
+      "Νικίας": [
+        "Νικίας",
+        "nome próprio masculino"
+      ],
+      "ἐν": [
+        "ἐν",
+        "preposição, com dativo"
+      ],
+      "ἀγρῷ": [
+        "ἀγρός",
+        "substantivo masculino; aqui no dativo"
+      ],
+      "πονεῖ": [
+        "πονέω",
+        "verbo contrato: πονέ-ει → πονεῖ; 3ª pessoa do singular (o curso cita o verbo nessa forma)"
+      ],
+      "Ἄργος": [
+        "Ἄργος",
+        "nome próprio masculino (o cão)"
+      ],
+      "παίζει": [
+        "παίζω",
+        "verbo; παίζει é a 3ª pessoa do singular do presente"
+      ],
+      "καρπὸς": [
+        "καρπός",
+        "substantivo masculino"
+      ],
+      "ἀμπέλου": [
+        "ἄμπελος",
+        "substantivo feminino; aqui no genitivo"
+      ],
+      "καρπὸν": [
+        "καρπός",
+        "substantivo masculino; aqui no acusativo"
+      ],
+      "πρὸς": [
+        "πρός",
+        "preposição; aqui com acusativo"
+      ],
+      "φέρει": [
+        "φέρω",
+        "verbo; φέρει é a 3ª pessoa do singular do presente"
+      ],
+      "Κλεισθένης": [
+        "Κλεισθένης",
+        "nome próprio masculino"
+      ],
+      "οἶνον": [
+        "οἶνος",
+        "substantivo masculino; aqui no acusativo"
+      ],
+      "Χλόη": [
+        "Χλόη",
+        "nome próprio feminino"
+      ],
+      "Δᾶος": [
+        "Δᾶος",
+        "nome próprio masculino (o escravo)"
+      ]
+    }
   },
   "media": {
     "photos": {
