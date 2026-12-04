@@ -257,6 +257,23 @@ def validar_midia(d: dict) -> None:
             erro(f"week.json · greek.notes[{k!r}]: esperado [dica, ver mais]")
     for k, ch in (g.get("photos") or {}).items():
         exige_foto(ch, f"greek.photos[{k!r}]")
+    # o card ao toque mostra a forma de dicionário (lema) de TODA palavra do glossário
+    if g.get("glossary") is not None:
+        lem = g.get("lemma") or {}
+        lemn = {_norm_forma(k) for k in lem}
+        for k in g["glossary"]:
+            if _norm_forma(k) not in lemn:
+                erro(f"week.json · greek.lemma: falta o lema de {k!r} — o card mostra a forma de dicionário "
+                     f"(ex.: πονεῖ → πονέω)")
+        for k, v in lem.items():
+            if not (isinstance(v, list) and len(v) in (2, 3) and all(isinstance(x, str) and x.strip() for x in v)):
+                erro(f"week.json · greek.lemma[{k!r}]: esperado [lema, classe] ou [lema, classe, detalhe]")
+    for k, v in (g.get("family") or {}).items():
+        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) and x.strip() for x in v)):
+            erro(f"week.json · greek.family[{k!r}]: esperado [palavra, explicação]")
+        elif "fonte" not in v[1].lower():
+            erro(f"week.json · greek.family[{k!r}]: a explicação precisa citar a fonte consultada "
+                 f"(\"Fonte: …\"), invariante 23")
     if g.get("glossary") is not None:
         for i, fr in enumerate(frases, 1):
             for glosa, grego, tr in fr:

@@ -361,6 +361,14 @@ body.com-player{padding-bottom:120px}
 .pop .foto{width:100%;height:96px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block}
 .pop .fam{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.4;border-left:2px solid var(--accent);padding-left:8px}
 .pop .fam b{color:var(--accent-ink);font-weight:600}
+.pop .lem{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.pop .lem b{font-family:var(--serif);font-size:1.2em;font-weight:500;color:var(--ink)}
+.pop .lem span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.pop .fam{display:flex;flex-direction:column;gap:1px}
+.pop .fam i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.pop .fam b{font-size:1.05rem}
+.pop .fam span{font-family:var(--serif);font-size:13.5px;color:var(--ink-soft)}
+.pop details.gram div+div{margin-top:6px}
 .gw.it{font:500 1.35rem/1.15 var(--serif)}
 
 /* v6: correções de UI (escala única, contraste, blocos com função) */
@@ -592,7 +600,7 @@ button.conf{align-self:flex-start;font:600 12.5px var(--sans);border:0;backgroun
 
 /* v13: cards sem vazamento; expressões como uma unidade */
 .pop{width:240px;max-width:calc(100vw - 16px)}
-.pop .gw,.pop .pt,.pop .nota,.pop .exp,.pop .fam{overflow-wrap:anywhere;word-break:break-word}
+.pop .gw,.pop .pt,.pop .nota,.pop .exp,.pop .fam,.pop .lem{overflow-wrap:anywhere;word-break:break-word}
 .pop .gw.it{font-size:1.25rem}
 .pop .gw.it.longo{font-size:1.02rem}
 .fr{border-radius:6px;cursor:pointer}
@@ -1435,11 +1443,67 @@ nav.days{position:static;top:auto}
     "family": {
       "ὁρᾷ": [
         "panorama",
-        "= pan- “tudo” + hórama “vista”, de horan “ver”. Fonte: Etymonline, “panorama”."
+        "pan- “tudo” + hórama “vista”. Fonte: Etymonline, “panorama”."
       ],
       "δῶρον": [
-        "Teodoro, Dorotéia",
-        "= θεός “deus” + δῶρον “presente”: “presente de deus”. Fontes: Wikipedia, “Theodore (given name)”; Etymonline."
+        "Teodoro · Dorotéia",
+        "θεός “deus” + δῶρον “presente”: “presente de deus”. Fontes: Wikipedia, “Theodore (given name)”; Etymonline."
+      ],
+      "πονεῖ": [
+        "hidroponia · hidropônico",
+        "ὕδωρ “água” + πόνος “trabalho”. Fontes: Etymonline, “hydroponics”; Oklahoma State University Extension, “Hydroponics”."
+      ],
+      "μικρός": [
+        "micro- · micróbio",
+        "μικρός = “pequeno”. Fontes: Etymonline, “micro-”; Oxford Learner’s Dictionaries, “micro-”."
+      ],
+      "καλός": [
+        "caleidoscópio",
+        "καλός “belo” + εἶδος “forma” + “ver”. Fonte: Merriam-Webster, “kaleidoscope”."
+      ],
+      "φέρει": [
+        "fósforo · metáfora",
+        "φέρω “levar”: fósforo = “que leva luz”; metáfora = “transferência”. Fontes: Etymonline, “phosphor” e “metaphor”."
+      ],
+      "ἀγρῷ": [
+        "agronomia · agrônomo",
+        "ἀγρός = “campo”. Fontes: Etymonline, “agro-”; Merriam-Webster, “agronomy”."
+      ],
+      "οἶνον": [
+        "enologia · enófilo",
+        "οἶνος = “vinho”. Fontes: Etymonline, “oeno-”; Merriam-Webster, “oenology”."
+      ],
+      "οἰκίαν": [
+        "economia",
+        "οἶκος “casa” + νέμειν “administrar”. Fonte: Etymonline, “economy”."
+      ],
+      "παίζει": [
+        "pedagogia · pedagogo",
+        "παῖς “criança” + ἀγωγός “condutor”; παίζω “brincar” vem de παῖς. Fontes: Wiktionary, “παίζω”; Merriam-Webster, “pedagogue”."
+      ],
+      "Χλόη": [
+        "clorofila · cloro",
+        "Χλόη = “broto verde”, da família de χλωρός “verde-amarelado”. Fonte: Etymonline, “Chloe”."
+      ],
+      "Νικίας": [
+        "Nicolau",
+        "νίκη “vitória” + λαός “povo”. Fontes: Etymonline, “Nicholas”; Wikipedia, “Nicholas”."
+      ],
+      "Μέλιττα": [
+        "Melissa",
+        "“abelha”, de μέλι “mel”. Fonte: Etymonline, “Melissa”."
+      ],
+      "Μελίττης": [
+        "Melissa",
+        "“abelha”, de μέλι “mel”. Fonte: Etymonline, “Melissa”."
+      ],
+      "καρπὸς": [
+        "pericarpo",
+        "καρπός = “fruto”: a parede em volta do fruto. Fontes: Merriam-Webster, “pericarp”; Affixes.org, “-carp”."
+      ],
+      "καρπὸν": [
+        "pericarpo",
+        "καρπός = “fruto”: a parede em volta do fruto. Fontes: Merriam-Webster, “pericarp”; Affixes.org, “-carp”."
       ]
     },
     "photos": {
@@ -1519,7 +1583,210 @@ nav.days{position:static;top:auto}
         "Zeus — o deus maior, também só no mito",
         "mito"
       ]
-    ]
+    ],
+    "lemma": {
+      "Ὁ": [
+        "ὁ",
+        "artigo",
+        "masculino, nominativo"
+      ],
+      "Τὸ": [
+        "τό",
+        "artigo",
+        "neutro, nominativo"
+      ],
+      "Ἡ": [
+        "ἡ",
+        "artigo",
+        "feminino, nominativo"
+      ],
+      "τὴν": [
+        "ἡ",
+        "artigo",
+        "feminino, acusativo"
+      ],
+      "τὸν": [
+        "ὁ",
+        "artigo",
+        "masculino, acusativo"
+      ],
+      "τοῦ": [
+        "ὁ",
+        "artigo",
+        "genitivo: “do”"
+      ],
+      "τῆς": [
+        "ἡ",
+        "artigo",
+        "feminino, genitivo: “da”"
+      ],
+      "τῷ": [
+        "ὁ",
+        "artigo",
+        "dativo"
+      ],
+      "Σῖμος": [
+        "Σῖμος",
+        "nome",
+        "masculino"
+      ],
+      "εἰς": [
+        "εἰς",
+        "preposição",
+        "com acusativo"
+      ],
+      "οἰκίαν": [
+        "οἰκία",
+        "substantivo",
+        "feminino, acusativo"
+      ],
+      "Κλεισθένους": [
+        "Κλεισθένης",
+        "nome",
+        "masculino, genitivo"
+      ],
+      "βαδίζει": [
+        "βαδίζω",
+        "verbo",
+        "3ª pessoa do singular do presente"
+      ],
+      "λύχνον": [
+        "λύχνος",
+        "substantivo",
+        "masculino, acusativo"
+      ],
+      "λύχνος": [
+        "λύχνος",
+        "substantivo",
+        "masculino"
+      ],
+      "ἔχει": [
+        "ἔχω",
+        "verbo",
+        "3ª pessoa do singular do presente"
+      ],
+      "μικρός": [
+        "μικρός",
+        "adjetivo"
+      ],
+      "ἐστιν": [
+        "εἰμί",
+        "verbo “ser”",
+        "ἐστίν é a 3ª pessoa do singular do presente"
+      ],
+      "ἀλλὰ": [
+        "ἀλλά",
+        "conjunção"
+      ],
+      "καλός": [
+        "καλός",
+        "adjetivo"
+      ],
+      "δῶρον": [
+        "δῶρον",
+        "substantivo",
+        "neutro"
+      ],
+      "Μελίττης": [
+        "Μέλιττα",
+        "nome",
+        "feminino, genitivo"
+      ],
+      "Μέλιττα": [
+        "Μέλιττα",
+        "nome",
+        "feminino"
+      ],
+      "ὁρᾷ": [
+        "ὁράω",
+        "verbo",
+        "3ª pessoa do singular; verbo contrato: ὁρά-ει → ὁρᾷ"
+      ],
+      "καὶ": [
+        "καί",
+        "conjunção"
+      ],
+      "χαίρει": [
+        "χαίρω",
+        "verbo",
+        "3ª pessoa do singular do presente"
+      ],
+      "Νικίας": [
+        "Νικίας",
+        "nome",
+        "masculino"
+      ],
+      "ἐν": [
+        "ἐν",
+        "preposição",
+        "com dativo"
+      ],
+      "ἀγρῷ": [
+        "ἀγρός",
+        "substantivo",
+        "masculino, dativo"
+      ],
+      "πονεῖ": [
+        "πονέω",
+        "verbo",
+        "3ª pessoa do singular; verbo contrato: πονέ-ει → πονεῖ. O curso cita o verbo nesta forma; a de dicionário é a 1ª pessoa, πονέω"
+      ],
+      "Ἄργος": [
+        "Ἄργος",
+        "nome",
+        "masculino (o cão)"
+      ],
+      "παίζει": [
+        "παίζω",
+        "verbo",
+        "3ª pessoa do singular do presente"
+      ],
+      "καρπὸς": [
+        "καρπός",
+        "substantivo",
+        "masculino"
+      ],
+      "ἀμπέλου": [
+        "ἄμπελος",
+        "substantivo",
+        "feminino, genitivo"
+      ],
+      "καρπὸν": [
+        "καρπός",
+        "substantivo",
+        "masculino, acusativo"
+      ],
+      "πρὸς": [
+        "πρός",
+        "preposição",
+        "aqui com acusativo"
+      ],
+      "φέρει": [
+        "φέρω",
+        "verbo",
+        "3ª pessoa do singular do presente"
+      ],
+      "Κλεισθένης": [
+        "Κλεισθένης",
+        "nome",
+        "masculino"
+      ],
+      "οἶνον": [
+        "οἶνος",
+        "substantivo",
+        "masculino, acusativo"
+      ],
+      "Χλόη": [
+        "Χλόη",
+        "nome",
+        "feminino"
+      ],
+      "Δᾶος": [
+        "Δᾶος",
+        "nome",
+        "masculino (o escravo)"
+      ]
+    }
   },
   "media": {
     "photos": {
@@ -5026,7 +5293,7 @@ nav.days{position:static;top:auto}
       var m = media[k];
       week.fotos[k] = { uri: "media/" + m.file, alt: m.alt, expl: m.expl, cred: m.cred, page: m.page };
     });
-    week.notas = mapN(g.notes); week.familia = mapN(g.family); week.gph = mapN(g.photos);
+    week.notas = mapN(g.notes); week.familia = mapN(g.family); week.lema = mapN(g.lemma); week.gph = mapN(g.photos);
     var au = week.audio && week.audio.greek;
     GA = !!au;
     week._G = au ? { uri: "audio/" + au.file, sent: au.sent, t: au.t, palavras: (function () {
@@ -5410,16 +5677,19 @@ nav.days{position:static;top:auto}
       var uriP = G && G.palavras[n];
       var fk = (week.gph || {})[n], foto = fk && week.fotos[fk];
       var fam = (week.familia || {})[n];
-      if (!tk[0] && !tk[2] && !foto && !pic && !nt[0] && !fam) return;
+      var lem = (week.lema || {})[n];
+      if (!tk[0] && !tk[2] && !foto && !pic && !nt[0] && !fam && !lem) return;
+      var mais = [lem && lem[2], nt[1], foto && foto.expl].filter(Boolean);
+      var famTx = fam ? String(fam[1]).split(/\s*Fontes?:/)[0].replace(/^=\s*/, "") : "";
       pop.innerHTML = (foto ? '<button type="button" class="fotoW" aria-label="Ampliar foto"><img class="foto" alt="' + esc(foto.alt) + '" src="' + foto.uri + '"><span>⤢ ampliar</span></button>' : "") + '<div class="top">' + (pic && !foto ? pic.s : "") + '<div><div class="gw">' + esc(g) + '</div><div class="tr">' + esc(tk[2] || "") + '</div></div></div>' +
         '<div class="pt">' + esc(tk[0] || "") + '</div>' +
+        (lem ? '<div class="lem"><b>' + esc(lem[0]) + '</b><span>' + esc(lem[1]) + '</span></div>' : "") +
         (nt[0] && !fam && nt[0] !== tk[0] ? '<div class="nota">' + esc(nt[0]) + '</div>' : "") +
-        (fam ? '<div class="fam"><b>' + esc(fam[0]) + '</b> ' + esc(fam[1]) + '</div>' : "") +
+        (fam ? '<div class="fam"><i>no português</i><b>' + esc(fam[0]) + '</b><span>' + esc(famTx) + '</span></div>' : "") +
         '<div class="row">' + (uriP ? '<button type="button" class="b-ouvir">▶ palavra</button>' : "") +
         (G ? '<button type="button" class="b-daqui">▶ daqui</button>' : "") +
         '<button type="button" class="b-esq" aria-pressed="' + (st.fail[g] ? "true" : "false") + '">⚑ esqueci</button></div>' +
-        (nt[1] ? '<details class="gram"><summary>ver mais</summary><div>' + esc(nt[1]) + '</div></details>' : "") +
-        (foto ? '<div class="exp">' + esc(foto.expl) + '</div>' : "");
+        (mais.length ? '<details class="gram"><summary>ver mais</summary>' + mais.map(function (m) { return '<div>' + esc(m) + '</div>'; }).join("") + '</details>' : "");
       pop.hidden = false; atual = w;
       var r = w.getBoundingClientRect(), W = document.documentElement.clientWidth;
       var left = Math.max(8, Math.min(r.left + window.scrollX + r.width / 2 - 105, W - 226));

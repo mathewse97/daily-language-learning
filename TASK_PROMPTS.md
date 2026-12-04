@@ -126,7 +126,7 @@ fazem, relate e não conserte.
 6a. Mídia e card ao toque (campos opcionais, WEEK_PACKET_SCHEMA.md). Com o texto final:
    · glossário: `greek.glossary` com TODA forma do texto; `greek.notes` (dica de uma linha,
      "ver mais" curto, nunca repetir a glosa) e, quando houver fonte consultada,
-     `greek.family`; `greek.pt` (a tradução corrida de cada frase); `tap` nos cartões de italiano e inglês, com **glosa de toda palavra do
+     `greek.family` (onde a palavra chegou ao português, em palavras e nomes, com fonte consultada na sessão, para toda palavra que tiver um uso assim); `greek.lemma` (a forma de dicionário e a classe de TODA forma do glossário: `πονεῖ` → `πονέω`); `greek.pt` (a tradução corrida de cada frase); `tap` nos cartões de italiano e inglês, com **glosa de toda palavra do
      texto** (o validador reprova a que faltar) e expressões e nomes inteiros em `tap.p`; `viz` com mapas e linhas do tempo (dados, não SVG);
    · fotos: toda palavra que possa ser representada por uma imagem leva foto ao toque (substantivos,
      em especial), em grego, italiano e inglês; a imagem que remete à cultura (achado arqueológico,

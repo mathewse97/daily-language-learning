@@ -361,6 +361,14 @@ body.com-player{padding-bottom:120px}
 .pop .foto{width:100%;height:96px;object-fit:cover;border-radius:8px;margin-bottom:8px;display:block}
 .pop .fam{font-size:12.5px;color:var(--ink-soft);margin-top:6px;line-height:1.4;border-left:2px solid var(--accent);padding-left:8px}
 .pop .fam b{color:var(--accent-ink);font-weight:600}
+.pop .lem{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.pop .lem b{font-family:var(--serif);font-size:1.2em;font-weight:500;color:var(--ink)}
+.pop .lem span{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint)}
+.pop .fam{display:flex;flex-direction:column;gap:1px}
+.pop .fam i{font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
+.pop .fam b{font-size:1.05rem}
+.pop .fam span{font-family:var(--serif);font-size:13.5px;color:var(--ink-soft)}
+.pop details.gram div+div{margin-top:6px}
 .gw.it{font:500 1.35rem/1.15 var(--serif)}
 
 /* v6: correções de UI (escala única, contraste, blocos com função) */
@@ -592,7 +600,7 @@ button.conf{align-self:flex-start;font:600 12.5px var(--sans);border:0;backgroun
 
 /* v13: cards sem vazamento; expressões como uma unidade */
 .pop{width:240px;max-width:calc(100vw - 16px)}
-.pop .gw,.pop .pt,.pop .nota,.pop .exp,.pop .fam{overflow-wrap:anywhere;word-break:break-word}
+.pop .gw,.pop .pt,.pop .nota,.pop .exp,.pop .fam,.pop .lem{overflow-wrap:anywhere;word-break:break-word}
 .pop .gw.it{font-size:1.25rem}
 .pop .gw.it.longo{font-size:1.02rem}
 .fr{border-radius:6px;cursor:pointer}
@@ -851,7 +859,7 @@ __WEEK_JSON__
       var m = media[k];
       week.fotos[k] = { uri: "media/" + m.file, alt: m.alt, expl: m.expl, cred: m.cred, page: m.page };
     });
-    week.notas = mapN(g.notes); week.familia = mapN(g.family); week.gph = mapN(g.photos);
+    week.notas = mapN(g.notes); week.familia = mapN(g.family); week.lema = mapN(g.lemma); week.gph = mapN(g.photos);
     var au = week.audio && week.audio.greek;
     GA = !!au;
     week._G = au ? { uri: "audio/" + au.file, sent: au.sent, t: au.t, palavras: (function () {
@@ -1235,16 +1243,19 @@ __WEEK_JSON__
       var uriP = G && G.palavras[n];
       var fk = (week.gph || {})[n], foto = fk && week.fotos[fk];
       var fam = (week.familia || {})[n];
-      if (!tk[0] && !tk[2] && !foto && !pic && !nt[0] && !fam) return;
+      var lem = (week.lema || {})[n];
+      if (!tk[0] && !tk[2] && !foto && !pic && !nt[0] && !fam && !lem) return;
+      var mais = [lem && lem[2], nt[1], foto && foto.expl].filter(Boolean);
+      var famTx = fam ? String(fam[1]).split(/\s*Fontes?:/)[0].replace(/^=\s*/, "") : "";
       pop.innerHTML = (foto ? '<button type="button" class="fotoW" aria-label="Ampliar foto"><img class="foto" alt="' + esc(foto.alt) + '" src="' + foto.uri + '"><span>⤢ ampliar</span></button>' : "") + '<div class="top">' + (pic && !foto ? pic.s : "") + '<div><div class="gw">' + esc(g) + '</div><div class="tr">' + esc(tk[2] || "") + '</div></div></div>' +
         '<div class="pt">' + esc(tk[0] || "") + '</div>' +
+        (lem ? '<div class="lem"><b>' + esc(lem[0]) + '</b><span>' + esc(lem[1]) + '</span></div>' : "") +
         (nt[0] && !fam && nt[0] !== tk[0] ? '<div class="nota">' + esc(nt[0]) + '</div>' : "") +
-        (fam ? '<div class="fam"><b>' + esc(fam[0]) + '</b> ' + esc(fam[1]) + '</div>' : "") +
+        (fam ? '<div class="fam"><i>no português</i><b>' + esc(fam[0]) + '</b><span>' + esc(famTx) + '</span></div>' : "") +
         '<div class="row">' + (uriP ? '<button type="button" class="b-ouvir">▶ palavra</button>' : "") +
         (G ? '<button type="button" class="b-daqui">▶ daqui</button>' : "") +
         '<button type="button" class="b-esq" aria-pressed="' + (st.fail[g] ? "true" : "false") + '">⚑ esqueci</button></div>' +
-        (nt[1] ? '<details class="gram"><summary>ver mais</summary><div>' + esc(nt[1]) + '</div></details>' : "") +
-        (foto ? '<div class="exp">' + esc(foto.expl) + '</div>' : "");
+        (mais.length ? '<details class="gram"><summary>ver mais</summary>' + mais.map(function (m) { return '<div>' + esc(m) + '</div>'; }).join("") + '</details>' : "");
       pop.hidden = false; atual = w;
       var r = w.getBoundingClientRect(), W = document.documentElement.clientWidth;
       var left = Math.max(8, Math.min(r.left + window.scrollX + r.width / 2 - 105, W - 226));
