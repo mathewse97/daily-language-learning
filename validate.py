@@ -266,8 +266,8 @@ def validar_midia(d: dict) -> None:
                 erro(f"week.json · greek.lemma: falta o lema de {k!r} — o card mostra a forma de dicionário "
                      f"(ex.: πονεῖ → πονέω)")
         for k, v in lem.items():
-            if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) and x.strip() for x in v)):
-                erro(f"week.json · greek.lemma[{k!r}]: esperado [lema, classe e forma em português]")
+            if not (isinstance(v, list) and len(v) in (2, 3) and all(isinstance(x, str) and x.strip() for x in v)):
+                erro(f"week.json · greek.lemma[{k!r}]: esperado [lema, classe] ou [lema, classe, detalhe]")
     for k, v in (g.get("family") or {}).items():
         if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) and x.strip() for x in v)):
             erro(f"week.json · greek.family[{k!r}]: esperado [palavra, explicação]")
