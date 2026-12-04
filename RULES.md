@@ -133,20 +133,20 @@ recuperação de volta em leitura. Nas trilhas de italiano e inglês, que ainda 
 exercícios, as respostas vão no fim do cartão. O cartão de grego não tem gabarito porque
 não tem exercício além do Ἀνάμνησις.
 
-**17 · O apoio de leitura é interlinear, generoso e nunca é retirado como teste.** Todo
-texto grego é montado palavra a palavra: a glosa portuguesa acima, o grego no meio, a
-transliteração abaixo. A glosa é palavra por palavra, não tradução corrida — `ἐν τῷ ἀγρῷ`
-lê-se "em / o / campo", e é isso que se quer. O apoio some **por palavra, nunca por data**:
-uma palavra carrega glosa e transliteração enquanto o `exp` **da forma em que ela aparece**
-for menor que 5; ao chegar a 5 perde as duas e não as recupera. Forma nova de palavra
-conhecida — `χαίρουσιν` depois de `χαίρει`, `καλή` depois de `καλός` — recomeça com apoio
-completo: reconhecer uma forma não é reconhecer a outra. A revisão espaçada e o
-Ἀνάμνησις continuam por lema (invariante 15). Como contar está em `LEXICON_SCHEMA.md`. Enquanto o planejador não tiver contado ao
-menos uma semana inteira, **toda palavra leva apoio completo**. Logo abaixo do texto vem
-sempre um controle recolhido "Em português corrido" com a tradução natural do texto
-daquele dia. A tabela do alfabeto é permanente em todo cartão de grego, recolhida. Nunca
-uma linha romanizada em paralelo. Uma nota de som por lição, sobre som presente no texto
-daquele dia.
+**17 · O apoio de leitura é a tradução corrida de cada frase, generoso, e nunca é retirado como teste.** Todo
+texto grego é montado frase a frase: a tradução portuguesa natural da frase, em itálico, acima; o grego com a
+transliteração abaixo de cada palavra. A glosa de cada palavra — `ἐν τῷ ἀγρῷ` lê-se "em / o / campo" — não fica
+escrita acima do grego: abre ao toque na palavra, no card, que traz a glosa de **toda** palavra do texto, também
+das que já perderam a transliteração. A tradução da frase é apoio fixo: não some por data nem por `exp`; só o
+aluno a esconde, pelo botão de apoio. A transliteração some **por palavra, nunca por data**: uma palavra carrega
+transliteração enquanto o `exp` **da forma em que ela aparece** for menor que 5; ao chegar a 5 perde-a e não a
+recupera. Forma nova de palavra conhecida — `χαίρουσιν` depois de `χαίρει`, `καλή` depois de `καλός` — recomeça
+com a transliteração completa: reconhecer uma forma não é reconhecer a outra. A revisão espaçada e o Ἀνάμνησις
+continuam por lema (invariante 15). Como contar está em `LEXICON_SCHEMA.md`. Enquanto o planejador não tiver
+contado ao menos uma semana inteira, **toda palavra leva transliteração**. Como a tradução corrida já está em
+cada frase, não há controle "Em português corrido" no fim do texto. A tabela do alfabeto é permanente em todo
+cartão de grego, recolhida. Nunca uma linha romanizada em paralelo. Uma nota de som por lição, sobre som presente
+no texto daquele dia.
 
 **17b · O planejador mantém o `exp`.** Todo domingo ele conta as aparições de cada palavra
 nos textos publicados da semana e soma ao `exp` daquele item no Léxico — ao lema sempre, e
@@ -385,3 +385,13 @@ A invariante 18 dizia que toda produção é mental e seguida de um modelo para 
 As seções "Prova a dire" e "Say it" (e o modelo do gabarito) saíram, porque Mathews não
 compõe de cabeça: abre e lê. A regra passou a dizer isso. Mathews autorizou o ajuste em
 conversa, a 08/11/2026; a política de correção de `courses/ENGLISH_COURSE.md` foi alinhada.
+
+## Reconciliação — 04/12/2026
+
+Mathews pediu, em 29/11, que a tradução de apoio que fica visível seja o texto corrido, no lugar onde antes
+aparecia a glosa palavra a palavra (que passa a abrir ao toque), e autorizou a atualização da invariante 17 em
+conversa, a 04/12/2026. A página e o pacote (`greek.pt`, `greek.glossary`) já funcionavam assim desde a semana 12.
+
+| Antes | Agora | Por quê |
+|---|---|---|
+| 17 · glosa palavra a palavra acima do grego; "Em português corrido" recolhido no fim do texto | tradução corrida de cada frase acima do grego; glosa de cada palavra ao toque; sem o controle no fim | a glosa por palavra já abre no card ao tocar; o apoio sempre visível passa a ser o sentido da frase inteira |

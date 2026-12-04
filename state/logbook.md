@@ -82,11 +82,12 @@ mostra a imagem ao toque, de preferência um achado ou objeto da cultura (o plan
 Limite técnico: a Wikimedia segue bloqueando (HTTP 429) e o Openverse é barrado pelo proxy; as fotos da semana 12
 vêm do Met (domínio público), o que cobre bem o grego e pouco as palavras modernas do italiano e do inglês.
 
-**29/11 · divergência relatada, não corrigida (invariante 6): `RULES.md` 17 ficou desatualizada.** A página
-passou a mostrar, acima de cada frase grega, a tradução corrida dela (`greek.pt`), e a glosa de cada palavra
-vem só ao toque; a invariante 17 ainda diz que a glosa palavra a palavra fica acima de cada palavra e que há
-um controle "Em português corrido" no fim. Pedido de Mathews em conversa (29/11); reescrever a invariante é
-decisão dele. Também em `RULES.md`: dizer que toda palavra representável por imagem leva foto ao toque.
+**04/12 · divergência resolvida: `RULES.md` 17 reescrita por autorização de Mathews (04/12).** A invariante agora
+diz que a tradução corrida de cada frase fica acima do grego, que a glosa de cada palavra abre ao toque e que não há
+mais o controle "Em português corrido" no fim (reconciliação de 04/12 no fim do arquivo). Segue fora de `RULES.md`,
+por ele não ter pedido: a regra de que toda palavra representável por imagem leva foto ao toque, e o conteúdo do
+card do grego (lema, "no português"), que estão em `WEEK_PACKET_SCHEMA.md` e `TASK_PROMPTS.md`; a descrição do
+cartão na invariante 14 ainda cita o "português corrido, recolhido".
 
 **24/11 · vozes dos diálogos, decisão de Mathews:** nada de par masculino e feminino; só vozes masculinas,
 diferentes entre si. Inglês: `am_michael` e `am_adam`. Italiano: `im_nicola` (única voz masculina italiana do
