@@ -20,49 +20,50 @@ probed: —
 
 [GREEK]
 phase: 2
-lesson: 24 — semana 12, dia 6/7 (texto novo, cresce 3 → 13 frases)
+lesson: 25 — semana 13, dia 1/7 (texto novo, cresce 3 → 13 frases)
 apoio: por FORMA desde 04/10 — forma nova de palavra conhecida volta a ter glosa
   ([GR-FORMA] no léxico); exp do lema governa só o teste. Nota de forma, curiosidade
   e "Quem é quem" no cartão (RULES 14)
 setting: Ἀχαρναί, primavera de 432 a.C.
-words: 85 — 2 palavras novas na semana 12 (ὁ λύχνος e ἡ ἄμπελος); nenhum nome novo
+words: 87 — 2 palavras novas na semana 13 (ὁ τράγος e ἡ ἑορτή) e 1 nome novo (Διόνυσος)
 unlocked: presente ativo 3sg/3pl (-ουσι(ν) explicado na semana 5 e retomado na 6);
   artigo; 1ª/2ª decl. nom./ac.; plural nom. masc. (οἱ θεοί) e neutro em -α (τὰ ὀστᾶ),
   explicados em nota de forma; ἐν+dat. como bloco; πατήρ/μήτηρ só nom., como bloco;
   εἰς+ac; masc. em -ης (ὁ δεσπότης); τίς como sujeito; fase 2: genitivo sing. de posse (τοῦ Σίμου,
-  τοῦ Κλεισθένους) e feminino (τῆς Μελίττης, τῆς ἀμπέλου); ἡ ὁδός e ἡ ἄμπελος, femininas em -ος
+  τοῦ Κλεισθένους) e feminino (τῆς Μελίττης, τῆς ἀμπέλου); ἡ ὁδός e ἡ ἄμπελος, femininas em -ος;
+  genitivo de τράγος, ἑορτή e Διόνυσος (τοῦ τράγου, τῆς ἑορτῆς, τοῦ Διονύσου)
 cast: Κλεισθένης, Μέλιττα, Νικίας, Χλόη, Δᾶος, Σῖμος, Ἄργος; reais ou míticos, só em cena
-  pontual: Δημήτηρ (semana 9), Ὀδυσσεύς (8), Σωκράτης (7), Προμηθεύς e Ζεύς (6)
+  pontual: Δημήτηρ (semana 9), Διόνυσος (13, só o altar), Ὀδυσσεύς (8), Σωκράτης (7), Προμηθεύς e Ζεύς (6)
 recent: Odisseu e Argos (semana 8); o grão e Deméter (9); a oferenda (10); Simo na ágora (11);
-  Simo volta com uma lamparina (12)
+  Simo volta com uma lamparina (12); a festa de Dioniso em Acarnas (13)
 weak: ὁ καρπός, `missed` em 29/11 (caixa 1); volta no texto e no Ἀνάμνησις
 gate: 3 sábados seguidos com ≥10 das 13 frases entendidas, com o apoio escondido (coluna
   `frases` do checkin_log). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11.
   Portão da fase 2: particípio presente sem glosa em 2 textos seguidos
-next: semana 13: mais genitivo e a aldeia; ὅτι só depois; ritmo normal (nota 3)
+next: semana 14: decidir depois do check-in da semana 12 (ainda não recebido); ὅτι só depois
 
 [ITALIAN]
 phase: 1
-lesson: 16 — semana 12: Foro Romano (seg) / como chegar ao Coliseu, diálogo (qua) / Palio (sex)
+lesson: 17 — semana 13: Bolonha (seg) / tempo e cidade na rua, diálogo (qua) / Nápoles (sex)
 unlocked: artigos; preposições articuladas (nel/dal/sul/del/al); essere e avere completos;
   presente regular (-are, -ere, -ire); andare, venire, fare, potere, volere, dovere; in/a/di + artigo
   (nel, nella, nei, alla, della, al); di + artigo no plural (dei, delle); il ponte masculino;
   nessuno sem non; gli/i; da + cidade; chi = quem; clítico mi; ogni + singular
-recent: Ravenna, bar e Verona (semana 11); Foro, Coliseu (direções) e Palio (12)
+recent: Ravenna, bar e Verona (semana 11); Foro, Coliseu (direções) e Palio (12); Bolonha, tempo e Nápoles (13)
 weak: la folla, la cenere, il marmo, devono, i coloni, il signore: não vieram em 28/11
 gate: artigos + preposições articuladas sem erro em 2 produções
-next: diálogo na quarta: 13 tempo e cidade na rua, depois trem, mercado, pensão, restaurante
+next: diálogo na quarta: 14 trem ou ônibus, depois mercado, pensão, restaurante
 
 [ENGLISH]
-register_last: public writing
-lesson: 17 — semana 12, ritmo normal (nota 3): churrasco no Tennessee (ter) / licença de pesca
-  em Montana (qui) / contraste e acessibilidade (sáb)
+register_last: client-facing
+lesson: 18 — semana 13, ritmo normal (nota 3): café da manhã num diner em Montana (ter) / trilha e
+  urso, com o guarda-parque em Wyoming (qui) / e-mail de atraso a um cliente (sáb)
 topics_done: hierarquia visual; API de componente; acessibilidade; escaneabilidade;
   handoff; estudo de caso; pricing e scoping; design tokens; teste de usabilidade;
   rationale ao cliente; crítica assíncrona; problema no estudo de caso; rodada de revisões;
   pedir feedback; bio de portfólio; dizer não ao cliente; propor componente; resultados;
-  layout fluido; movimento; mensagens de erro; vida nos EUA (loja, camping, restaurante, pesca)
-collocations: 145
+  layout fluido; movimento; mensagens de erro; vida nos EUA (loja, camping, restaurante, pesca, diner, trilha)
+collocations: 160
 weak: —
 next: novo tópico; seguir rotação client/async/public; 5 colocações por texto
 
@@ -72,6 +73,8 @@ agendada anterior e não se aplicam mais; ver "Pendências registradas")
 ```
 
 ## Pendências registradas
+
+**05/12 · semana 13 composta antes do check-in da semana 12 (pedido de Mathews).** O pacote da semana 13 foi escrito no sábado, para ficar pronto antes de segunda, e **só entra no `main` depois do pacote de domingo (domingo, 06/12)**, para o entregador servir o domingo da semana 12. Pendente quando o check-in chegar: aplicar a rodada da semana 12 (notas, misses, dias lidos, as 13 frases do sábado, `exp` e caixas do léxico) e reconferir, no texto grego da 13, o apoio das formas cujo `exp` passar de 5; `LAST_REPORT` continua em 29/11. Auditoria mensal do primeiro domingo (passo 11): o grego das semanas 9 a 12 foi relido (acentos, enclíticas, contrações, concordância) e não achei erro; por isso não há `fix` na segunda.
 
 **29/11 · check-in da semana 11 consumido; semana 12 composta.** Notas GR 3 · IT 3 · EN 3; seis dias lidos; frases do
 sábado `—` (o campo do teste sumiu na fase 2; corrigido). Não vieram: ὁ καρπός, la folla, la cenere, il marmo, devono,

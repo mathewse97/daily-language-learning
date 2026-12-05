@@ -9,9 +9,9 @@
 > O significado dos campos está em `LEXICON_SCHEMA.md`. Sem ele estas linhas não
 > são interpretáveis.
 
-**Atualizado em:** 2026-11-29 · **Conteúdo:** semente + semanas 1–12 · 112 termos gregos ·
-31 formas em `[GR-FORMA]` · 22 itens de falsos amigos e interferência italiana · 130 colocações
-inglesas entregues e 15 da semana 12 a entregar · 9 itens testados nesta rodada (ver nota abaixo)
+**Atualizado em:** 2026-12-05 · **Conteúdo:** semente + semanas 1–13 · 115 termos gregos ·
+31 formas em `[GR-FORMA]` · 25 itens de falsos amigos e interferência italiana · 145 colocações
+inglesas entregues e 15 da semana 13 a entregar · a rodada da semana 12 (notas, misses, `exp`) ainda não foi aplicada (ver nota abaixo)
 
 ```
 FORMAT: term | gloss | phase | status | box | due | exp
@@ -130,6 +130,10 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 ὁ λύχνος | lamparina (τὸν λύχνον) | 2 | seen | 1 | — | 0
 ἡ ἄμπελος | vinha (feminina, 2ª decl.: τῆς ἀμπέλου) | 2 | seen | 1 | — | 0
 
+[GR] semana 13 — 2 itens novos, seen/box 1 (fase 2)
+ὁ τράγος | bode (τὸν τράγον, τοῦ τράγου) | 2 | seen | 1 | — | 0
+ἡ ἑορτή | festa (feminino, 1ª decl. em -η: τὴν ἑορτήν, τῆς ἑορτῆς) | 2 | seen | 1 | — | 0
+
 [GR-INTERROG] semeadas; uso a partir da semana 3
 τίς; | quem? | 1 | seen | 1 | — | 4
 τί; | o quê? | 1 | seen | 1 | — | 10
@@ -163,6 +167,7 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 Σωκράτης | Sócrates, ateniense real, ~37 anos em 432 — só nom./voc. até a fase 2 | 1 | seen | 1 | — | 24
 Ὀδυσσεύς | Odisseu (Ulisses), herói da Odisseia — só nom./voc. até a fase 2 | 1 | seen | 1 | — | 7
 Δημήτηρ | Deméter, deusa dos grãos — 3ª decl., só nom./voc. até a fase 2 | 1 | seen | 1 | — | 3
+Διόνυσος | Dioniso, deus do vinho e das festas — 2ª decl.: τοῦ Διονύσου | 2 | seen | 1 | — | 0
 
 [GR-FORMA] forma | lema | exp — formas que não são a de citação (desde a semana 4)
 τὸν Ἄργον | Ἄργος | 23
@@ -225,6 +230,9 @@ ogni sempre com singular (ogni estate) | — | 2 | seen | 1 | —
 si + 3ª pessoa = "reúne-se", "constrói-se" (si riunisce, si costruisce) | — | 2 | seen | 1 | —
 Lei: com um desconhecido, 3ª pessoa (prende la metro, va dritto) | — | 2 | seen | 1 | —
 nomes femininos em -a fazem plural em -e (una contrada, dieci contrade) | — | 1 | seen | 1 | —
+il Trecento é o século XIV (não “trezentos”); Duecento = XIII, Quattrocento = XV | — | 2 | seen | 1 | —
+o tempo: fa freddo, fa caldo, piove, c'è il sole (não “tem frio”) | — | 2 | seen | 1 | —
+clítico ti antes do verbo (ti aspetto = eu te espero) | — | 2 | seen | 1 | —
 
 [EN-COLLOC] frase | registro | entrega
 eye-tracking studies | client-facing | 2026-09-15
@@ -372,6 +380,21 @@ fails the check | public writing | 2026-12-05
 pale gray | public writing | 2026-12-05
 darken the text | public writing | 2026-12-05
 color pair | public writing | 2026-12-05
+looking for anything in particular | everyday | 2026-12-08
+try a pair on | everyday | 2026-12-08
+a little snug | everyday | 2026-12-08
+I'll take them | everyday | 2026-12-08
+break them in | everyday | 2026-12-08
+under Miller | everyday | 2026-12-10
+site twelve | everyday | 2026-12-10
+burn it here | everyday | 2026-12-10
+leftovers | everyday | 2026-12-10
+makes sense | everyday | 2026-12-10
+a heads-up | client-facing | 2026-12-12
+placeholder images | client-facing | 2026-12-12
+keeps moving | client-facing | 2026-12-12
+swap in | client-facing | 2026-12-12
+stay on track | client-facing | 2026-12-12
 ```
 
 As duas ambiguidades de formato que este arquivo carregava desde 14/09 foram resolvidas
@@ -449,3 +472,10 @@ caixa 1. `due` contado de 2026-11-29. `exp` somado da semana 11 por lema e por f
 Entraram seis linhas em `[GR-FORMA]` (τοῦ Σίμου, τοῦ Κλεισθένους, τὸν ὄνον, τὴν ὁδόν, μακρά, τὴν ἀγοράν). Novos na
 semana 12: ὁ λύχνος e ἡ ἄμπελος. Vencidos até o sábado 05/12 e tecidos no texto: ἐστί(ν), ἔχει, ὁρᾷ, φέρει,
 χαίρει, πονεῖ, καλός, μικρός, καί, εἰς, πρός, τὸ δῶρον, ὁ καρπός, παίζει e ἐν τῷ ἀγρῷ.
+
+**05/12 · semana 13 composta antes do check-in da semana 12.** A pedido de Mathews, a semana 13 foi composta no sábado 05/12, para
+ficar pronta antes de segunda. Por isso a rodada da semana 12 **não foi aplicada**: não há notas, nem misses, nem dias lidos, nem as
+13 frases do sábado; nenhum item mudou de caixa e nenhum `exp` da semana 12 foi somado. Entraram só os itens novos da semana 13
+(ὁ τράγος, ἡ ἑορτή e o nome Διόνυσος, `seen`, caixa 1, `exp` 0), as três linhas de interferência italiana e as 15 colocações inglesas. A
+decisão de quais formas levam apoio no texto da semana 13 usou o `exp` de 29/11; quando o check-in chegar, a rodada deve ser aplicada e
+o apoio das formas cujo `exp` passar de 5 deve ser reconferido antes de a semana 13 ir ao ar.
