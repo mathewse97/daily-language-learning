@@ -12,11 +12,11 @@
 Campos e contrato em `STATE_SCHEMA.md`.
 
 ```
-UPDATED: 2026-12-04
-DAY: 88
+UPDATED: 2026-12-05
+DAY: 89
 STREAK: 0
 LAST_REPORT: 2026-11-29 GR3 IT3 EN3
-probed: ὁ ἄρτος, ὁ βωμός, ἐσθίει, ὁ ἀγρός
+probed: —
 
 [GREEK]
 phase: 2
