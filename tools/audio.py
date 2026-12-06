@@ -214,7 +214,8 @@ def main() -> int:
             if c["lang"] == "en" and c.get("body") and c.get("title"):
                 arq = f"{pre}en{d['d']}.mp3"
                 toks = [(tk, re.sub(r"[“”\"]", "", tk) or None) for p in c["body"] for tk in p.split()]
-                if any(p.split() and ROTULO.match(p.split()[0]) for p in c["body"]):
+                rotulados = sum(1 for p in c["body"] if p.split() and ROTULO.match(p.split()[0]))
+                if rotulados >= max(2, len(c["body"]) // 2):          # diálogo: a maioria das falas abre com `Nome:`; um "Subject:" solto não conta
                     pars, vz = [], []
                     falantes = []
                     for p in c["body"]:
