@@ -15,7 +15,7 @@ Campos e contrato em `STATE_SCHEMA.md`.
 UPDATED: 2026-12-05
 DAY: 89
 STREAK: 0
-LAST_REPORT: 2026-11-29 GR3 IT3 EN3
+LAST_REPORT: 2026-12-06 GR4 IT4 EN4
 probed: —
 
 [GREEK]
@@ -36,7 +36,7 @@ cast: Κλεισθένης, Μέλιττα, Νικίας, Χλόη, Δᾶος, �
   pontual: Δημήτηρ (semana 9), Διόνυσος (13, só o altar), Ὀδυσσεύς (8), Σωκράτης (7), Προμηθεύς e Ζεύς (6)
 recent: Odisseu e Argos (semana 8); o grão e Deméter (9); a oferenda (10); Simo na ágora (11);
   Simo volta com uma lamparina (12); a festa de Dioniso em Acarnas (13)
-weak: ὁ καρπός, `missed` em 29/11 (caixa 1); volta no texto e no Ἀνάμνησις
+weak: ἡ ἄμπελος, `missed` em 06/12 (caixa 1; esquecida no card); volta no texto e no Ἀνάμνησις
 gate: 3 sábados seguidos com ≥10 das 13 frases entendidas, com o apoio escondido (coluna
   `frases` do checkin_log). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11.
   Portão da fase 2: particípio presente sem glosa em 2 textos seguidos
@@ -50,7 +50,7 @@ unlocked: artigos; preposições articuladas (nel/dal/sul/del/al); essere e aver
   (nel, nella, nei, alla, della, al); di + artigo no plural (dei, delle); il ponte masculino;
   nessuno sem non; gli/i; da + cidade; chi = quem; clítico mi; ogni + singular
 recent: Ravenna, bar e Verona (semana 11); Foro, Coliseu (direções) e Palio (12); Bolonha, tempo e Nápoles (13)
-weak: la folla, la cenere, il marmo, devono, i coloni, il signore: não vieram em 28/11
+weak: devono: não veio em 05/12
 gate: artigos + preposições articuladas sem erro em 2 produções
 next: diálogo na quarta: 14 trem ou ônibus, depois mercado, pensão, restaurante
 
@@ -74,7 +74,7 @@ agendada anterior e não se aplicam mais; ver "Pendências registradas")
 
 ## Pendências registradas
 
-**05/12 · semana 13 composta antes do check-in da semana 12 (pedido de Mathews).** O pacote da semana 13 foi escrito no sábado, para ficar pronto antes de segunda, e **só entra no `main` depois do pacote de domingo (domingo, 06/12)**, para o entregador servir o domingo da semana 12. Pendente quando o check-in chegar: aplicar a rodada da semana 12 (notas, misses, dias lidos, as 13 frases do sábado, `exp` e caixas do léxico) e reconferir, no texto grego da 13, o apoio das formas cujo `exp` passar de 5; `LAST_REPORT` continua em 29/11. Auditoria mensal do primeiro domingo (passo 11): o grego das semanas 9 a 12 foi relido (acentos, enclíticas, contrações, concordância) e não achei erro; por isso não há `fix` na segunda.
+**06/12 · check-in da semana 12 consumido; semana 13 ajustada.** Notas GR 4 · IT 4 · EN 4; sete dias lidos; 10 das 13 frases do sábado. Não veio: devono. Marcada como esquecida no card: ἀμπέλου (tratada como miss; ἡ ἄμπελος `missed`, caixa 1). A semana 13 tinha sido composta no sábado 05/12, antes do check-in; depois da rodada ela ganhou ἀμπέλου na frase 2, ἐν τῷ ἀγρῷ na frase 7 e devono no texto de segunda em italiano, e o Ἀνάμνησις passou a testar os itens vencidos. A semana 13 **só entra no `main` depois do pacote de domingo (06/12)**. Auditoria mensal do primeiro domingo (passo 11): o grego das semanas 9 a 12 foi relido (acentos, enclíticas, contrações, concordância) e não achei erro; por isso não há `fix` na segunda.
 
 **29/11 · check-in da semana 11 consumido; semana 12 composta.** Notas GR 3 · IT 3 · EN 3; seis dias lidos; frases do
 sábado `—` (o campo do teste sumiu na fase 2; corrigido). Não vieram: ὁ καρπός, la folla, la cenere, il marmo, devono,
