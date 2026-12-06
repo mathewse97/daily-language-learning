@@ -12,8 +12,8 @@
 Campos e contrato em `STATE_SCHEMA.md`.
 
 ```
-UPDATED: 2026-12-05
-DAY: 89
+UPDATED: 2026-12-06
+DAY: 90
 STREAK: 0
 LAST_REPORT: 2026-12-06 GR4 IT4 EN4
 probed: —
