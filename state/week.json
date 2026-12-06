@@ -103,6 +103,16 @@
           null
         ],
         [
+          "da, de",
+          "τῆς",
+          "tês"
+        ],
+        [
+          null,
+          "ἀμπέλου",
+          null
+        ],
+        [
           null,
           "φέρει.",
           null
@@ -280,6 +290,21 @@
         [
           null,
           "Νικίας",
+          null
+        ],
+        [
+          null,
+          "ἐν",
+          null
+        ],
+        [
+          "o",
+          "τῷ",
+          "tôi"
+        ],
+        [
+          null,
+          "ἀγρῷ",
           null
         ],
         [
@@ -593,12 +618,12 @@
     ],
     "pt": [
       "A festa de Dioniso é em Acarnas.",
-      "O burro de Simo leva o vinho.",
+      "O burro de Simo leva o vinho da vinha.",
       "Simo caminha em direção ao altar.",
       "Melita tem o pão, e Cloé leva o fruto.",
       "Daos leva o bode para a festa.",
       "O bode é pequeno, mas é bonito.",
-      "Nícias vê Argos, e Argos brinca.",
+      "Nícias vê Argos no campo, e Argos brinca.",
       "Clístenes sacrifica o bode, e Daos trabalha.",
       "A carne do bode é boa.",
       "Cloé come a carne, e Simo tem o vinho.",
@@ -806,6 +831,18 @@
       "χαίρει": [
         "se alegra",
         "khaírei"
+      ],
+      "ἀμπέλου": [
+        "da vinha",
+        "ampélou"
+      ],
+      "ἀγρῷ": [
+        "campo",
+        "agrôi"
+      ],
+      "τῷ": [
+        "o",
+        "tôi"
       ]
     },
     "lemma": {
@@ -1054,6 +1091,21 @@
         "χαίρω",
         "verbo",
         "3ª pessoa do singular do presente"
+      ],
+      "ἀμπέλου": [
+        "ἄμπελος",
+        "substantivo",
+        "feminino, genitivo"
+      ],
+      "ἀγρῷ": [
+        "ἀγρός",
+        "substantivo",
+        "masculino, dativo"
+      ],
+      "τῷ": [
+        "ὁ",
+        "artigo",
+        "dativo"
       ]
     },
     "notes": {
@@ -1092,6 +1144,10 @@
       "τράγου": [
         "do bode",
         "O genitivo de ὁ τράγος: τοῦ τράγου."
+      ],
+      "ἀμπέλου": [
+        "da vinha",
+        "ἡ ἄμπελος é a vinha, a planta de que vêm as uvas e o vinho."
       ]
     },
     "family": {
@@ -1154,6 +1210,10 @@
       "Μέλιττα": [
         "Melissa",
         "“abelha”, de μέλι “mel”. Fonte: Etymonline, “Melissa”."
+      ],
+      "ἀγρῷ": [
+        "agronomia · agrônomo",
+        "ἀγρός = “campo”. Fontes: Etymonline, “agro-”; Merriam-Webster, “agronomy”."
       ]
     },
     "photos": {
@@ -1172,7 +1232,9 @@
       "ἄρτον": "pao",
       "καρπὸν": "fruto",
       "δῶρον": "dom",
-      "ὀστοῦν": "osso"
+      "ὀστοῦν": "osso",
+      "ἀμπέλου": "uvas",
+      "ἀγρῷ": "arado"
     },
     "cast": [
       [
@@ -1397,6 +1459,20 @@
         "expl": "Chous (jarra de vinho) ático de figuras vermelhas, de cerca de 420 a.C. Faz parte do serviço de vinho: ὁ οἶνος.",
         "cred": "Terracotta oinochoe: chous (jug), ca. 420 BCE. The Metropolitan Museum of Art, domínio público.",
         "page": "https://www.metmuseum.org/art/collection/search/248096"
+      },
+      "uvas": {
+        "file": "uvas.jpg",
+        "alt": "Frasco de vidro em forma de cacho de uvas",
+        "expl": "Frasco de vidro romano, do século I d.C., em forma de cacho de uvas. É posterior à nossa cena, mas mostra as uvas, o fruto da vinha (ἄμπελος).",
+        "cred": "Glass bottle shaped like a bunch of grapes, 1st century  CE. The Metropolitan Museum of Art, domínio público.",
+        "page": "https://www.metmuseum.org/art/collection/search/245388"
+      },
+      "arado": {
+        "file": "arado.jpg",
+        "alt": "Estatueta de bronze com uma cena de aragem",
+        "expl": "Estatueta de bronze grega, da primeira metade do século VI a.C., com uma cena de aragem. Mostra o trabalho no campo, ὁ ἀγρός.",
+        "cred": "Bronze statuette of a plowing scene, First half of 6th century BCE. The Metropolitan Museum of Art, domínio público.",
+        "page": "https://www.metmuseum.org/art/collection/search/902320"
       }
     }
   },
@@ -1414,24 +1490,24 @@
             "prompts": [
               "“o fruto, a colheita” → ?",
               "“se alegra” → ?",
-              "“em direção a” → ?",
-              "“o presente” → ?"
+              "“a vinha” → ?",
+              "“para dentro de” → ?"
             ],
             "key": [
               "ὁ καρπός",
               "χαίρει",
-              "πρός (+ac)",
-              "τὸ δῶρον"
+              "ἡ ἄμπελος",
+              "εἰς (+ac)"
             ],
             "probed": [
               "ὁ καρπός",
               "χαίρει",
-              "πρός (+ac)",
-              "τὸ δῶρον"
+              "ἡ ἄμπελος",
+              "εἰς (+ac)"
             ]
           },
           "upTo": 3,
-          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho. Simo caminha em direção ao altar.",
+          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho da vinha. Simo caminha em direção ao altar.",
           "form": "<span class=\"gi\">τοῦ Διονύσου</span> = “de Dioniso”: o mesmo <span class=\"gi\">-ου</span> de <span class=\"gi\">τοῦ Σίμου</span>. Nomes masculinos em <span class=\"gi\">-ος</span> fazem o genitivo em <span class=\"gi\">-ου</span>.",
           "sound": "O <span class=\"gi\">ου</span> de <span class=\"gi\">τοῦ</span> é um u longo, como o “u” de “luz” esticado.",
           "curio": "Nos demes da Ática, no mês de Poseidon (por volta de dezembro e janeiro), celebrava-se a festa rural de Dioniso: uma procissão até o altar do deus, o sacrifício de um bode e um banquete. Acarnas, o maior demo da Ática, tinha santuários de Dioniso. (Wikipedia, “Dionysia”; Wikipedia, “Acharnae”; Smith, Dictionary of Greek and Roman Antiquities, 1871)",
@@ -1589,7 +1665,7 @@
               "devono"
             ]
           },
-          "text": "A Bologna, nel centro storico, ci sono due torri medievali: la torre degli Asinelli e la Garisenda. La torre degli Asinelli è alta quasi cento metri, e dalla cima si vede tutta la città. La Garisenda pende molto: all'inizio è alta circa sessanta metri, ma nel Trecento i bolognesi accorciano la torre. Anche Dante nomina la Garisenda nell'Inferno. L'università di Bologna è molto antica: la data tradizionale della fondazione è il 1088 (millottantotto). I portici della città sono lunghi circa 62 (sessantadue) chilometri, e dal 2021 (duemilaventuno) sono patrimonio mondiale dell'UNESCO.",
+          "text": "A Bologna, nel centro storico, ci sono due torri medievali: la torre degli Asinelli e la Garisenda. La torre degli Asinelli è alta quasi cento metri, e dalla cima si vede tutta la città. La Garisenda pende molto: all'inizio è alta circa sessanta metri, ma nel Trecento i bolognesi accorciano la torre. Anche Dante nomina la Garisenda nell'Inferno. L'università di Bologna è molto antica: la data tradizionale della fondazione è il 1088 (millottantotto). I portici della città sono lunghi circa 62 (sessantadue) chilometri, e dal 2021 (duemilaventuno) sono patrimonio mondiale dell'UNESCO. Quando piove, i turisti non devono aprire l'ombrello: camminano sotto i portici.",
           "tap": {
             "w": {
               "a": [
@@ -1815,6 +1891,42 @@
               "dell'unesco": [
                 "da UNESCO",
                 "dell' = di + l'."
+              ],
+              "quando": [
+                "quando",
+                ""
+              ],
+              "piove": [
+                "chove",
+                "piovere = chover."
+              ],
+              "turisti": [
+                "turistas",
+                ""
+              ],
+              "non": [
+                "não",
+                ""
+              ],
+              "devono": [
+                "precisam, devem",
+                "devono é de dovere: eles precisam. Depois dele vem o infinitivo."
+              ],
+              "aprire": [
+                "abrir",
+                ""
+              ],
+              "l'ombrello": [
+                "o guarda-chuva",
+                ""
+              ],
+              "camminano": [
+                "caminham",
+                ""
+              ],
+              "sotto": [
+                "debaixo de",
+                ""
               ]
             },
             "p": {
@@ -1858,13 +1970,18 @@
               "la data tradizionale della fondazione": [
                 "a data tradicional da fundação",
                 ""
+              ],
+              "non devono aprire": [
+                "não precisam abrir",
+                "devono é de dovere; depois dele o outro verbo fica no infinitivo."
               ]
             },
             "f": {
               "torri": "torri",
               "torre": "torri",
               "portici": "portici",
-              "l'università": "universita"
+              "l'università": "universita",
+              "l'ombrello": "ombrello"
             }
           },
           "questions": [
@@ -2006,7 +2123,19 @@
               40.17,
               40.44,
               41.14,
-              41.79
+              41.79,
+              43.35,
+              44.14,
+              44.66,
+              44.89,
+              45.34,
+              45.69,
+              46.04,
+              46.34,
+              47.04,
+              47.59,
+              48.02,
+              47.89
             ]
           }
         }
@@ -2024,24 +2153,24 @@
             "prompts": [
               "“o fruto, a colheita” → ?",
               "“se alegra” → ?",
-              "“em direção a” → ?",
-              "“o presente” → ?"
+              "“a vinha” → ?",
+              "“para dentro de” → ?"
             ],
             "key": [
               "ὁ καρπός",
               "χαίρει",
-              "πρός (+ac)",
-              "τὸ δῶρον"
+              "ἡ ἄμπελος",
+              "εἰς (+ac)"
             ],
             "probed": [
               "ὁ καρπός",
               "χαίρει",
-              "πρός (+ac)",
-              "τὸ δῶρον"
+              "ἡ ἄμπελος",
+              "εἰς (+ac)"
             ]
           },
           "upTo": 5,
-          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa.",
+          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho da vinha. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa.",
           "form": "<span class=\"gi\">τὴν ἑορτήν</span> = “a festa”, depois de <span class=\"gi\">εἰς</span>: <span class=\"gi\">ἑορτή</span> termina em <span class=\"gi\">-η</span>, por isso o acusativo é <span class=\"gi\">-ην</span>; em <span class=\"gi\">οἰκία</span> → <span class=\"gi\">οἰκίαν</span> o <span class=\"gi\">-α</span> se mantém.",
           "sound": "O <span class=\"gi\">φ</span> de <span class=\"gi\">φέρει</span> é um p seguido de um sopro de ar, como se dissesse “p-h”; não é um f."
         },
@@ -2365,21 +2494,21 @@
             "prompts": [
               "“o fruto, a colheita” → ?",
               "“se alegra” → ?",
-              "“em direção a” → ?"
+              "“a vinha” → ?"
             ],
             "key": [
               "ὁ καρπός",
               "χαίρει",
-              "πρός (+ac)"
+              "ἡ ἄμπελος"
             ],
             "probed": [
               "ὁ καρπός",
               "χαίρει",
-              "πρός (+ac)"
+              "ἡ ἄμπελος"
             ]
           },
           "upTo": 7,
-          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos, e Argos brinca.",
+          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho da vinha. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos no campo, e Argos brinca.",
           "sound": "O <span class=\"gi\">ᾷ</span> de <span class=\"gi\">ὁρᾷ</span> é um a longo com um i leve no fim: “ái”."
         },
         {
@@ -2828,26 +2957,26 @@
           "min": "~10 min",
           "recall": {
             "prompts": [
-              "“trabalha” → ?",
-              "“para dentro de” → ?",
-              "“o pão” → ?",
-              "“come” → ?"
+              "“o presente” → ?",
+              "“tem” → ?",
+              "“vê” → ?",
+              "“pequeno” → ?"
             ],
             "key": [
-              "πονεῖ",
-              "εἰς (+ac)",
-              "ὁ ἄρτος",
-              "ἐσθίει"
+              "τὸ δῶρον",
+              "ἔχει",
+              "ὁρᾷ",
+              "μικρός, -ά, -όν"
             ],
             "probed": [
-              "πονεῖ",
-              "εἰς (+ac)",
-              "ὁ ἄρτος",
-              "ἐσθίει"
+              "τὸ δῶρον",
+              "ἔχει",
+              "ὁρᾷ",
+              "μικρός, -ά, -όν"
             ]
           },
           "upTo": 9,
-          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos, e Argos brinca. Clístenes sacrifica o bode, e Daos trabalha. A carne do bode é boa.",
+          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho da vinha. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos no campo, e Argos brinca. Clístenes sacrifica o bode, e Daos trabalha. A carne do bode é boa.",
           "form": "<span class=\"gi\">τοῦ τράγου</span> = “do bode”: <span class=\"gi\">τράγος</span> faz o genitivo em <span class=\"gi\">-ου</span>. E <span class=\"gi\">καλόν</span> é <span class=\"gi\">καλός</span> no neutro, porque <span class=\"gi\">τὸ κρέας</span> é neutro.",
           "sound": "O <span class=\"gi\">θ</span> de <span class=\"gi\">θύει</span> é um t seguido de um sopro de ar, como se dissesse “t-h”.",
           "curio": "A palavra “tragédia” vem do grego tragōidía, “canto do bode” (τράγος + ᾠδή). Por que o bode, ninguém sabe ao certo: as hipóteses vão de um bode dado como prêmio a atores vestidos com peles de bode. (Britannica, “tragedy”; Metropolitan Opera, “The Surprising Etymology of Tragedy”)"
@@ -3257,26 +3386,26 @@
           "min": "~10 min",
           "recall": {
             "prompts": [
-              "“trabalha” → ?",
-              "“para dentro de” → ?",
-              "“o pão” → ?",
-              "“come” → ?"
+              "“o presente” → ?",
+              "“tem” → ?",
+              "“vê” → ?",
+              "“pequeno” → ?"
             ],
             "key": [
-              "πονεῖ",
-              "εἰς (+ac)",
-              "ὁ ἄρτος",
-              "ἐσθίει"
+              "τὸ δῶρον",
+              "ἔχει",
+              "ὁρᾷ",
+              "μικρός, -ά, -όν"
             ],
             "probed": [
-              "πονεῖ",
-              "εἰς (+ac)",
-              "ὁ ἄρτος",
-              "ἐσθίει"
+              "τὸ δῶρον",
+              "ἔχει",
+              "ὁρᾷ",
+              "μικρός, -ά, -όν"
             ]
           },
           "upTo": 11,
-          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos, e Argos brinca. Clístenes sacrifica o bode, e Daos trabalha. A carne do bode é boa. Cloé come a carne, e Simo tem o vinho. Argos tem o osso do bode.",
+          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho da vinha. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos no campo, e Argos brinca. Clístenes sacrifica o bode, e Daos trabalha. A carne do bode é boa. Cloé come a carne, e Simo tem o vinho. Argos tem o osso do bode.",
           "sound": "O <span class=\"gi\">ο</span> de <span class=\"gi\">ὀστοῦν</span> é um o curto e fechado, como o “o” de “bolo” dito rápido."
         },
         {
@@ -3800,7 +3929,7 @@
           "min": "~10 min",
           "setting": "Teste das 13 frases: toque no texto até sumirem a glosa e a transliteração, leia as 13 frases e conte quantas você entendeu.",
           "upTo": 13,
-          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos, e Argos brinca. Clístenes sacrifica o bode, e Daos trabalha. A carne do bode é boa. Cloé come a carne, e Simo tem o vinho. Argos tem o osso do bode. O presente da festa é bom, e Clístenes se alegra. Nícias vê o altar de Dioniso e se alegra.",
+          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho da vinha. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos no campo, e Argos brinca. Clístenes sacrifica o bode, e Daos trabalha. A carne do bode é boa. Cloé come a carne, e Simo tem o vinho. Argos tem o osso do bode. O presente da festa é bom, e Clístenes se alegra. Nícias vê o altar de Dioniso e se alegra.",
           "form": "<span class=\"gi\">τῆς ἑορτῆς</span> = “da festa”: o genitivo dos femininos em <span class=\"gi\">-η</span> é <span class=\"gi\">-ης</span>, como <span class=\"gi\">τῆς Μελίττης</span>.",
           "sound": "O <span class=\"gi\">η</span> de <span class=\"gi\">ἑορτῆς</span> é um e longo e aberto, como o “é” de “café” esticado."
         },
@@ -4184,7 +4313,7 @@
           "lang": "gr",
           "min": "~10 min",
           "upTo": 13,
-          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos, e Argos brinca. Clístenes sacrifica o bode, e Daos trabalha. A carne do bode é boa. Cloé come a carne, e Simo tem o vinho. Argos tem o osso do bode. O presente da festa é bom, e Clístenes se alegra. Nícias vê o altar de Dioniso e se alegra.",
+          "pt": "A festa de Dioniso é em Acarnas. O burro de Simo leva o vinho da vinha. Simo caminha em direção ao altar. Melita tem o pão, e Cloé leva o fruto. Daos leva o bode para a festa. O bode é pequeno, mas é bonito. Nícias vê Argos no campo, e Argos brinca. Clístenes sacrifica o bode, e Daos trabalha. A carne do bode é boa. Cloé come a carne, e Simo tem o vinho. Argos tem o osso do bode. O presente da festa é bom, e Clístenes se alegra. Nícias vê o altar de Dioniso e se alegra.",
           "sound": "O <span class=\"gi\">υ</span> de <span class=\"gi\">Διονύσου</span> é um i dito com os lábios arredondados, como para um u."
         },
         {
@@ -4225,51 +4354,51 @@
         ],
         [
           4.05,
-          6.75
+          7.38
         ],
         [
-          7.45,
-          10.32
+          8.07,
+          10.95
         ],
         [
-          11.03,
-          15.12
+          11.65,
+          15.75
         ],
         [
-          15.82,
-          19.1
+          16.45,
+          19.72
         ],
         [
-          19.8,
-          22.87
+          20.42,
+          23.5
         ],
         [
-          23.57,
-          27.35
+          24.2,
+          28.75
         ],
         [
-          28.05,
-          31.57
+          29.45,
+          32.97
         ],
         [
-          32.27,
-          34.95
+          33.67,
+          36.35
         ],
         [
-          35.65,
-          39.62
+          37.05,
+          41.02
         ],
         [
-          40.32,
-          43.05
+          41.72,
+          44.45
         ],
         [
-          43.75,
-          48.22
+          45.15,
+          49.62
         ],
         [
-          48.92,
-          52.8
+          50.32,
+          54.2
         ]
       ],
       "t": [
@@ -4289,121 +4418,126 @@
           5.39,
           5.79,
           5.99,
-          6.31
+          6.31,
+          6.59,
+          6.96
         ],
         [
-          7.45,
-          7.89,
-          8.62,
-          8.89,
-          9.21,
-          9.59
+          8.07,
+          8.51,
+          9.24,
+          9.51,
+          9.84,
+          10.21
         ],
         [
-          11.03,
-          11.54,
-          12.29,
-          12.62,
-          12.99,
-          13.44,
-          13.71,
-          13.99,
-          14.21,
-          14.29,
-          14.69
+          11.65,
+          12.16,
+          12.91,
+          13.24,
+          13.61,
+          14.06,
+          14.34,
+          14.61,
+          14.84,
+          14.91,
+          15.31
         ],
         [
-          15.82,
-          16.27,
-          16.86,
-          17.14,
-          17.61,
-          17.96,
-          18.11,
-          18.74
+          16.45,
+          16.89,
+          17.49,
+          17.77,
+          18.24,
+          18.59,
+          18.74,
+          19.36
         ],
         [
-          19.8,
-          20.24,
-          21.01,
-          21.54,
-          22.04,
-          22.36
+          20.42,
+          20.86,
+          21.64,
+          22.16,
+          22.66,
+          22.99
         ],
         [
-          23.57,
-          24.01,
-          24.81,
-          25.06,
+          24.2,
+          24.64,
           25.44,
-          25.99,
-          26.16,
-          26.36,
-          26.74
+          25.74,
+          25.96,
+          26.46,
+          26.64,
+          26.99,
+          27.41,
+          27.66,
+          27.84,
+          28.16
         ],
         [
-          28.05,
-          28.49,
-          29.61,
-          29.71,
-          30.11,
-          30.59,
-          30.74,
-          30.99,
-          31.31
+          29.45,
+          29.89,
+          31.01,
+          31.11,
+          31.51,
+          31.99,
+          32.14,
+          32.39,
+          32.71
         ],
         [
-          32.27,
-          32.81,
-          33.44,
-          33.69,
-          34.19,
-          34.49
+          33.67,
+          34.21,
+          34.84,
+          35.09,
+          35.59,
+          35.89
         ],
         [
-          35.65,
-          36.16,
-          36.64,
-          36.81,
-          37.29,
-          38.02,
-          38.19,
-          38.39,
+          37.05,
+          37.56,
+          38.04,
+          38.21,
           38.69,
-          38.89,
-          39.14
+          39.41,
+          39.59,
+          39.79,
+          40.09,
+          40.29,
+          40.54
         ],
         [
-          40.32,
-          40.76,
-          41.49,
-          41.69,
-          42.09,
-          42.29,
-          42.71
+          41.72,
+          42.16,
+          42.89,
+          43.09,
+          43.49,
+          43.69,
+          44.11
         ],
         [
-          43.75,
-          44.29,
-          44.89,
-          45.39,
-          45.99,
-          46.31,
-          46.61,
-          46.91,
-          46.99,
-          47.69
+          45.15,
+          45.69,
+          46.29,
+          46.79,
+          47.39,
+          47.71,
+          48.01,
+          48.31,
+          48.39,
+          49.09
         ],
         [
-          48.92,
-          49.36,
-          50.16,
-          50.41,
-          50.89,
-          51.11,
-          51.69,
-          52.01,
-          52.19
+          50.32,
+          50.76,
+          51.56,
+          51.81,
+          52.29,
+          52.51,
+          53.09,
+          53.41,
+          53.59
         ]
       ],
       "words": {
@@ -4419,47 +4553,50 @@
         "Σίμου": "w13_grc_09.mp3",
         "τὸν": "w13_grc_10.mp3",
         "οἶνον": "w13_grc_11.mp3",
-        "φέρει": "w13_grc_12.mp3",
-        "Σῖμος": "w13_grc_13.mp3",
-        "πρὸς": "w13_grc_14.mp3",
-        "βωμὸν": "w13_grc_15.mp3",
-        "βαδίζει": "w13_grc_16.mp3",
-        "Μέλιττα": "w13_grc_17.mp3",
-        "ἄρτον": "w13_grc_18.mp3",
-        "ἔχει": "w13_grc_19.mp3",
-        "καὶ": "w13_grc_20.mp3",
-        "ἡ": "w13_grc_21.mp3",
-        "Χλόη": "w13_grc_22.mp3",
-        "καρπὸν": "w13_grc_23.mp3",
-        "Δᾶος": "w13_grc_24.mp3",
-        "τράγον": "w13_grc_25.mp3",
-        "εἰς": "w13_grc_26.mp3",
-        "τὴν": "w13_grc_27.mp3",
-        "ἑορτὴν": "w13_grc_28.mp3",
-        "τράγος": "w13_grc_29.mp3",
-        "μικρός": "w13_grc_30.mp3",
-        "ἀλλὰ": "w13_grc_31.mp3",
-        "καλός": "w13_grc_32.mp3",
-        "Νικίας": "w13_grc_33.mp3",
-        "Ἄργον": "w13_grc_34.mp3",
-        "ὁρᾷ": "w13_grc_35.mp3",
-        "ὁ": "w13_grc_36.mp3",
-        "Ἄργος": "w13_grc_37.mp3",
-        "παίζει": "w13_grc_38.mp3",
-        "Κλεισθένης": "w13_grc_39.mp3",
-        "θύει": "w13_grc_40.mp3",
-        "πονεῖ": "w13_grc_41.mp3",
-        "Τὸ": "w13_grc_42.mp3",
-        "κρέας": "w13_grc_43.mp3",
-        "τράγου": "w13_grc_44.mp3",
-        "καλόν": "w13_grc_45.mp3",
-        "τὸ": "w13_grc_46.mp3",
-        "ἐσθίει": "w13_grc_47.mp3",
-        "ὀστοῦν": "w13_grc_48.mp3",
-        "δῶρον": "w13_grc_49.mp3",
-        "τῆς": "w13_grc_50.mp3",
-        "ἑορτῆς": "w13_grc_51.mp3",
-        "χαίρει": "w13_grc_52.mp3"
+        "τῆς": "w13_grc_12.mp3",
+        "ἀμπέλου": "w13_grc_13.mp3",
+        "φέρει": "w13_grc_14.mp3",
+        "Σῖμος": "w13_grc_15.mp3",
+        "πρὸς": "w13_grc_16.mp3",
+        "βωμὸν": "w13_grc_17.mp3",
+        "βαδίζει": "w13_grc_18.mp3",
+        "Μέλιττα": "w13_grc_19.mp3",
+        "ἄρτον": "w13_grc_20.mp3",
+        "ἔχει": "w13_grc_21.mp3",
+        "καὶ": "w13_grc_22.mp3",
+        "ἡ": "w13_grc_23.mp3",
+        "Χλόη": "w13_grc_24.mp3",
+        "καρπὸν": "w13_grc_25.mp3",
+        "Δᾶος": "w13_grc_26.mp3",
+        "τράγον": "w13_grc_27.mp3",
+        "εἰς": "w13_grc_28.mp3",
+        "τὴν": "w13_grc_29.mp3",
+        "ἑορτὴν": "w13_grc_30.mp3",
+        "τράγος": "w13_grc_31.mp3",
+        "μικρός": "w13_grc_32.mp3",
+        "ἀλλὰ": "w13_grc_33.mp3",
+        "καλός": "w13_grc_34.mp3",
+        "Νικίας": "w13_grc_35.mp3",
+        "τῷ": "w13_grc_36.mp3",
+        "ἀγρῷ": "w13_grc_37.mp3",
+        "Ἄργον": "w13_grc_38.mp3",
+        "ὁρᾷ": "w13_grc_39.mp3",
+        "ὁ": "w13_grc_40.mp3",
+        "Ἄργος": "w13_grc_41.mp3",
+        "παίζει": "w13_grc_42.mp3",
+        "Κλεισθένης": "w13_grc_43.mp3",
+        "θύει": "w13_grc_44.mp3",
+        "πονεῖ": "w13_grc_45.mp3",
+        "Τὸ": "w13_grc_46.mp3",
+        "κρέας": "w13_grc_47.mp3",
+        "τράγου": "w13_grc_48.mp3",
+        "καλόν": "w13_grc_49.mp3",
+        "τὸ": "w13_grc_50.mp3",
+        "ἐσθίει": "w13_grc_51.mp3",
+        "ὀστοῦν": "w13_grc_52.mp3",
+        "δῶρον": "w13_grc_53.mp3",
+        "ἑορτῆς": "w13_grc_54.mp3",
+        "χαίρει": "w13_grc_55.mp3"
       }
     }
   }
