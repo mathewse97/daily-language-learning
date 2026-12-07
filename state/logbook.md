@@ -12,11 +12,11 @@
 Campos e contrato em `STATE_SCHEMA.md`.
 
 ```
-UPDATED: 2026-12-06
-DAY: 90
+UPDATED: 2026-12-07
+DAY: 91
 STREAK: 0
 LAST_REPORT: 2026-12-06 GR4 IT4 EN4
-probed: —
+probed: ὁ καρπός, χαίρει, ἡ ἄμπελος, εἰς (+ac)
 
 [GREEK]
 phase: 2
