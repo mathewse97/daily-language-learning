@@ -12,15 +12,15 @@
 Campos e contrato em `STATE_SCHEMA.md`.
 
 ```
-UPDATED: 2026-12-07
-DAY: 91
+UPDATED: 2026-12-08
+DAY: 92
 STREAK: 0
 LAST_REPORT: 2026-12-06 GR4 IT4 EN4
 probed: ὁ καρπός, χαίρει, ἡ ἄμπελος, εἰς (+ac)
 
 [GREEK]
 phase: 2
-lesson: 25 — semana 13, dia 1/7 (texto novo, cresce 3 → 13 frases)
+lesson: 25 — semana 13, dia 2/7 (texto novo, cresce 3 → 13 frases)
 apoio: por FORMA desde 04/10 — forma nova de palavra conhecida volta a ter glosa
   ([GR-FORMA] no léxico); exp do lema governa só o teste. Nota de forma, curiosidade
   e "Quem é quem" no cartão (RULES 14)
