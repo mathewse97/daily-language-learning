@@ -375,7 +375,7 @@ def validar_manifesto() -> None:
     if not secao:
         erro("README.md não tem a seção '## Manifesto'")
         return
-    listados = set(re.findall(r"`([A-Za-z0-9_./-]+\.(?:md|json|py|html|js))`",
+    listados = set(re.findall(r"`([A-Za-z0-9_./-]+\.(?:md|json|py|html))`",
                               secao.group(1)))
 
     no_disco = set()
