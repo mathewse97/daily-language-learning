@@ -9,9 +9,9 @@
 > O significado dos campos está em `LEXICON_SCHEMA.md`. Sem ele estas linhas não
 > são interpretáveis.
 
-**Atualizado em:** 2026-12-06 · **Conteúdo:** semente + semanas 1–13 · 115 termos gregos ·
-34 formas em `[GR-FORMA]` · 25 itens de falsos amigos e interferência italiana · 145 colocações
-inglesas entregues e 15 da semana 13 a entregar · 10 itens testados nesta rodada (ver nota abaixo)
+**Atualizado em:** 2026-12-13 · **Conteúdo:** semente + semanas 1–14 · 115 termos gregos ·
+40 formas em `[GR-FORMA]` · 28 itens de falsos amigos e interferência italiana · 160 colocações
+inglesas entregues e 15 da semana 14 a entregar · 8 itens testados nesta rodada (ver nota abaixo)
 
 ```
 FORMAT: term | gloss | phase | status | box | due | exp
@@ -27,22 +27,22 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
         Forma de citação: exp do lema menos a soma das suas linhas em [GR-FORMA].
 
 [GR] semente + semana 1 — 60 itens, todos seen/box 1
-ἐστί(ν) / εἰσί(ν) | ser | 1 | recalled | 1 | 2026-11-16 | 175
+ἐστί(ν) / εἰσί(ν) | ser | 1 | recalled | 1 | 2026-11-16 | 189
 λέγει | dizer, contar | 1 | recalled | 5 | 2027-01-21 | 41
 ἀκούει | ouvir | 1 | seen | 1 | — | 7
-ἔχει | ter | 1 | recalled | 2 | 2026-11-25 | 75
-ὁρᾷ | ver | 1 | recalled | 4 | 2026-11-08 | 82
-φέρει | levar | 1 | recalled | 5 | 2027-02-04 | 92
+ἔχει | ter | 1 | recalled | 3 | 2026-12-20 | 84
+ὁρᾷ | ver | 1 | recalled | 5 | 2027-02-11 | 87
+φέρει | levar | 1 | recalled | 5 | 2027-02-04 | 108
 οἰκεῖ | morar | 1 | seen | 1 | — | 14
-βαδίζει | caminhar | 1 | seen | 1 | — | 31
+βαδίζει | caminhar | 1 | seen | 1 | — | 37
 διώκει | perseguir | 1 | seen | 1 | — | 0
 ἀποκτείνει | matar | 1 | seen | 1 | — | 0
-χαίρει | alegrar-se | 1 | missed | 1 | 2026-11-16 | 57
+χαίρει | alegrar-se | 1 | recalled | 2 | 2026-12-16 | 59
 καθεύδει | dormir | 1 | seen | 1 | — | 0
 τελευτᾷ | terminar | 1 | seen | 1 | — | 6
 φιλεῖ | amar | 1 | seen | 1 | — | 12
 θαυμάζει | admirar | 1 | seen | 1 | — | 5
-πονεῖ | trabalhar | 1 | recalled | 3 | 2026-12-13 | 36
+πονεῖ | trabalhar | 1 | recalled | 3 | 2026-12-13 | 39
 καλεῖ | chamar | 1 | seen | 1 | — | 0
 μένει | permanecer | 1 | seen | 1 | — | 2
 ὁ θεός | deus | 1 | seen | 1 | — | 4
@@ -53,7 +53,7 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 ὁ ναός | templo | 1 | seen | 1 | — | 0
 ὁ πόλεμος | guerra | 1 | seen | 1 | — | 0
 ὁ οἶκος | casa | 1 | seen | 1 | — | 0
-ὁ ἀγρός | campo | 1 | recalled | 5 | 2027-02-04 | 39
+ὁ ἀγρός | campo | 1 | recalled | 5 | 2027-02-04 | 43
 ὁ ἥλιος | sol | 1 | seen | 1 | — | 0
 ὁ δοῦλος | escravo | 1 | seen | 1 | — | 5
 ὁ υἱός | filho | 1 | seen | 1 | — | 6
@@ -70,35 +70,35 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 ἡ κόρη | moça | 1 | seen | 1 | — | 6
 ἡ ἡμέρα | dia | 1 | seen | 1 | — | 0
 ἡ γῆ | terra | 1 | seen | 1 | — | 0
-καλός, -ή, -όν | belo, bom | 1 | recalled | 3 | 2026-11-08 | 68
+καλός, -ή, -όν | belo, bom | 1 | recalled | 3 | 2026-11-08 | 76
 ἀγαθός, -ή, -όν | bom | 1 | recalled | 5 | 2027-01-21 | 29
-μικρός, -ά, -όν | pequeno | 1 | recalled | 4 | 2026-11-08 | 33
+μικρός, -ά, -όν | pequeno | 1 | recalled | 5 | 2027-02-11 | 37
 μακρός, -ά, -όν | longo | 1 | seen | 1 | — | 4
 ἰσχυρός, -ά, -όν | forte | 1 | seen | 1 | — | 0
 δεινός, -ή, -όν | terrível | 1 | seen | 1 | — | 0
 σοφός, -ή, -όν | sábio | 1 | seen | 1 | — | 0
-καί | e | 1 | recalled | 2 | 2026-09-30 | 88
+καί | e | 1 | recalled | 2 | 2026-09-30 | 104
 δέ | e, mas (pospositivo) | 1 | seen | 1 | — | 3
 γάρ | pois (pospositivo) | 1 | seen | 1 | — | 0
-ἀλλά | mas | 1 | seen | 1 | — | 30
+ἀλλά | mas | 1 | seen | 1 | — | 34
 οὐ / οὐκ / οὐχ / οὔ | não / não (resposta) | 1 | seen | 1 | — | 16
-εἰς (+ac) | para dentro de | 1 | recalled | 2 | 2026-12-02 | 30
-πρός (+ac) | em direção a | 1 | recalled | 3 | 2026-12-13 | 38
+εἰς (+ac) | para dentro de | 1 | missed | 1 | 2026-12-14 | 35
+πρός (+ac) | em direção a | 1 | recalled | 3 | 2026-12-13 | 44
 νῦν | agora | 1 | seen | 1 | — | 0
 ἀεί | sempre | 1 | seen | 1 | — | 0
 ὦ | ó (vocativo) | 1 | seen | 1 | — | 0
 
 [GR] semana 2 — 5 itens novos, seen/box 1
-ὁ βωμός | altar | 1 | recalled | 4 | 2026-12-27 | 33
-τὸ δῶρον | presente, oferenda | 1 | recalled | 2 | 2026-11-25 | 50
+ὁ βωμός | altar | 1 | recalled | 4 | 2026-12-27 | 40
+τὸ δῶρον | presente, oferenda | 1 | recalled | 3 | 2026-12-20 | 51
 ναί | sim | 1 | seen | 1 | — | 2
-ὁ καρπός | fruto, colheita | 1 | recalled | 2 | 2026-12-09 | 67
-ὁ οἶνος | vinho | 1 | recalled | 5 | 2027-02-04 | 41
+ὁ καρπός | fruto, colheita | 1 | recalled | 3 | 2026-12-20 | 72
+ὁ οἶνος | vinho | 1 | recalled | 5 | 2027-02-04 | 49
 
 [GR] semana 4 — 3 itens novos, seen/box 1
-παίζει | brincar | 1 | recalled | 3 | 2026-12-13 | 24
-ὁ ἄρτος | pão | 1 | recalled | 4 | 2026-12-27 | 65
-ἐσθίει | comer | 1 | recalled | 4 | 2026-12-27 | 27
+παίζει | brincar | 1 | recalled | 3 | 2026-12-13 | 28
+ὁ ἄρτος | pão | 1 | recalled | 4 | 2026-12-27 | 70
+ἐσθίει | comer | 1 | recalled | 4 | 2026-12-27 | 29
 
 [GR] semana 5 — 4 itens novos, seen/box 1
 ὁ πατήρ | pai — 3ª decl., só nom. até a fase 2 | 1 | seen | 1 | — | 10
@@ -107,9 +107,9 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 δύο | dois | 1 | seen | 1 | — | 5
 
 [GR] semana 6 — 4 itens novos, seen/box 1
-θύει | sacrificar | 1 | seen | 1 | — | 9
-τὸ κρέας | carne (no texto: κρέα, plural) | 1 | seen | 1 | — | 12
-τὸ ὀστοῦν | osso (no texto: ὀστᾶ, plural) | 1 | seen | 1 | — | 15
+θύει | sacrificar | 1 | seen | 1 | — | 12
+τὸ κρέας | carne (no texto: κρέα, plural) | 1 | seen | 1 | — | 17
+τὸ ὀστοῦν | osso (no texto: ὀστᾶ, plural) | 1 | seen | 1 | — | 17
 ὁ δημός | gordura | 1 | seen | 1 | — | 11
 
 [GR] semana 7 — 1 item novo, seen/box 1
@@ -123,16 +123,16 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 ὁ σῖτος | grão, trigo (no texto: τὸν σῖτον e ὁ σῖτος) | 1 | seen | 1 | — | 30
 
 [GR] semana 11 — 2 itens novos, seen/box 1 (fase 2)
-ὁ ὄνος | burro (τὸν ὄνον, τοῦ ὄνου) | 2 | seen | 1 | — | 18
+ὁ ὄνος | burro (τὸν ὄνον, τοῦ ὄνου) | 2 | seen | 1 | — | 24
 ἡ ὁδός | estrada, caminho (feminino, 2ª decl.: τὴν ὁδόν) | 2 | seen | 1 | — | 9
 
 [GR] semana 12 — 2 itens novos, seen/box 1 (fase 2)
 ὁ λύχνος | lamparina (τὸν λύχνον) | 2 | seen | 1 | — | 22
-ἡ ἄμπελος | vinha (feminina, 2ª decl.: τῆς ἀμπέλου) | 2 | missed | 1 | 2026-12-07 | 7
+ἡ ἄμπελος | vinha (feminina, 2ª decl.: τῆς ἀμπέλου) | 2 | missed | 1 | 2026-12-14 | 13
 
 [GR] semana 13 — 2 itens novos, seen/box 1 (fase 2)
-ὁ τράγος | bode (τὸν τράγον, τοῦ τράγου) | 2 | seen | 1 | — | 0
-ἡ ἑορτή | festa (feminino, 1ª decl. em -η: τὴν ἑορτήν, τῆς ἑορτῆς) | 2 | seen | 1 | — | 0
+ὁ τράγος | bode (τὸν τράγον, τοῦ τράγου) | 2 | seen | 1 | — | 17
+ἡ ἑορτή | festa (feminino, 1ª decl. em -η: τὴν ἑορτήν, τῆς ἑορτῆς) | 2 | seen | 1 | — | 12
 
 [GR-INTERROG] semeadas; uso a partir da semana 3
 τίς; | quem? | 1 | seen | 1 | — | 4
@@ -140,10 +140,10 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 ποῦ; | onde? | 1 | seen | 1 | — | 0
 
 [GR-BLOCO] memorizados inteiros, não analisados na fase 1
-ἐν τῷ ἀγρῷ | no campo | 1 | recalled | 2 | 2026-12-02 | 49
+ἐν τῷ ἀγρῷ | no campo | 1 | recalled | 2 | 2026-12-02 | 53
 ἐν τῇ οἰκίᾳ | em casa | 1 | seen | 1 | — | 3
 ἐν ταῖς Ἀθήναις | em Atenas | 1 | seen | 1 | — | 1
-ἐν Ἀχαρναῖς | em Acarnas | 1 | recalled | 4 | 2026-12-13 | 29
+ἐν Ἀχαρναῖς | em Acarnas | 1 | recalled | 4 | 2026-12-13 | 35
 ἐν τῇ Νεμέᾳ | na Nemeia | 1 | seen | 1 | — | 0
 ταῖς χερσίν | com as mãos | 1 | seen | 1 | — | 0
 ὁ λέων / τὸν λέοντα | o leão | 1 | seen | 1 | — | 0
@@ -156,31 +156,31 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 Νεμέα | a Nemeia, no norte do Peloponeso | 1 | seen | 1 | — | 0
 Ἀθῆναι | Atenas | 1 | seen | 1 | — | 1
 Ἀχαρναί | o demo, ao norte de Atenas | 1 | seen | 1 | — | 0
-Κλεισθένης | o pai — só nom./voc. até a fase 2 | 1 | seen | 1 | — | 78
-Μέλιττα | a mãe | 1 | seen | 1 | — | 120
-Νικίας | o filho | 1 | seen | 1 | — | 68
-Χλόη | a filha | 1 | seen | 1 | — | 58
-Δᾶος | o escravo da casa | 1 | seen | 1 | — | 49
-Σῖμος | o vizinho mercador | 1 | seen | 1 | — | 90
-Ἄργος | o cão | 1 | seen | 1 | — | 83
+Κλεισθένης | o pai — só nom./voc. até a fase 2 | 1 | seen | 1 | — | 82
+Μέλιττα | a mãe | 1 | seen | 1 | — | 125
+Νικίας | o filho | 1 | seen | 1 | — | 73
+Χλόη | a filha | 1 | seen | 1 | — | 65
+Δᾶος | o escravo da casa | 1 | seen | 1 | — | 57
+Σῖμος | o vizinho mercador | 1 | seen | 1 | — | 104
+Ἄργος | o cão | 1 | seen | 1 | — | 93
 Προμηθεύς | Prometeu, titã — só nom./voc. até a fase 2 | 1 | seen | 1 | — | 13
 Σωκράτης | Sócrates, ateniense real, ~37 anos em 432 — só nom./voc. até a fase 2 | 1 | seen | 1 | — | 24
 Ὀδυσσεύς | Odisseu (Ulisses), herói da Odisseia — só nom./voc. até a fase 2 | 1 | seen | 1 | — | 7
 Δημήτηρ | Deméter, deusa dos grãos — 3ª decl., só nom./voc. até a fase 2 | 1 | seen | 1 | — | 3
-Διόνυσος | Dioniso, deus do vinho e das festas — 2ª decl.: τοῦ Διονύσου | 2 | seen | 1 | — | 0
+Διόνυσος | Dioniso, deus do vinho e das festas — 2ª decl.: τοῦ Διονύσου | 2 | seen | 1 | — | 7
 
 [GR-FORMA] forma | lema | exp — formas que não são a de citação (desde a semana 4)
-τὸν Ἄργον | Ἄργος | 23
-τὸν ἄρτον | ὁ ἄρτος | 52
+τὸν Ἄργον | Ἄργος | 27
+τὸν ἄρτον | ὁ ἄρτος | 57
 χαίρουσιν | χαίρει | 3
-τὸν οἶνον | ὁ οἶνος | 20
+τὸν οἶνον | ὁ οἶνος | 28
 καλή | καλός, -ή, -όν | 8
 ἔχουσιν | ἔχει | 9
 φιλοῦσιν | φιλεῖ | 4
 πονοῦσιν | πονεῖ | 3
-τὸν καρπόν | ὁ καρπός | 26
+τὸν καρπόν | ὁ καρπός | 31
 τὴν οἰκίαν | ἡ οἰκία | 33
-τὸν βωμόν | ὁ βωμός | 25
+τὸν βωμόν | ὁ βωμός | 32
 μικρά | μικρός, -ά, -όν | 2
 τέκνα | τὸ τέκνον | 9
 ἀκούουσιν | ἀκούει | 7
@@ -192,7 +192,7 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 τὸν δημόν | ὁ δημός | 5
 τὸν Σῖμον | Σῖμος | 13
 τὸν δεσπότην | ὁ δεσπότης | 10
-τοῦ Σίμου | Σῖμος | 6
+τοῦ Σίμου | Σῖμος | 12
 τοῦ Κλεισθένους | Κλεισθένης | 17
 τὸν ὄνον | ὁ ὄνος | 6
 τὴν ὁδόν | ἡ ὁδός | 5
@@ -203,7 +203,13 @@ EXPOS:  exp = quantas vezes a palavra apareceu num texto publicado.
 τὸν μῦθον | ὁ μῦθος | 7
 τὸν λύχνον | ὁ λύχνος | 15
 τῆς Μελίττης | Μέλιττα | 6
-τῆς ἀμπέλου | ἡ ἄμπελος | 7
+τῆς ἀμπέλου | ἡ ἄμπελος | 13
+τοῦ Διονύσου | Διόνυσος | 7
+τὸν τράγον | ὁ τράγος | 8
+τὴν ἑορτήν | ἡ ἑορτή | 5
+τοῦ τράγου | ὁ τράγος | 5
+καλόν | καλός, -ή, -όν | 4
+τῆς ἑορτῆς | ἡ ἑορτή | 1
 
 [IT-CORE]
 (vazio)
@@ -236,6 +242,9 @@ nomes femininos em -a fazem plural em -e (una contrada, dieci contrade) | — | 
 il Trecento é o século XIV (não “trezentos”); Duecento = XIII, Quattrocento = XV | — | 2 | seen | 1 | —
 o tempo: fa freddo, fa caldo, piove, c'è il sole (não “tem frio”) | — | 2 | seen | 1 | —
 clítico ti antes do verbo (ti aspetto = eu te espero) | — | 2 | seen | 1 | —
+convalidare il biglietto = carimbar o bilhete de papel na máquina antes do trem (não “convalidar”) | — | 2 | seen | 1 | —
+gli anni Cinquanta = os anos 1950 (artigo + dezena por extenso) | — | 2 | seen | 1 | —
+séculos antigos com ordinal: il sesto secolo avanti Cristo | — | 2 | seen | 1 | —
 
 [EN-COLLOC] frase | registro | entrega
 eye-tracking studies | client-facing | 2026-09-15
@@ -398,6 +407,21 @@ placeholder images | client-facing | 2026-12-12
 keeps moving | client-facing | 2026-12-12
 swap in | client-facing | 2026-12-12
 stay on track | client-facing | 2026-12-12
+what can I help you find | everyday | 2026-12-15
+fish are rising | everyday | 2026-12-15
+dry fly | everyday | 2026-12-15
+a nymph | everyday | 2026-12-15
+good call | everyday | 2026-12-15
+pump four | everyday | 2026-12-17
+put on it | everyday | 2026-12-17
+regular | everyday | 2026-12-17
+a long stretch | everyday | 2026-12-17
+fill up | everyday | 2026-12-17
+steps to reproduce | async team | 2026-12-19
+is cut off | async team | 2026-12-19
+expected result | async team | 2026-12-19
+actual result | async team | 2026-12-19
+is attached | async team | 2026-12-19
 ```
 
 As duas ambiguidades de formato que este arquivo carregava desde 14/09 foram resolvidas
@@ -486,3 +510,12 @@ por forma, **para os sete dias lidos** (a frase 1 vale 7 e a 13 vale 2). Entrara
 τῆς ἀμπέλου). Novos na semana 13: ὁ τράγος, ἡ ἑορτή e o nome Διόνυσος. Vencidos até o sábado 12/12 e tecidos no texto: ἐστί(ν),
 ἔχει, ὁρᾷ, χαίρει, καλός, μικρός, καί, εἰς, τὸ δῶρον, ὁ καρπός e ἡ ἄμπελος. A semana 13 foi composta antes do check-in, no sábado 05/12;
 o apoio das formas foi reconferido com o `exp` desta rodada.
+
+**13/12 · rodada da semana 13.** Notas GR 3 · IT 4 · EN 4; **seis dias lidos** (seg a sáb) e **13 das 13 frases** no sábado 12/12. Misses: εἰς (+ac) e
+ἡ ἄμπελος, as duas testadas na semana; em italiano, il trionfo, la cava e la fermata (sem caixa). Nenhuma palavra marcada no card. Testados na
+semana, lidos de `state/week.json`: ὁ καρπός, χαίρει, ἡ ἄμπελος, εἰς (+ac), τὸ δῶρον, ἔχει, ὁρᾷ, μικρός. Nota 3 em grego: ritmo mantido. Os não
+falhados subiram uma caixa: ὁ καρπός, τὸ δῶρον e ἔχει foram à 3; χαίρει voltou de `missed` a `recalled`, caixa 2; ὁρᾷ e μικρός foram à 5. εἰς (+ac)
+voltou a `missed` e ἡ ἄμπελος segue `missed`, as duas na caixa 1, `due` 2026-12-14. `due` contado de 2026-12-13. `exp` somado da semana 13 por lema e por
+forma, **para os seis dias lidos** (a frase 1 vale 6 e a 13 vale 1). Entraram seis linhas em `[GR-FORMA]` (τοῦ Διονύσου, τὸν τράγον, τὴν ἑορτήν, τοῦ τράγου,
+καλόν, τῆς ἑορτῆς). Semana 14 sem itens novos no léxico: ἡ ἡμέρα, ὁ ναός e Ἀθηνᾶ são do inventário-semente (`seen`, `exp` 0). Vencidos até o sábado 19/12 e tecidos
+no texto: ἐστί(ν), χαίρει, πονεῖ, καλός, καί, εἰς, πρός, παίζει, ἡ ἄμπελος, ἐν τῷ ἀγρῷ e ἐν Ἀχαρναῖς.
