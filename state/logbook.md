@@ -15,57 +15,58 @@ Campos e contrato em `STATE_SCHEMA.md`.
 UPDATED: 2026-12-12
 DAY: 96
 STREAK: 0
-LAST_REPORT: 2026-12-06 GR4 IT4 EN4
+LAST_REPORT: 2026-12-13 GR3 IT4 EN4
 probed: —
 
 [GREEK]
 phase: 2
-lesson: 25 — semana 13, dia 6/7 (texto novo, cresce 3 → 13 frases)
+lesson: 26 — semana 14, dia 1/7 (texto novo, cresce 3 → 13 frases)
 apoio: por FORMA desde 04/10 — forma nova de palavra conhecida volta a ter glosa
   ([GR-FORMA] no léxico); exp do lema governa só o teste. Nota de forma, curiosidade
   e "Quem é quem" no cartão (RULES 14)
 setting: Ἀχαρναί, primavera de 432 a.C.
-words: 87 — 2 palavras novas na semana 13 (ὁ τράγος e ἡ ἑορτή) e 1 nome novo (Διόνυσος)
+words: 87 — nenhuma palavra nova no léxico na semana 14; ἡ ἡμέρα, ὁ ναός e Ἀθηνᾶ vêm do inventário-semente
 unlocked: presente ativo 3sg/3pl (-ουσι(ν) explicado na semana 5 e retomado na 6);
   artigo; 1ª/2ª decl. nom./ac.; plural nom. masc. (οἱ θεοί) e neutro em -α (τὰ ὀστᾶ),
   explicados em nota de forma; ἐν+dat. como bloco; πατήρ/μήτηρ só nom., como bloco;
   εἰς+ac; masc. em -ης (ὁ δεσπότης); τίς como sujeito; fase 2: genitivo sing. de posse (τοῦ Σίμου,
   τοῦ Κλεισθένους) e feminino (τῆς Μελίττης, τῆς ἀμπέλου); ἡ ὁδός e ἡ ἄμπελος, femininas em -ος;
-  genitivo de τράγος, ἑορτή e Διόνυσος (τοῦ τράγου, τῆς ἑορτῆς, τοῦ Διονύσου)
+  genitivo de τράγος, ἑορτή e Διόνυσος (τοῦ τράγου, τῆς ἑορτῆς, τοῦ Διονύσου);
+  genitivo de Νικίας e de Ἀθηνᾶ (τοῦ Νικίου, τῆς Ἀθηνᾶς); 3pl de verbo contrato (ὁρῶσιν)
 cast: Κλεισθένης, Μέλιττα, Νικίας, Χλόη, Δᾶος, Σῖμος, Ἄργος; reais ou míticos, só em cena
-  pontual: Δημήτηρ (semana 9), Διόνυσος (13, só o altar), Ὀδυσσεύς (8), Σωκράτης (7), Προμηθεύς e Ζεύς (6)
+  pontual: Δημήτηρ (semana 9), Διόνυσος (13, só o altar), Ἀθηνᾶ (14, só o templo), Ὀδυσσεύς (8), Σωκράτης (7), Προμηθεύς e Ζεύς (6)
 recent: Odisseu e Argos (semana 8); o grão e Deméter (9); a oferenda (10); Simo na ágora (11);
-  Simo volta com uma lamparina (12); a festa de Dioniso em Acarnas (13)
-weak: ἡ ἄμπελος, `missed` em 06/12 (caixa 1; esquecida no card); volta no texto e no Ἀνάμνησις
+  Simo volta com uma lamparina (12); a festa de Dioniso em Acarnas (13); um dia em Atenas (14)
+weak: εἰς (+ac) e ἡ ἄμπελος, `missed` em 13/12 (caixa 1); voltam no texto e no Ἀνάμνησις
 gate: 3 sábados seguidos com ≥10 das 13 frases entendidas, com o apoio escondido (coluna
   `frases` do checkin_log). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11.
   Portão da fase 2: particípio presente sem glosa em 2 textos seguidos
-next: semana 14: decidir depois do check-in da semana 12 (ainda não recebido); ὅτι só depois
+next: semana 15: decidir depois do check-in da semana 14; ὅτι só depois
 
 [ITALIAN]
 phase: 1
-lesson: 17 — semana 13: Bolonha (seg) / tempo e cidade na rua, diálogo (qua) / Nápoles (sex)
+lesson: 18 — semana 14: Matera (seg) / estação de trem, diálogo (qua) / Agrigento (sex)
 unlocked: artigos; preposições articuladas (nel/dal/sul/del/al); essere e avere completos;
   presente regular (-are, -ere, -ire); andare, venire, fare, potere, volere, dovere; in/a/di + artigo
   (nel, nella, nei, alla, della, al); di + artigo no plural (dei, delle); il ponte masculino;
   nessuno sem non; gli/i; da + cidade; chi = quem; clítico mi; ogni + singular
-recent: Ravenna, bar e Verona (semana 11); Foro, Coliseu (direções) e Palio (12); Bolonha, tempo e Nápoles (13)
-weak: devono: não veio em 05/12
+recent: Ravenna, bar e Verona (semana 11); Foro, Coliseu (direções) e Palio (12); Bolonha, tempo e Nápoles (13); Matera, estação e Agrigento (14)
+weak: il trionfo, la cava, la fermata: não vieram em 12/12
 gate: artigos + preposições articuladas sem erro em 2 produções
-next: diálogo na quarta: 14 trem ou ônibus, depois mercado, pensão, restaurante
+next: diálogo na quarta: 15 mercado ou padaria, depois pensão, restaurante
 
 [ENGLISH]
-register_last: client-facing
-lesson: 18 — semana 13, ritmo normal (nota 3): café da manhã num diner em Montana (ter) / trilha e
-  urso, com o guarda-parque em Wyoming (qui) / e-mail de atraso a um cliente (sáb)
+register_last: async team
+lesson: 19 — semana 14, ritmo normal (nota 4): loja de moscas em Montana (ter) / posto de gasolina
+  em Wyoming (qui) / relatório de bug para a equipe (sáb)
 topics_done: hierarquia visual; API de componente; acessibilidade; escaneabilidade;
   handoff; estudo de caso; pricing e scoping; design tokens; teste de usabilidade;
   rationale ao cliente; crítica assíncrona; problema no estudo de caso; rodada de revisões;
   pedir feedback; bio de portfólio; dizer não ao cliente; propor componente; resultados;
-  layout fluido; movimento; mensagens de erro; vida nos EUA (loja, camping, restaurante, pesca, diner, trilha)
-collocations: 160
+  layout fluido; movimento; mensagens de erro; relatório de bug; vida nos EUA (loja, camping, restaurante, pesca, diner, trilha, loja de moscas, posto)
+collocations: 175
 weak: —
-next: novo tópico; seguir rotação client/async/public; 5 colocações por texto
+next: novo tópico; seguir rotação client/async/public (próximo: public writing); 5 colocações por texto
 
 [SISTEMA]
 (sem campos — planner_enabled e planner_must_return_by eram do arranjo de tarefa
@@ -73,6 +74,8 @@ agendada anterior e não se aplicam mais; ver "Pendências registradas")
 ```
 
 ## Pendências registradas
+
+**13/12 · check-in da semana 13 consumido; semana 14 composta.** Notas GR 3 · IT 4 · EN 4; seis dias lidos; **13 das 13 frases** do sábado. Não vieram: εἰς (+ac) e ἡ ἄμπελος (testadas e falhadas; caixa 1, voltam na semana 14) e, em italiano, il trionfo, la cava e la fermata. Nenhuma palavra marcada no card. A semana 14 é um dia em Atenas (ἡ ἡμέρα, ὁ ναός, Ἀθηνᾶ, do inventário-semente), com Matera, o diálogo na estação e Agrigento no italiano e, no inglês, a loja de moscas, o posto de gasolina e o relatório de bug. O áudio dos diálogos segue com duas vozes masculinas. Ainda não está resolvido o ícone da tela de abertura (PR #13, aguardando decisão de Mathews).
 
 **06/12 · check-in da semana 12 consumido; semana 13 ajustada.** Notas GR 4 · IT 4 · EN 4; sete dias lidos; 10 das 13 frases do sábado. Não veio: devono. Marcada como esquecida no card: ἀμπέλου (tratada como miss; ἡ ἄμπελος `missed`, caixa 1). A semana 13 tinha sido composta no sábado 05/12, antes do check-in; depois da rodada ela ganhou ἀμπέλου na frase 2, ἐν τῷ ἀγρῷ na frase 7 e devono no texto de segunda em italiano, e o Ἀνάμνησις passou a testar os itens vencidos. A semana 13 **só entra no `main` depois do pacote de domingo (06/12)**. Auditoria mensal do primeiro domingo (passo 11): o grego das semanas 9 a 12 foi relido (acentos, enclíticas, contrações, concordância) e não achei erro; por isso não há `fix` na segunda.
 
