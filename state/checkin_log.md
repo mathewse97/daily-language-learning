@@ -23,6 +23,7 @@ FORMAT: data | gr | it | en | misses | frases
 2026-11-22 | 4 | 4 | 4 | εἰς (+ac), la folla, παίζει, può, devono | 12
 2026-11-29 | 3 | 3 | 3 | la folla, la cenere, il marmo, devono, ὁ καρπός, i coloni, il signore | —
 2026-12-06 | 4 | 4 | 4 | devono; ἀμπέλου (marcada no card) | 10
+2026-12-13 | 3 | 4 | 4 | εἰς (+ac), ἡ ἄμπελος, il trionfo, la cava, la fermata | 13
 ```
 
 A linha de 04/10 tem `—` em misses porque eles não foram anotados, não porque não houve:
@@ -49,6 +50,8 @@ porque o campo do teste não apareceu na página (só aparecia na fase 1; a sema
 palavra foi marcada no card.
 
 A linha de 06/12 é da semana 12 (30/11–06/12), com os sete dias lidos (seg a dom) e 10 das 13 frases no sábado 05/12. Notas 4·4·4: progressão normal. Única palavra que não veio: devono. ἀμπέλου foi marcada como esquecida no card, sem estar no Ἀνάμνησις, e foi tratada como miss (ἡ ἄμπελος: `missed`, caixa 1).
+
+A linha de 13/12 é da semana 13 (07/12–13/12), com seis dias lidos (seg a sáb) e 13 das 13 frases no sábado 12/12. Notas GR 3 · IT 4 · EN 4: progressão normal. Não vieram: εἰς (+ac) e ἡ ἄμπελος (testadas na semana e falhadas) e, em italiano, il trionfo, la cava e la fermata (sem caixa). Nenhuma palavra marcada no card.
 
 Semanas sem linha são semanas sem check-in. O planejador aplica a regra conservadora
 nesses casos e nunca preenche o que não recebeu.
