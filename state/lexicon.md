@@ -9,9 +9,9 @@
 > O significado dos campos está em `LEXICON_SCHEMA.md`. Sem ele estas linhas não
 > são interpretáveis.
 
-**Atualizado em:** 2026-12-06 · **Conteúdo:** semente + semanas 1–13 · 115 termos gregos ·
-34 formas em `[GR-FORMA]` · 25 itens de falsos amigos e interferência italiana · 145 colocações
-inglesas entregues e 15 da semana 13 a entregar · 10 itens testados nesta rodada (ver nota abaixo)
+**Atualizado em:** 2026-12-13 · **Conteúdo:** semente + semanas 1–14 · 115 termos gregos ·
+40 formas em `[GR-FORMA]` · 28 itens de falsos amigos e interferência italiana · 160 colocações
+inglesas entregues e 15 da semana 14 a entregar · 8 itens testados nesta rodada (ver nota abaixo)
 
 ```
 FORMAT: term | gloss | phase | status | box | due | exp
@@ -242,6 +242,9 @@ nomes femininos em -a fazem plural em -e (una contrada, dieci contrade) | — | 
 il Trecento é o século XIV (não “trezentos”); Duecento = XIII, Quattrocento = XV | — | 2 | seen | 1 | —
 o tempo: fa freddo, fa caldo, piove, c'è il sole (não “tem frio”) | — | 2 | seen | 1 | —
 clítico ti antes do verbo (ti aspetto = eu te espero) | — | 2 | seen | 1 | —
+convalidare il biglietto = carimbar o bilhete de papel na máquina antes do trem (não “convalidar”) | — | 2 | seen | 1 | —
+gli anni Cinquanta = os anos 1950 (artigo + dezena por extenso) | — | 2 | seen | 1 | —
+séculos antigos com ordinal: il sesto secolo avanti Cristo | — | 2 | seen | 1 | —
 
 [EN-COLLOC] frase | registro | entrega
 eye-tracking studies | client-facing | 2026-09-15
@@ -404,6 +407,21 @@ placeholder images | client-facing | 2026-12-12
 keeps moving | client-facing | 2026-12-12
 swap in | client-facing | 2026-12-12
 stay on track | client-facing | 2026-12-12
+what can I help you find | everyday | 2026-12-15
+fish are rising | everyday | 2026-12-15
+dry fly | everyday | 2026-12-15
+a nymph | everyday | 2026-12-15
+good call | everyday | 2026-12-15
+pump four | everyday | 2026-12-17
+put on it | everyday | 2026-12-17
+regular | everyday | 2026-12-17
+a long stretch | everyday | 2026-12-17
+fill up | everyday | 2026-12-17
+steps to reproduce | async team | 2026-12-19
+is cut off | async team | 2026-12-19
+expected result | async team | 2026-12-19
+actual result | async team | 2026-12-19
+is attached | async team | 2026-12-19
 ```
 
 As duas ambiguidades de formato que este arquivo carregava desde 14/09 foram resolvidas
@@ -492,3 +510,12 @@ por forma, **para os sete dias lidos** (a frase 1 vale 7 e a 13 vale 2). Entrara
 τῆς ἀμπέλου). Novos na semana 13: ὁ τράγος, ἡ ἑορτή e o nome Διόνυσος. Vencidos até o sábado 12/12 e tecidos no texto: ἐστί(ν),
 ἔχει, ὁρᾷ, χαίρει, καλός, μικρός, καί, εἰς, τὸ δῶρον, ὁ καρπός e ἡ ἄμπελος. A semana 13 foi composta antes do check-in, no sábado 05/12;
 o apoio das formas foi reconferido com o `exp` desta rodada.
+
+**13/12 · rodada da semana 13.** Notas GR 3 · IT 4 · EN 4; **seis dias lidos** (seg a sáb) e **13 das 13 frases** no sábado 12/12. Misses: εἰς (+ac) e
+ἡ ἄμπελος, as duas testadas na semana; em italiano, il trionfo, la cava e la fermata (sem caixa). Nenhuma palavra marcada no card. Testados na
+semana, lidos de `state/week.json`: ὁ καρπός, χαίρει, ἡ ἄμπελος, εἰς (+ac), τὸ δῶρον, ἔχει, ὁρᾷ, μικρός. Nota 3 em grego: ritmo mantido. Os não
+falhados subiram uma caixa: ὁ καρπός, τὸ δῶρον e ἔχει foram à 3; χαίρει voltou de `missed` a `recalled`, caixa 2; ὁρᾷ e μικρός foram à 5. εἰς (+ac)
+voltou a `missed` e ἡ ἄμπελος segue `missed`, as duas na caixa 1, `due` 2026-12-14. `due` contado de 2026-12-13. `exp` somado da semana 13 por lema e por
+forma, **para os seis dias lidos** (a frase 1 vale 6 e a 13 vale 1). Entraram seis linhas em `[GR-FORMA]` (τοῦ Διονύσου, τὸν τράγον, τὴν ἑορτήν, τοῦ τράγου,
+καλόν, τῆς ἑορτῆς). Semana 14 sem itens novos no léxico: ἡ ἡμέρα, ὁ ναός e Ἀθηνᾶ são do inventário-semente (`seen`, `exp` 0). Vencidos até o sábado 19/12 e tecidos
+no texto: ἐστί(ν), χαίρει, πονεῖ, καλός, καί, εἰς, πρός, παίζει, ἡ ἄμπελος, ἐν τῷ ἀγρῷ e ἐν Ἀχαρναῖς.
