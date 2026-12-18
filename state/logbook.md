@@ -12,15 +12,15 @@
 Campos e contrato em `STATE_SCHEMA.md`.
 
 ```
-UPDATED: 2026-12-17
-DAY: 100
+UPDATED: 2026-12-18
+DAY: 101
 STREAK: 0
 LAST_REPORT: 2026-12-13 GR3 IT4 EN4
 probed: πρός (+ac), παίζει, καλός, -ή, -όν, ἐν τῷ ἀγρῷ
 
 [GREEK]
 phase: 2
-lesson: 26 — semana 14, dia 4/7 (texto novo, cresce 3 → 13 frases)
+lesson: 26 — semana 14, dia 5/7 (texto novo, cresce 3 → 13 frases)
 apoio: por FORMA desde 04/10 — forma nova de palavra conhecida volta a ter glosa
   ([GR-FORMA] no léxico); exp do lema governa só o teste. Nota de forma, curiosidade
   e "Quem é quem" no cartão (RULES 14)
