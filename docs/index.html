@@ -5355,34 +5355,75 @@ nav.days{position:static;top:auto}
     // =================================================== ampliar foto
     var lb = document.createElement("div");
     lb.className = "lb"; lb.hidden = true;
-    lb.innerHTML = '<div class="lb-top"><span>Use dois dedos (ou a roda do mouse) para aproximar</span><button type="button">✕ Fechar</button></div><div class="lb-scroll"><img alt=""></div><div class="lb-cap"></div>';
+    lb.innerHTML = '<div class="lb-top"><span>Arraste para baixo ou toque fora da foto para fechar · dois dedos aproximam</span><button type="button">✕ Fechar</button></div><div class="lb-scroll"><img alt=""></div><div class="lb-cap"></div>';
     document.body.appendChild(lb);
     var lbImg = lb.querySelector("img");
+    var lbAberta = false, lbHist = false;
     function abreFoto(f) {
-      lbImg.src = f.uri; lbImg.alt = f.alt; Z.s = 1; Z.x = 0; Z.y = 0; lbImg.style.transform = "";
+      lbImg.src = f.uri; lbImg.alt = f.alt; Z.s = 1; Z.x = 0; Z.y = 0; lbImg.style.transform = ""; lbImg.style.transition = ""; lb.style.opacity = ""; lb.style.transition = "";
       lb.querySelector(".lb-cap").innerHTML = '<p>' + esc(f.expl) + '</p><small>' + esc(f.cred) + (f.page ? ' <a href="' + esc(f.page) + '" target="_blank" rel="noopener">Página da foto</a>' : "") + '</small>';
-      lb.hidden = false;
+      lb.hidden = false; lbAberta = true;
+      // o botão "voltar" do celular fecha a foto, em vez de sair da página
+      try { history.pushState({ foto: 1 }, ""); lbHist = true; } catch (er) { lbHist = false; }
     }
-    var Z = { s: 1, x: 0, y: 0 }, ptr = {}, d0 = 0, s0 = 1;
+    function fechaFoto(deHist) {
+      if (!lbAberta) return;
+      lbAberta = false; lb.hidden = true; lbImg.style.transition = ""; lbImg.style.transform = ""; lb.style.opacity = ""; lb.style.transition = "";
+      if (lbHist && !deHist) { lbHist = false; try { history.back(); } catch (er) {} } else { lbHist = false; }
+    }
+    window.addEventListener("popstate", function () { if (lbAberta) { lbHist = false; fechaFoto(true); } });
+    var Z = { s: 1, x: 0, y: 0 }, ptr = {}, d0 = 0, s0 = 1, arr = null;
     function aplicaZ() {
       var w = lbImg.clientWidth, h = lbImg.clientHeight, mx = Math.max(0, (w * Z.s - lb.clientWidth) / 2 + 40), my = Math.max(0, (h * Z.s - lb.querySelector(".lb-scroll").clientHeight) / 2 + 40);
       Z.x = Math.max(-mx, Math.min(mx, Z.x)); Z.y = Math.max(-my, Math.min(my, Z.y));
       lbImg.style.transform = "translate(" + Z.x + "px," + Z.y + "px) scale(" + Z.s + ")";
     }
     function zoomPara(ns) { Z.s = Math.max(1, Math.min(6, ns)); if (Z.s === 1) { Z.x = 0; Z.y = 0; } aplicaZ(); }
-    var sc = lb.querySelector(".lb-scroll"); sc.style.touchAction = "none";
-    sc.addEventListener("pointerdown", function (e) { ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; try { sc.setPointerCapture(e.pointerId); } catch (er) {} var ks = Object.keys(ptr); if (ks.length === 2) { d0 = Math.hypot(ptr[ks[0]].x - ptr[ks[1]].x, ptr[ks[0]].y - ptr[ks[1]].y); s0 = Z.s; } });
-    sc.addEventListener("pointermove", function (e) {
+    var lbSc = lb.querySelector(".lb-scroll"); lbSc.style.touchAction = "none";
+    lbSc.addEventListener("pointerdown", function (e) {
+      ptr[e.pointerId] = { x: e.clientX, y: e.clientY };
+      arr = Object.keys(ptr).length === 1 ? { x0: e.clientX, y0: e.clientY, t0: Date.now(), dy: 0, on: false, alvo: e.target } : null;
+      try { lbSc.setPointerCapture(e.pointerId); } catch (er) {}
+      var ks = Object.keys(ptr); if (ks.length === 2) { arr = null; d0 = Math.hypot(ptr[ks[0]].x - ptr[ks[1]].x, ptr[ks[0]].y - ptr[ks[1]].y); s0 = Z.s; }
+    });
+    lbSc.addEventListener("pointermove", function (e) {
       var p = ptr[e.pointerId]; if (!p) return; var ks = Object.keys(ptr);
       if (ks.length === 2) { ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; var d = Math.hypot(ptr[ks[0]].x - ptr[ks[1]].x, ptr[ks[0]].y - ptr[ks[1]].y); zoomPara(s0 * d / (d0 || 1)); }
       else if (Z.s > 1) { Z.x += e.clientX - p.x; Z.y += e.clientY - p.y; ptr[e.pointerId] = { x: e.clientX, y: e.clientY }; aplicaZ(); }
+      else if (arr) {
+        // sem zoom, um dedo arrastando na vertical: a foto acompanha o dedo e some o fundo; soltar longe fecha
+        var dx = e.clientX - arr.x0, dy = e.clientY - arr.y0;
+        if (!arr.on && Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) arr.on = true;
+        if (arr.on) {
+          arr.dy = dy; lbImg.style.transition = "none"; lb.style.transition = "none";
+          lbImg.style.transform = "translateY(" + dy + "px)"; lb.style.opacity = String(Math.max(0.15, 1 - Math.abs(dy) / 420));
+        }
+      }
     });
-    function fimPtr(e) { delete ptr[e.pointerId]; }
-    sc.addEventListener("pointerup", fimPtr); sc.addEventListener("pointercancel", fimPtr);
-    sc.addEventListener("wheel", function (e) { e.preventDefault(); zoomPara(Z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
-    sc.addEventListener("dblclick", function () { zoomPara(Z.s > 1 ? 1 : 2.5); });
-    lb.querySelector("button").addEventListener("click", function () { lb.hidden = true; });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") lb.hidden = true; });
+    function fimPtr(e) {
+      var a = arr; delete ptr[e.pointerId];
+      if (!a || Object.keys(ptr).length) { arr = null; return; }
+      arr = null;
+      var dur = Date.now() - a.t0;
+      if (a.on) {
+        if (Math.abs(a.dy) > 110 || (dur < 260 && Math.abs(a.dy) > 45)) {
+          var alvo = (a.dy > 0 ? 1 : -1) * Math.max(window.innerHeight, 500);
+          lbImg.style.transition = "transform .18s ease-out"; lb.style.transition = "opacity .18s ease-out";
+          lbImg.style.transform = "translateY(" + alvo + "px)"; lb.style.opacity = "0";
+          setTimeout(function () { fechaFoto(); }, 170);
+        } else {
+          lbImg.style.transition = "transform .18s ease-out"; lb.style.transition = "opacity .18s ease-out";
+          lbImg.style.transform = ""; lb.style.opacity = "";
+        }
+      } else if (e.type === "pointerup" && Z.s === 1 && dur < 350 && a.alvo === lbSc) {
+        fechaFoto();                                   // toque no fundo escuro, fora da foto
+      }
+    }
+    lbSc.addEventListener("pointerup", fimPtr); lbSc.addEventListener("pointercancel", fimPtr);
+    lbSc.addEventListener("wheel", function (e) { e.preventDefault(); zoomPara(Z.s * (e.deltaY < 0 ? 1.15 : 1 / 1.15)); }, { passive: false });
+    lbSc.addEventListener("dblclick", function () { zoomPara(Z.s > 1 ? 1 : 2.5); });
+    lb.querySelector("button").addEventListener("click", function () { fechaFoto(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fechaFoto(); });
 
     // =================================================== opções (dentro de "Sobre esta semana")
     app.classList.add("cores-on");
