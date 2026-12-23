@@ -12,8 +12,8 @@
 Campos e contrato em `STATE_SCHEMA.md`.
 
 ```
-UPDATED: 2026-12-22
-DAY: 105
+UPDATED: 2026-12-23
+DAY: 106
 STREAK: 0
 LAST_REPORT: 2026-12-20 GR3 IT3 EN3
 probed: εἰς (+ac), ὁ καρπός, τὸ δῶρον, ἔχει
