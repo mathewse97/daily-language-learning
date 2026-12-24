@@ -53,7 +53,8 @@ De cima para baixo, em cada língua de cada dia:
 3. **Lembrar** (`recall`): uma pergunta por vez. O cartão tem sempre a mesma altura — a página
    mede todas as faces do dia e usa a maior — e os botões não saem do lugar. εἰς, πρός e ἐν têm
    cena animada própria; os substantivos com foto mostram a foto como pista.
-4. **O texto.** Grego: frase a frase; as novas em destaque, com a tradução aberta. Italiano e
+4. **O texto.** Grego: frase a frase, o capítulo de ontem e o de hoje; as novas em destaque, com a
+   tradução aberta. Os capítulos anteriores ficam em "A história até aqui", a um toque. Italiano e
    inglês: diálogo em balões, texto corrido em parágrafos.
 5. **De novo**: só se alguma palavra não veio em Lembrar.
 6. **Painéis**: forma, som, curiosidade, mapas e linhas do tempo (`viz`); no grego, ainda "Onde a

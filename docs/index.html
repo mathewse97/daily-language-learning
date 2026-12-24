@@ -259,6 +259,10 @@ html{-webkit-text-size-adjust:100%}
 .lem>.hd{margin-bottom:0}
 .pn .txt+.txt,.cx .txt+.txt{margin-top:8px}
 .onde{color:var(--soft);padding:12px 0 2px}
+.ate{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;margin:14px 0 6px;padding:10px 18px;border-radius:20px;background:var(--v);font:500 17px/1.3 var(--grego)}
+.ate small{display:block;font:400 13px/1.4 var(--sans);color:var(--soft)}
+.ate svg{width:20px;height:20px;color:var(--soft);transition:transform .2s}
+.ate[aria-expanded=true] svg{transform:rotate(180deg)}
 .lt{padding-top:12px}
 .lt p{margin-bottom:.8em}
 #pop .pa+.gl{margin-top:6px}
@@ -5285,13 +5289,17 @@ function adapta(w) {
     t: au ? au.t[i] : null, i: au ? au.sent[i] : null
   }));
   const ini = new Date(w.range.split('/')[0] + 'T12:00:00');
-  let antes = 0;
+  let antes = 0, ontem = 0;
   const dias = w.days.map((d, i) => {
     const o = { d: d.d, nome: d.label, n: d.n, data: new Date(ini.getTime() + i * 864e5), abas: [] };
     (d.cards || []).forEach((c, j) => {
       const id = c.lang === 'tag' ? 'tag' + j : c.lang;
       o[id] = c; o.abas.push(id);
-      if (c.lang === 'gr') { c.de = i ? antes : 0; antes = c.upTo; }
+      if (c.lang === 'gr') {
+        c.de = antes; antes = c.upTo;
+        // um capítulo por dia: abre com o de ontem e o de hoje; sábado e domingo leem a história inteira
+        c.ini = d.d === 6 || d.d === 0 ? 0 : ontem; ontem = c.de;
+      }
     });
     return o;
   });
@@ -5308,10 +5316,12 @@ const save = () => guarda('acharnae:' + W.range, JSON.stringify(M));
 
 /* ---------- estado da tela ---------- */
 const S = { t: le1('acharnae:tema') === 'light' ? 'claro' : 'escuro', d: new Date().getDay(), l: 'gr', hoje: 0 };
-let rev = {}, oculto = false, resp = {}, virada = 0, letra = 0, sobre = false;
+let rev = {}, oculto = false, resp = {}, virada = 0, letra = 0, sobre = false, inteiro = false;
 const dia = () => D.dias.find(x => x.d === S.d), cartao = () => dia()[S.l], ehTag = () => S.l.startsWith('tag');
 const vis = i => rev[S.d + '-' + i] ?? (S.d === 0 || (S.d !== 6 && i >= dia().gr.de));
-const tudo = () => !oculto && D.s.slice(0, dia().gr.upTo).every((_, i) => vis(i));
+const desde = () => inteiro ? 0 : dia().gr.ini;                       // primeira frase à vista
+const abertas = () => D.s.map((_, i) => i).slice(desde(), dia().gr.upTo);
+const tudo = () => !oculto && abertas().every(vis);
 
 /* ---------- as três cenas: um recinto com parede; a bolinha corre pelo próprio traço ---------- */
 const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;let id=0;
@@ -5382,7 +5392,7 @@ const cx = (t, h) => `<div class="cx"><div class="hd">${t}</div><p class="txt">$
 const vizes = c => (c.viz || []).map(v => `<div class="cx viz"><div class="hd">${E(v.title)}</div>${v.svg || ''}${v.cap ? `<p class="cred">${R(v.cap)}</p>` : ''}</div>`).join('');
 function grego() {
   const g = dia().gr;
-  return `<div class="texto ${oculto ? 'sem' : ''}">${g.setting ? `<p class="onde">${R(g.setting)}</p>` : ''}${D.s.slice(0, g.upTo).map(frase).join('')}</div>${S.d === 6 ? teste() : ''}${voltam()}
+  return `<div class="texto ${oculto ? 'sem' : ''}">${g.setting ? `<p class="onde">${R(g.setting)}</p>` : ''}${g.ini ? `<button class="ate" data-a="inteiro" aria-expanded="${inteiro}"><span>A história até aqui<small>${g.ini} frases dos dias anteriores</small></span>${IC.seta}</button>` : ''}${abertas().map(i => frase(D.s[i], i)).join('')}</div>${S.d === 6 ? teste() : ''}${voltam()}
   <div class="pn">${g.form ? forma(g.form) : ''}${g.sound ? som(g.sound) : ''}${g.curio ? cx('Curiosidade', g.curio) : ''}${vizes(g)}</div>${lugar()}${gente()}${alfa()}${palavras()}`;
 }
 function forma(h) {
@@ -5533,9 +5543,9 @@ const mm = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 6
 const calmo = () => parado ? 'auto' : 'smooth';
 function linha() {
   if (S.l === 'gr') {
-    const n = dia().gr.upTo, o = [];
-    D.s.slice(0, n).forEach((s, i) => s.t.forEach((t, j) => o.push([t, `#w${i}-${j}`])));
-    return { o, src: D.som, fr: D.s.slice(0, n).map(s => s.i), fim: D.s[n - 1].i[1] + .2 };
+    const L = abertas(), o = [];
+    L.forEach(i => D.s[i].t.forEach((t, j) => o.push([t, `#w${i}-${j}`])));
+    return { o, src: D.som, fr: L.map(i => D.s[i].i), ini: D.s[L[0]].i[0], fim: D.s[L[L.length - 1]].i[1] + .2 };
   }
   const c = cartao(), T = c.audio.t, tk = paragrafos(c).join(' ').split(/\s+/).filter(Boolean), fr = [];
   let de = T[0];
@@ -5558,7 +5568,7 @@ function toca(de, ate) {
   }
 }
 const diz = x => { const t = $('.pl-title'); if (t) t.textContent = x || (repete ? 'Ouça e repita' : 'Texto do dia'); };
-const dur = () => Math.min(ses.fim, A.duration || 0);
+const dur = () => Math.min(ses.fim, A.duration || 0), ini0 = () => ses.ini || 0;
 function laco() {
   if (!ses) return;
   const t = A.currentTime; let q = '';
@@ -5569,7 +5579,7 @@ function laco() {
     ses.u = q;
   }
   if (ses.cheio) {
-    const d = dur(); $('.pl-mid .b').textContent = mm(Math.max(0, d - t)); if (document.activeElement !== $('#bar') || !A.paused) $('#bar').value = t / d * 1000 || 0;
+    const d = dur(); $('.pl-mid .b').textContent = mm(Math.max(0, d - t)); if (document.activeElement !== $('#bar') || !A.paused) $('#bar').value = (t - ini0()) / (d - ini0()) * 1000 || 0;
     // repetir em voz alta: no fim de cada frase, silêncio do tamanho dela
     const f = repete && !A.paused && t - ses.ant < .6 && ses.fr.find(([, b]) => ses.ant < b && t >= b);
     if (f) { A.pause(); diz('Sua vez'); ses.vez = setTimeout(() => { if (ses) { ses.vez = 0; diz(); A.currentTime < dur() - .3 ? A.play() : para(); } }, (f[1] - f[0]) / vel * 1200 + 500); }
@@ -5653,14 +5663,15 @@ lupa.addEventListener('click', e => { if (e.target.closest('.fx')) fechaFoto(); 
 const troca = (e, on) => e.setAttribute('aria-pressed', on);
 const ACT = {
   tema() { S.t = S.t === 'claro' ? 'escuro' : 'claro'; guarda('acharnae:tema', S.t === 'claro' ? 'light' : 'dark'); redes(); },
-  dia(v) { para(); const o = S.l; S.d = +v; virada = 0; oculto = S.d === 6; if (o !== 'gr') S.l = dia().abas.find(l => l === o) || dia().abas.find(l => LG[l] && l !== 'gr') || 'gr'; des(); },
+  dia(v) { para(); const o = S.l; S.d = +v; virada = 0; inteiro = false; oculto = S.d === 6; if (o !== 'gr') S.l = dia().abas.find(l => l === o) || dia().abas.find(l => LG[l] && l !== 'gr') || 'gr'; des(); },
   lg(v) { para(); S.l = v; virada = 0; des(); scrollTo(0, 0); },
   vira() { virada = 1; redes(); },
   marca(v, e) { const k = rk(e.closest('.lem').dataset.i), m = M.rec[k]; if (m) m[1] = v; else M.rec[k] = [v]; virada = 0; save(); redes(); },
   refaz() { rec().key.forEach((_, i) => delete M.rec[rk(i)]); virada = 0; save(); redes(); },
   abre(v, e) { const n = !vis(+v); rev[S.d + '-' + v] = n; e.classList.toggle('v', !n); e.setAttribute('aria-label', (n ? 'Esconder' : 'Ver') + ' a tradução da frase ' + (+v + 1)); ap(); },
+  inteiro() { inteiro = !inteiro; para(); redes(); },
   // um toque mostra tudo; o seguinte esconde tudo
-  apoio() { const x = tudo(); oculto = x; for (let i = 0; i < dia().gr.upTo; i++) rev[S.d + '-' + i] = !x; $('.texto').classList.toggle('sem', oculto); $$('.pt').forEach((q, i) => q.classList.toggle('v', !vis(i))); ap(); },
+  apoio() { const x = tudo(); oculto = x; abertas().forEach(i => { rev[S.d + '-' + i] = !x; }); $('.texto').classList.toggle('sem', oculto); $$('.pt').forEach(q => q.classList.toggle('v', !vis(+q.dataset.v))); ap(); },
   resp(v) { const k = S.d + S.l + v; resp[k] = !resp[k]; redes(); },
   lido(v, e) { const k = S.d + S.l; if (M.read[k]) delete M.read[k]; else M.read[k] = 1; save(); troca(e, !!M.read[k]); $(`.dias [data-v="${S.d}"]`).classList.toggle('lida', lidos().includes(dia())); },
   frases(v) { M.frases = Math.max(0, Math.min(D.s.length, (M.frases ?? 0) + +v)); save(); $('#teste output').textContent = M.frases; },
@@ -5670,17 +5681,17 @@ const ACT = {
   letra(v) { letra = +v; $$('#alf button').forEach((b, i) => troca(b, i === letra)); $('#let').innerHTML = umaLetra(); },
   sobre() { sobre = !sobre; redes(); },
   zera(v, e) { if (e.dataset.ok) { localStorage.removeItem('acharnae:' + W.range); location.reload(); } else { e.dataset.ok = 1; e.textContent = 'Toque de novo para apagar'; } },
-  ouvir() { toca(0); }, daqui(v) { fecha(); toca(+v); },
+  ouvir() { toca(S.l === 'gr' ? D.s[desde()].i[0] : 0); }, daqui(v) { fecha(); toca(+v); },
   frase(v) { const s = D.s[v]; toca(s.i[0], s.i[1] + .1); },
   clip(v) { para(); C.src = v; C.play().catch(() => {}); },
   pausa() { if (ses.vez) { clearTimeout(ses.vez); ses.vez = 0; diz(); } A.paused ? A.play() : A.pause(); },
-  pula(v) { ses.ant = A.currentTime = Math.max(0, Math.min(dur() - .1, A.currentTime + +v)); },
+  pula(v) { ses.ant = A.currentTime = Math.max(ini0(), Math.min(dur() - .1, A.currentTime + +v)); },
   vel(v, e) { vel = vel === 1 ? .85 : vel === .85 ? .7 : 1; A.playbackRate = vel; e.textContent = String(vel).replace('.', ',') + '×'; },
   repete(v, e) { repete = !repete; troca(e, repete); diz(); }, fechap: () => para(),
   pal(v, e) { alvo === e ? fecha() : pal(v, e); }, fz(v, e) { alvo === e ? fecha() : expr(v, 1, e); }, sol(v, e) { alvo === e ? fecha() : expr(v, 0, e); },
   mais(v, e) { const m = $('#pop .mais'); m.hidden = !m.hidden; e.setAttribute('aria-expanded', !m.hidden); pos(1); },
   esq(v, e) { if (M.fail[v]) delete M.fail[v]; else M.fail[v] = 1; save(); troca(e, !!M.fail[v]); e.innerHTML = (M.fail[v] ? IC.flagc : IC.flag) + 'Esqueci'; },
-  vai(v) { fecha(); const f = $('#f' + v); if (f) f.scrollIntoView({ block: 'center', behavior: calmo() }); },
+  vai(v) { fecha(); if (+v < desde()) { inteiro = true; redes(); } const f = $('#f' + v); if (f) f.scrollIntoView({ block: 'center', behavior: calmo() }); },
   lupa(v) { abreFoto(v); }
 };
 function velho(t, ok) { const a = document.createElement('textarea'); a.value = t; B.append(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); }
@@ -5690,7 +5701,7 @@ document.addEventListener('click', ev => {
   if (!$('#pop').hidden && lupa.hidden && !ev.target.closest('#pop') && !(e && /^(pal|fz|sol)$/.test(e.dataset.a))) fecha();
   if (e) ACT[e.dataset.a](e.dataset.v, e);
 });
-document.addEventListener('input', e => { if (e.target.id === 'bar' && ses) ses.ant = A.currentTime = e.target.value / 1000 * dur(); });
+document.addEventListener('input', e => { if (e.target.id === 'bar' && ses) ses.ant = A.currentTime = ini0() + e.target.value / 1000 * (dur() - ini0()); });
 document.addEventListener('keydown', ev => {
   if (ev.key === 'Escape') { if (!lupa.hidden) fechaFoto(); else if (!$('#pop').hidden) fecha(); else if (ses) para(); }
   if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.matches('[role=button]')) { ev.preventDefault(); ev.target.click(); }
