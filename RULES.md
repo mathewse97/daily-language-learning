@@ -81,12 +81,17 @@ pedagógico com grego atestado. A página diz isso em "Sobre esta semana", no fi
 **11 · Dialeto.** O grego é ático. Koiné só a partir da fase 3, sempre rotulada como
 janela. Homero e Heródoto são recontados em ático até a fase 5.
 
-**12 · O texto cresce dentro da semana, e isso não é opcional.** Segunda tem 3 frases
-curtas. De terça a sábado, cada dia repete **palavra por palavra** todas as frases
-anteriores e acrescenta exatamente 2. Domingo relê tudo e não acrescenta nada. Na segunda
-seguinte começa um texto novo, carregando o vocabulário acumulado. **Na forma dos dados
-isso é estrutural:** as frases ficam uma vez só em `greek.sentences` e cada dia declara
-`upTo`. Não existe onde escrever uma variação — e é assim que deve continuar.
+**12 · Uma história por semana, um capítulo por dia.** Segunda abre a história com 3 frases;
+de terça a sábado, cada dia acrescenta exatamente 2. De terça a sexta o aluno lê o capítulo de
+ontem e o de hoje; os anteriores ficam recolhidos em "A história até aqui", a um toque. Sábado
+e domingo trazem a história inteira. Na segunda seguinte começa outra. **Na forma dos dados
+isso é estrutural:** as frases ficam uma vez só em `greek.sentences` e cada dia declara `upTo`.
+Não existe onde escrever uma variação — e é assim que deve continuar.
+
+**A palavra volta; a frase, não.** O que fixa uma palavra é reencontrá-la em situações
+diferentes. Nenhuma frase repete outra da mesma semana nem de semana anterior trocando só o
+nome de quem age; o validador avisa, comparando com `state/historias.md`. Como se escreve a
+história está em `courses/GREEK_COURSE.md`, "Como se conta a história da semana".
 
 **13 · Conteúdo culturalmente sofisticado, língua simples.** Deuses, heróis, templos,
 escudos, festivais. Nunca "conteúdo simples porque o grego é simples" — o que ele já
@@ -419,3 +424,12 @@ para o app. O conteúdo do curso não mudou; estas invariantes foram ajustadas a
 
 No mesmo dia, Mathews tirou da invariante 22 a estação do ano: era "primavera de 432 a.C.", agora é
 "432 a.C.". O ano continua fixo; a estação acompanha a cena de cada semana (a da semana 15 é dezembro).
+
+Ainda a 24/12/2026, Mathews apontou que as frases se repetiam demais, muitas genéricas e já usadas em
+outras histórias, e que faltava construção: a semana 15 dizia que a oliveira é de Atena sem contar a
+disputa com Posídon. A análise das semanas 8 a 15 confirmou, e ele aprovou a mudança em conversa:
+
+| Antes | Agora | Por quê |
+|---|---|---|
+| 12 · cada dia repetia todas as frases anteriores | cada dia lê o capítulo de ontem e o de hoje; a história inteira volta no sábado e no domingo | a frase de segunda era lida sete vezes; repetir a palavra em situações novas fixa mais que reler a mesma frase |
+| 12 · nada impedia reciclar frases entre semanas | nenhuma frase repete o molde de outra, com aviso do validador | nas semanas 10 a 15, uma em cada seis frases repetia uma anterior |

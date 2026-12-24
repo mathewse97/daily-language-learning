@@ -76,13 +76,18 @@ fazem, relate e não conserte.
    Caixas: 1=+1d 2=+3d 3=+7d 4=+21d 5=+60d.
 
 4a. Atualize a coluna `exp`. Para cada palavra grega da semana que acabou, conte as
-   aparições nos dias que de fato a leram — uma frase dentro do `upTo` de cinco dias
-   conta cinco vezes — somando sob o lema; o artigo não é item de léxico. Some também
+   aparições nos dias em que a frase estava à vista: o dia em que entrou, o seguinte, o
+   sábado e o domingo (a de sexta conta 3; a de sábado, 2). Até a semana 15 valia a regra
+   antiga: todos os dias desde que entrou. Vai somando sob o lema; o artigo não é item de léxico. Some também
    à forma, em [GR-FORMA], toda aparição que não for a forma de citação (regra em
    LEXICON_SCHEMA.md). `exp` governa apoio de leitura e elegibilidade para teste,
    nunca promoção de caixa.
 
-5. Componha a semana como DADOS e escreva em state/week.json, seguindo
+4b. Rode `python3 build.py --arquivar`: guarda a história que acabou em state/historias.md,
+   antes de week.json ser reescrito. Leia as histórias anteriores para não repetir.
+
+5. Escreva o enredo da semana em português, em cinco linhas, seguindo "Como se conta a
+   história da semana" em courses/GREEK_COURSE.md. Só depois componha a semana como DADOS e escreva em state/week.json, seguindo
    WEEK_PACKET_SCHEMA.md. Você escreve JSON, nunca HTML.
    Grego todo dia · italiano seg/qua/sex · inglês ter/qui/sáb · domingo só revisão.
    Siga os currículos em courses/.

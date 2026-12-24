@@ -218,6 +218,7 @@ def validar_semana(exp: dict[str, int]) -> None:
     validar_midia(d)
     validar_abertura(d)
     avisar_acentos(d)
+    avisar_repeticao(d)
 
 
 # ---------------------------------------------------------------- mídia e dados de toque
@@ -460,6 +461,34 @@ def avisar_acentos(d: dict) -> None:
                 diz(f"falta o segundo acento, agudo na última, antes de {prox!r}")
             elif encl and n == 1 and len(s) > 1 and s[1] == AG and prox.startswith(("ἐστ", "εἰσ")):
                 diz(f"depois de paroxítona, {prox!r} leva acento próprio")
+
+
+# ---------------------------------------------------------------- frase repetida
+def moldes(g: dict) -> list:
+    """O esqueleto de cada frase: os lemas de conteúdo, sem nomes próprios, artigos nem ligações."""
+    lem = {_norm_forma(k): v for k, v in (g.get("lemma") or {}).items()}
+    fora = ("nome", "artigo", "conjunção")
+    out = []
+    for fr in g.get("sentences", []):
+        ls = [lem.get(_norm_forma(w[1]), [_norm_forma(w[1]), ""]) for w in fr]
+        out.append(" ".join(sorted({v[0] for v in ls if not v[1].startswith(fora)})))
+    return out
+
+
+def avisar_repeticao(d: dict) -> None:
+    """Só avisa: a palavra volta, a frase não (invariante 12). Compara com state/historias.md."""
+    p, vistos, sem = ROOT / "state" / "historias.md", {}, None
+    for l in p.read_text(encoding="utf-8").splitlines() if p.exists() else []:
+        m = re.match(r"## Semana (\d+)", l)
+        c = [x.strip() for x in l.split(" | ")]
+        if m:
+            sem = int(m.group(1))
+        elif sem and len(c) == 3 and sem != d.get("week"):
+            vistos.setdefault(c[2], f"semana {sem}")
+    for i, (fr, m) in enumerate(zip(d.get("greek", {}).get("sentences", []), moldes(d.get("greek", {}))), 1):
+        if len(m.split()) > 1 and m in vistos:
+            aviso(f"repetição · frase {i}: {' '.join(w[1] for w in fr)!r} repete o molde de uma frase da {vistos[m]}")
+        vistos.setdefault(m, "mesma semana")
 
 
 # ---------------------------------------------------------------- manifesto

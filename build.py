@@ -5,6 +5,8 @@ A página é derivada. Nunca se edita docs/index.html à mão: edita-se o JSON e
 roda-se este script. Ver PAGE_TEMPLATE.md.
 
 Uso:  python3 build.py
+      python3 build.py --arquivar   guarda a história da semana em state/historias.md
+                                    (o planejador roda antes de compor a semana seguinte)
 """
 import collections
 import json
@@ -20,6 +22,7 @@ TEMPLATE = ROOT / "page" / "template.html"
 OUT = ROOT / "docs" / "index.html"
 LUGARES = ROOT / "page" / "lugares.json"
 LEXICO = ROOT / "state" / "lexicon.md"
+HISTORIAS = ROOT / "state" / "historias.md"
 CHECKINS = ROOT / "state" / "checkin_log.md"
 MARKER = "__WEEK_JSON__"
 
@@ -59,6 +62,20 @@ def palavras() -> list:
     return out
 
 
+def arquivar(week: dict) -> None:
+    """Acrescenta as frases da semana ao arquivo de histórias, uma vez só."""
+    from validate import moldes
+    txt, g = HISTORIAS.read_text(encoding="utf-8").rstrip("\n"), week["greek"]
+    if f"## Semana {week['week']} " in txt:
+        print("a semana já está em state/historias.md")
+        return
+    eb = week.get("header", {}).get("eyebrow", "").split("·")[-1].strip()
+    linhas = [f"{' '.join(w[1] for w in fr)} | {pt} | {m}"
+              for fr, pt, m in zip(g["sentences"], g["pt"], moldes(g))]
+    HISTORIAS.write_text(f"{txt}\n\n## Semana {week['week']} · {eb}\n\n" + "\n".join(linhas) + "\n", encoding="utf-8")
+    print(f"semana {week['week']} guardada em state/historias.md")
+
+
 def main() -> int:
     if not WEEK.exists():
         print(f"erro: {WEEK} não existe", file=sys.stderr)
@@ -73,6 +90,10 @@ def main() -> int:
     except json.JSONDecodeError as e:
         print(f"erro: state/week.json não é JSON válido — {e}", file=sys.stderr)
         return 1
+
+    if "--arquivar" in sys.argv:
+        arquivar(data)
+        return 0
 
     template = TEMPLATE.read_text(encoding="utf-8")
     if MARKER not in template:

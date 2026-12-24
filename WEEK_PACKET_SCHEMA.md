@@ -36,8 +36,9 @@ elemento próprio.
 duas. A decisão é de quem compõe, que tem o Léxico à mão; o renderizador não decide nada.
 
 **Por que as frases ficam num lugar só.** Cada dia declara apenas `upTo`: quantas das
-frases ele lê. Segunda `upTo: 3`, terça `5`, e assim por diante até `13` no sábado e no
-domingo. A invariante 11 — cada dia repete o anterior palavra por palavra — deixa de
+frases já entraram. Segunda `upTo: 3`, terça `5`, e assim por diante até `13` no sábado e no
+domingo. A página mostra o capítulo de ontem e o de hoje e recolhe os anteriores; no sábado e
+no domingo, mostra tudo. A invariante 12 — a história não muda de um dia para o outro — deixa de
 depender de disciplina e passa a ser impossível de violar: não existe onde escrever uma
 variação. As frases acrescentadas hoje são as que o renderizador marca como novas,
 comparando com o `upTo` do dia anterior.
@@ -58,7 +59,7 @@ renderização:
 | `fix` | não | lista de correções da auditoria mensal — só no cartão de segunda |
 | `setting` | não | uma frase, só quando o cenário não for dedutível |
 | `recall` | não | `{prompts, key, probed}` — o Ἀνάμνησις |
-| `upTo` | sim | quantas frases de `greek.sentences` este dia lê |
+| `upTo` | sim | quantas frases de `greek.sentences` já entraram até este dia |
 | `pt` | sim | o português corrido do texto **daquele dia** |
 | `form` | não | a nota de forma: até três linhas, com a causa, só no dia em que uma forma nova aparece |
 | `sound` | sim | a nota de som, sobre som presente no texto do dia |

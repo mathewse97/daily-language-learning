@@ -42,7 +42,8 @@ weak: εἰς (+ac), `missed` em 20/12 pela terceira vez (caixa 1, due 21/12); �
 gate: 3 sábados seguidos com ≥10 das 13 frases entendidas, com o apoio escondido (coluna
   `frases` do checkin_log). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11.
   Portão da fase 2: particípio presente sem glosa em 2 textos seguidos
-next: semana 16: decidir depois do check-in da semana 15; ὅτι só depois
+next: semana 16: a disputa de Atena e Posídon (rascunho em state/historias.md; ajustar ao check-in
+  da semana 15); ὅτι só depois
 
 [ITALIAN]
 phase: 1

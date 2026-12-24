@@ -205,12 +205,35 @@ Vocativo em `-ε` para a 2ª declinação masculina: `ὦ δοῦλε`.
   o cenário não for dedutível. É ambientação, não comentário histórico.
 - Palavras vencidas do Léxico (`due`) **devem** ser tecidas no texto da semana. Essa é a
   revisão espaçada principal — ela chega como história, não como lista.
-- Cada semana é um arco: sete textos que contam uma história, não sete cenas soltas.
-- **O texto cresce dentro da semana.** Segunda tem 3 frases; de terça a sábado cada dia
-  repete as anteriores palavra por palavra e acrescenta exatamente 2; domingo relê e não
-  acrescenta. Na prática isso é garantido pela forma dos dados: as frases ficam uma vez
-  só em `greek.sentences` e cada dia declara `upTo`. Ver `WEEK_PACKET_SCHEMA.md`.
+- Cada semana é um arco: uma história em capítulos, não cenas soltas. Ver a seção seguinte.
+- **Um capítulo por dia.** Segunda tem 3 frases; de terça a sábado entram 2 por dia; domingo
+  relê. As frases ficam uma vez só em `greek.sentences` e cada dia declara `upTo` (invariante 12).
 - Nada de subordinação além do que a fase liberou, mesmo que soe melhor.
+
+## Como se conta a história da semana
+
+Decidido com Mathews em 24/12/2026, depois da análise das semanas 8 a 15: seis verbos faziam 80%
+das frases, quase toda cena era "fulano vê algo e se alegra", e mitos eram citados sem ser contados.
+
+1. **Escreva o enredo em português primeiro**, em cinco linhas, e só depois o grego. Toda história tem:
+   uma pergunta ou um desejo (segunda), um problema (terça), duas viradas (quarta e quinta), um
+   desfecho (sexta) e uma volta à família com algo que mudou (sábado).
+2. **Cada frase faz a história andar.** O teste: tire a frase; se a história não perde nada, ela
+   não entra. Troque duas frases de lugar; se nada muda, elas não estão ligadas.
+3. **Ninguém entra sem motivo.** Uma personagem nova é apresentada dizendo quem é e o que faz ali,
+   antes de agir. (No primeiro rascunho da semana 16, Cécrope aparecia no meio, sem explicação, e
+   Mathews estranhou.)
+4. **Mito citado é mito contado:** o que cada um queria, o que fez, quem ganhou, o que ficou no
+   mundo real por causa disso — um templo, um culto, uma escultura. Uma versão atestada, com fonte
+   consultada; as outras versões ficam na curiosidade.
+5. **A palavra volta; a frase, não.** Palavra vencida volta num papel novo na história. Nenhuma
+   frase repete o molde de outra (`python3 validate.py` avisa). `χαίρει` no máximo uma vez por texto.
+6. **Verbos variados:** ao menos 9 diferentes nas 13 frases. Use os do léxico que nunca aparecem.
+7. **Vocabulário:** 3 ou 4 palavras novas por semana (o teto continua 4, invariante 8), menos se a
+   nota de grego for 1 ou 2, e ao menos duas do inventário-semente que ainda têm `exp` 0.
+8. **Ligações dentro do que a fase liberou:** pergunta e resposta, `ἀλλά`, `οὐ … ἀλλά`, `γάρ`, `δέ`.
+9. **Curiosidade em pelo menos três dias**, cada uma continuando a história do dia, com fonte
+   consultada. Sem fonte, o dia fica sem ela.
 
 ## Forma da lição
 
