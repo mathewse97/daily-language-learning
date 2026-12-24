@@ -85,7 +85,15 @@ svg.cn{display:block;width:100%;overflow:visible}
 .acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .bt{border-radius:18px;background:var(--v);width:100%;min-height:54px;text-align:center;font-weight:500}
 .bt.p{background:var(--ink);color:var(--bg)}
-.fig{width:calc(100% + 24px);max-width:none;margin:16px -12px 18px;height:230px;object-fit:cover;border-radius:20px;display:block}
+.fig.gde{width:calc(100% + 24px);max-width:none;margin:16px -12px 18px;height:250px;object-fit:cover;border-radius:20px;display:block}
+.obj{display:grid;place-items:center;position:relative}
+.obj::before{content:"";position:absolute;inset:-6% 0;background:radial-gradient(closest-side,#fff3e6 0,#ffe3cb99 34%,#ffd9ba33 66%,transparent);opacity:.8}
+body[data-t=claro] .obj::before{opacity:.9;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 34%,transparent),transparent)}
+.obj img{position:relative;object-fit:contain;filter:drop-shadow(0 10px 12px #0007)}
+.obj.gde{height:250px;margin:14px 0 10px}
+.obj.gde img{max-width:86%;max-height:238px}
+.obj.peq{height:170px;overflow:hidden;border-radius:16px;background:var(--surface-2)}
+.obj.peq img{max-width:80%;max-height:152px}
 .lin{display:flex;justify-content:space-between;align-items:center;min-height:52px;color:var(--soft)}
 .lin button{color:var(--ac2);font-weight:500;min-height:44px}
 .texto{padding-top:14px}
@@ -199,7 +207,7 @@ body[data-t=claro] #pop{box-shadow:0 0 0 1px var(--rule-2),0 24px 60px #1c151240
 #pop.ci::before{bottom:-7px}
 #pop>*{position:relative}
 #pop .ft{display:block;width:100%}
-#pop .ft img{display:block;width:100%;height:138px;object-fit:cover;border-radius:16px}
+#pop .fig{display:block;width:100%;height:138px;object-fit:cover;border-radius:16px}
 #pop .in{padding:14px 10px 0}
 #pop .pa{font:500 33px/1.1 var(--grego);letter-spacing:-.015em}
 #pop .pa small{font:400 14px var(--sans);letter-spacing:0;color:var(--soft);margin-left:10px}
@@ -436,6 +444,8 @@ function adapta(w) {
   D = { s, pal, som: au ? 'audio/' + au.file : null, dias, fotos: (w.media || {}).photos || {} };
 }
 const src = k => 'media/' + D.fotos[k].file;
+// peça de museu entra recortada, inteira, sobre um foco de luz; cena entra como foto
+const figura = (k, c) => { const f = D.fotos[k]; return f.cut ? `<span class="obj ${c}"><img src="media/${f.cut}" alt="${E(f.alt)}"></span>` : `<img class="fig ${c}" src="${src(k)}" alt="${E(f.alt)}"${f.pos ? ` style="object-position:${E(f.pos)}"` : ''}>`; };
 
 /* ---------- marcas do aluno: só neste aparelho, e só o que ele tocou ---------- */
 const guarda = (k, v) => { try { v === undefined ? 0 : localStorage.setItem(k, v); } catch (e) {} };
@@ -479,7 +489,7 @@ function face(i, volta, verso, passo, n) {
   const pequeno = [...k].length > 8 ? ' m' : '';
   return `<section class="lem cx" data-i="${i}"><div class="hd">${volta ? 'De novo' : S.l === 'it' ? 'Ripasso' : 'Lembrar'}${pontos(passo + 1, n)}</div><div class="mid">${verso
     ? `<p class="res${pequeno}"${lang(k)}>${E(k)}</p><p class="sub"${lang(q)}>${E(q)}${t && t !== 'en' ? '. O que vem depois fica na forma do objeto.' : ''}</p>${t ? cenas(t) : ''}`
-    : `${t ? `<div class="so">${cena(t)}</div>` : f ? `<img class="fig" src="${src(f)}" alt="${E(D.fotos[f].alt)}">` : ''}<p class="cue"${lang(q)}>${E(q)}</p>`}</div>${verso
+    : `${t ? `<div class="so">${cena(t)}</div>` : f ? figura(f, 'gde') : ''}<p class="cue"${lang(q)}>${E(q)}</p>`}</div>${verso
     ? '<div class="acoes"><button class="bt" data-a="marca" data-v="nao">Não lembrei</button><button class="bt p" data-a="marca" data-v="sim">Lembrei</button></div>'
     : '<button class="bt p" data-a="vira">Mostrar</button>'}</section>`;
 }
@@ -736,7 +746,7 @@ function pos(rola) {
   const falta = y + h + 16 - innerHeight; if (rola && falta > 0) scrollBy({ top: Math.min(falta, r.top - 20), behavior: calmo() });
 }
 function fecha() { const p = $('#pop'); if (p.hidden) return; p.hidden = true; $$('.ab').forEach(e => e.classList.remove('ab')); alvo = null; ve(); }
-const im = k => k && D.fotos[k] ? `<button class="ft" data-a="lupa" data-v="${E(k)}" aria-label="Ampliar a foto"><img src="${src(k)}" alt="${E(D.fotos[k].alt)}"></button>` : '';
+const im = k => k && D.fotos[k] ? `<button class="ft" data-a="lupa" data-v="${E(k)}" aria-label="Ampliar a foto">${figura(k, 'peq')}</button>` : '';
 const bEsq = k => `<button data-a="esq" data-v="${E(k)}" aria-pressed="${!!M.fail[k]}">${M.fail[k] ? IC.flagc : IC.flag}Esqueci</button>`;
 const letras = f => `<div class="mai" lang="grc" aria-label="Em maiúsculas: ${E(maius(f))}">${[...f.normalize('NFC')].map(c => `<span>${E(maius(c))}<i>${E(c)}</i></span>`).join('')}</div>`;
 function pal(k, e) {

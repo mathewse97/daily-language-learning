@@ -36,7 +36,7 @@ elemento próprio.
 duas. A decisão é de quem compõe, que tem o Léxico à mão; o renderizador não decide nada.
 
 **Por que as frases ficam num lugar só.** Cada dia declara apenas `upTo`: quantas das
-frases já entraram. Segunda `upTo: 3`, terça `5`, e assim por diante até `13` no sábado e no
+frases já entraram. Segunda `upTo: 3`, terça `6`, e assim por diante até `18` no sábado e no
 domingo. A página mostra o capítulo do dia e recolhe os anteriores; no sábado e
 no domingo, mostra tudo. A invariante 12 — a história não muda de um dia para o outro — deixa de
 depender de disciplina e passa a ser impossível de violar: não existe onde escrever uma
@@ -104,6 +104,9 @@ page?}}`. `file` está em `docs/media/`; `alt` descreve a imagem; `expl` diz **o
 objeto e por que está ali** (se for de outra época ou lugar, diz isso); `cred` é o crédito
 com autor e licença; `page` é o link da página da foto. Foto sem `cred` e sem `expl` não
 entra (invariante 23): o validador reprova.
+
+`cut` (opcional) é o arquivo do objeto recortado do fundo, gravado por `python3 tools/foto.py recorte`:
+a página o usa no Lembrar e no card da palavra, onde a foto inteira ficaria cortada.
 
 **`head`** e **`cover`** (desde 24/12/2026) — a abertura de cada texto, em `greek` e em cada cartão
 de italiano e de inglês. `head` é `[título na língua do texto, tradução curta]`: `["Al mercato", "No

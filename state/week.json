@@ -1155,14 +1155,16 @@
         "alt": "Ânfora grega de terracota, preta e laranja, com cinco corredores pintados em preto no corpo",
         "expl": "Ânfora panatenaica, c. 530 a.C., prêmio dos Jogos Panatenaicos de Atenas. O Met diz que o prêmio vinha cheio de azeite de oliveiras sagradas de Atena. Ilustra τὸ ἔλαιον, “o azeite”.",
         "cred": "Terracotta Panathenaic prize amphora, ca. 530 BCE. The Metropolitan Museum of Art, domínio público.",
-        "page": "https://www.metmuseum.org/art/collection/search/248902"
+        "page": "https://www.metmuseum.org/art/collection/search/248902",
+        "cut": "anfora_rec.webp"
       },
       "arado": {
         "file": "arado.jpg",
         "alt": "Estatueta de bronze com uma cena de aragem",
         "expl": "Estatueta de bronze grega, da primeira metade do século VI a.C., com uma cena de aragem. Mostra o trabalho no campo, ὁ ἀγρός.",
         "cred": "Bronze statuette of a plowing scene, First half of 6th century BCE. The Metropolitan Museum of Art, domínio público.",
-        "page": "https://www.metmuseum.org/art/collection/search/902320"
+        "page": "https://www.metmuseum.org/art/collection/search/902320",
+        "cut": "arado_rec.webp"
       },
       "arance": {
         "file": "arance.jpg",
@@ -1178,7 +1180,8 @@
         "alt": "Estatueta de bronze de uma mulher de túnica longa, de pé, com uma coruja na mão",
         "expl": "Estatueta grega de bronze, de cerca de 460 a.C., de Atena com a coruja, o animal ligado à deusa. Ilustra Ἀθηνᾶ.",
         "cred": "Bronze statuette of Athena flying her owl, ca. 460 BCE. The Metropolitan Museum of Art, domínio público.",
-        "page": "https://www.metmuseum.org/art/collection/search/254648"
+        "page": "https://www.metmuseum.org/art/collection/search/254648",
+        "cut": "atena_rec.webp"
       },
       "bisao": {
         "file": "bisao.jpg",
@@ -1226,7 +1229,8 @@
         "alt": "Romã de terracota, clara e arredondada",
         "expl": "Romã de terracota grega, dos séculos V–IV a.C., um objeto em forma de fruto. Ilustra ὁ καρπός, “o fruto”.",
         "cred": "Terracotta pomegranate, 5th–4th century BCE. The Metropolitan Museum of Art, domínio público.",
-        "page": "https://www.metmuseum.org/art/collection/search/251537"
+        "page": "https://www.metmuseum.org/art/collection/search/251537",
+        "cut": "fruto_rec.webp"
       },
       "olive": {
         "file": "olive.jpg",
@@ -1240,14 +1244,16 @@
         "alt": "Estatueta de terracota de uma mulher trabalhando a massa de pão",
         "expl": "Estatueta cipriota de terracota, c. 600–480 a.C. O Met a descreve como “mulher assando pão”.",
         "cred": "Terracotta woman baking bread, ca. 600–480 BCE. The Metropolitan Museum of Art, domínio público.",
-        "page": "https://www.metmuseum.org/art/collection/search/241310"
+        "page": "https://www.metmuseum.org/art/collection/search/241310",
+        "cut": "pao_rec.webp"
       },
       "pomodori": {
         "file": "pomodori.jpg",
         "alt": "Quatro tomates vermelhos ainda presos ao cacho, sobre fundo branco",
         "expl": "Pomodori, “tomates”: no diálogo, “tre euro al chilo”.",
-        "cred": "Foto: Softeis, CC BY-SA 3.0, via Wikimedia Commons.",
-        "page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg"
+        "cred": "Foto: Softeis, CC BY-SA 3.0, via Wikimedia Commons. Fundo removido no card.",
+        "page": "https://commons.wikimedia.org/wiki/File:Tomato_je.jpg",
+        "cut": "pomodori_rec.webp"
       },
       "taranto": {
         "file": "taranto.jpg",
@@ -1263,14 +1269,16 @@
         "alt": "Frasco de vidro em forma de cacho de uvas",
         "expl": "Frasco de vidro romano, do século I d.C., em forma de cacho de uvas. É posterior à nossa cena, mas mostra as uvas, o fruto da vinha (ἄμπελος).",
         "cred": "Glass bottle shaped like a bunch of grapes, 1st century  CE. The Metropolitan Museum of Art, domínio público.",
-        "page": "https://www.metmuseum.org/art/collection/search/245388"
+        "page": "https://www.metmuseum.org/art/collection/search/245388",
+        "cut": "uvas_rec.webp"
       },
       "vinho": {
         "file": "vinho.jpg",
         "alt": "Jarra ática de figuras vermelhas para servir vinho",
         "expl": "Chous (jarra de vinho) ático de figuras vermelhas, de cerca de 420 a.C. Faz parte do serviço de vinho: ὁ οἶνος.",
         "cred": "Terracotta oinochoe: chous (jug), ca. 420 BCE. The Metropolitan Museum of Art, domínio público.",
-        "page": "https://www.metmuseum.org/art/collection/search/248096"
+        "page": "https://www.metmuseum.org/art/collection/search/248096",
+        "cut": "vinho_rec.webp"
       },
       "friso": {
         "file": "friso.jpg",

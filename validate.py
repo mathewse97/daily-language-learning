@@ -239,6 +239,9 @@ def validar_midia(d: dict) -> None:
                      f"crédito e sem explicação não entra (invariante 23)")
         if f.get("file") and not (ROOT / "docs" / "media" / f["file"]).exists():
             erro(f"week.json · media.photos.{chave}: docs/media/{f['file']} não existe")
+        if f.get("cut") and not (ROOT / "docs" / "media" / f["cut"]).exists():
+            erro(f"week.json · media.photos.{chave}: docs/media/{f['cut']} não existe — rode "
+                 f"'tools/foto.py recorte'")
 
     def exige_foto(chave: str, onde: str) -> None:
         if chave not in fotos:

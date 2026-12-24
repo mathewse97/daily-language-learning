@@ -52,7 +52,8 @@ De cima para baixo, em cada língua de cada dia:
 2. **Abas**: grego, italiano ou inglês; no domingo, também o check-in.
 3. **Lembrar** (`recall`): uma pergunta por vez. O cartão tem sempre a mesma altura — a página
    mede todas as faces do dia e usa a maior — e os botões não saem do lugar. εἰς, πρός e ἐν têm
-   cena animada própria; os substantivos com foto mostram a foto como pista.
+   cena animada própria; os substantivos com foto mostram a foto como pista: peça de museu recortada e
+   inteira, sobre um foco de luz; cena, em foto.
 4. **O texto.** Grego: frase a frase, só o capítulo do dia, com a tradução aberta. Os anteriores
    ficam num cartão recolhido, "A história até aqui", separados por dia e com um fim visível. Italiano e
    inglês: diálogo em balões, texto corrido em parágrafos.
