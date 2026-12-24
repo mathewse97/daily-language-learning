@@ -24,7 +24,7 @@ lesson: 27 — semana 15 (texto novo, cresce 3 → 13 frases)
 apoio: por FORMA desde 04/10 — forma nova de palavra conhecida volta a ter glosa
   ([GR-FORMA] no léxico); exp do lema governa só o teste. Nota de forma, curiosidade
   e "Quem é quem" no cartão (RULES 14)
-setting: Ἀχαρναί, primavera de 432 a.C.
+setting: Ἀχαρναί, 432 a.C.
 words: 89 — novas na semana 15: ἡ ἐλαία e τὸ ἔλαιον; τὸ δένδρον vem do inventário-semente
 unlocked: presente ativo 3sg/3pl (-ουσι(ν) explicado na semana 5 e retomado na 6);
   artigo; 1ª/2ª decl. nom./ac.; plural nom. masc. (οἱ θεοί) e neutro em -α (τὰ ὀστᾶ),
@@ -42,7 +42,8 @@ weak: εἰς (+ac), `missed` em 20/12 pela terceira vez (caixa 1, due 21/12); �
 gate: 3 sábados seguidos com ≥10 das 13 frases entendidas, com o apoio escondido (coluna
   `frases` do checkin_log). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11.
   Portão da fase 2: particípio presente sem glosa em 2 textos seguidos
-next: semana 16: decidir depois do check-in da semana 15; ὅτι só depois
+next: semana 16: a disputa de Atena e Posídon (rascunho em state/historias.md; ajustar ao check-in
+  da semana 15); ὅτι só depois
 
 [ITALIAN]
 phase: 1

@@ -9,8 +9,8 @@ como levar tudo embora.
 
 ## Como funciona, em cinco linhas
 
-Um agricultor chamado Κλεισθένης mora em Acarnas, na primavera de 432 a.C. A cada dia o
-aluno lê um texto em grego que cresce dentro da semana, mais uma trilha de italiano ou
+Um agricultor chamado Κλεισθένης mora em Acarnas, em 432 a.C. A cada dia o
+aluno lê um capítulo novo de uma história em grego, mais uma trilha de italiano ou
 inglês. O vocabulário grego é um inventário fechado: nada entra num texto que não esteja
 no Léxico. A revisão é espaçada e só promove uma palavra que tenha sido efetivamente
 testada — aparecer num texto nunca conta. Aos domingos o aluno dá três notas, e o
@@ -89,12 +89,15 @@ coisa e pode ser apagado sem perda.
 | `state/lexicon.md` | **o vocabulário com estado de revisão** | fonte | sim — é o bem mais valioso |
 | `state/week.json` | o conteúdo da semana em curso | fonte | sim |
 | `state/checkin_log.md` | histórico das notas semanais | fonte | sim |
+| `state/historias.md` | as histórias já contadas, frase a frase, para não repetir | fonte (cresce por `build.py --arquivar`) | sim |
 | `page/template.html` | o renderizador | fonte | sim |
 | `build.py` | gera a página a partir dos dados | fonte | sim |
 | `tools/audio.py` | gera o áudio da semana (Kokoro) e grava os tempos no pacote — roda no domingo, fora do GitHub | fonte | sim |
 | `tools/foto.py` | baixa foto livre (Met, Wikimedia) com crédito para `docs/media/` | fonte | sim |
+| `tools/relevo.py` | desenha o relevo real de “Onde a história acontece” e projeta estradas e muralhas — só quando se cria ou muda um lugar | fonte | sim |
 | `viz.py` | desenha mapas e linhas do tempo (SVG) a partir dos dados | fonte | sim |
 | `page/geo.json` | contornos da Ática e da Itália (Natural Earth, domínio público) | fonte | sim |
+| `page/lugares.json` | os lugares da história: câmera, pontos, traçados e legenda do relevo | fonte (o campo `xy` é derivado de `tools/relevo.py`) | sim |
 | `validate.py` | confere as invariantes verificáveis | fonte | sim |
 | `daily.py` | a entrega diária | fonte | sim |
 | `docs/index.html` | a página publicada | **derivado** de `state/week.json` | não · regerar |

@@ -216,6 +216,9 @@ def validar_semana(exp: dict[str, int]) -> None:
                      f"{len(rec.get('prompts', []))} prompts — o limite é 2 a 5")
 
     validar_midia(d)
+    validar_abertura(d)
+    avisar_acentos(d)
+    avisar_repeticao(d)
 
 
 # ---------------------------------------------------------------- mídia e dados de toque
@@ -236,6 +239,9 @@ def validar_midia(d: dict) -> None:
                      f"crédito e sem explicação não entra (invariante 23)")
         if f.get("file") and not (ROOT / "docs" / "media" / f["file"]).exists():
             erro(f"week.json · media.photos.{chave}: docs/media/{f['file']} não existe")
+        if f.get("cut") and not (ROOT / "docs" / "media" / f["cut"]).exists():
+            erro(f"week.json · media.photos.{chave}: docs/media/{f['cut']} não existe — rode "
+                 f"'tools/foto.py recorte'")
 
     def exige_foto(chave: str, onde: str) -> None:
         if chave not in fotos:
@@ -359,6 +365,135 @@ def validar_midia(d: dict) -> None:
                          f"{', '.join(falta)}")
 
 
+# ---------------------------------------------------------------- abertura e lugar
+TONS = ("terracota", "lima", "azul", "ouro", "mar", "rosa")
+
+
+def validar_abertura(d: dict) -> None:
+    """Título, foto de abertura e lugar da história (campos opcionais)."""
+    fotos = (d.get("media") or {}).get("photos") or {}
+    g = d.get("greek", {})
+    alvos = [("greek", g)] + [(f"{x.get('label')} ({c['lang']})", c) for x in d.get("days", [])
+                              for c in x.get("cards", []) if c.get("lang") in ("it", "en")]
+    for onde, c in alvos:
+        h = c.get("head")
+        if h is not None and not (isinstance(h, list) and len(h) == 2
+                                  and all(isinstance(x, str) and x.strip() for x in h)):
+            erro(f"week.json · {onde}: head é [título na língua, tradução curta]")
+        k = c.get("cover")
+        if k is None:
+            continue
+        if k not in fotos:
+            erro(f"week.json · {onde}: cover cita a foto {k!r}, que não está em media.photos")
+        elif fotos[k].get("tone") not in TONS or not str(fotos[k].get("amb", "")).startswith("data:image/"):
+            erro(f"week.json · {onde}: a foto de abertura {k!r} está sem tone/amb — rode "
+                 f"'python3 tools/foto.py capa {k} <tom>'")
+    pl = g.get("place")
+    if pl is not None:
+        bases = json.loads((ROOT / "page" / "lugares.json").read_text(encoding="utf-8"))
+        if pl.get("base") not in bases:
+            erro(f"week.json · greek.place: base {pl.get('base')!r} não existe em page/lugares.json")
+        else:
+            for arq in bases[pl["base"]]["img"].values():
+                if not (ROOT / "docs" / "media" / arq).exists():
+                    erro(f"week.json · greek.place: docs/media/{arq} não existe — rode tools/relevo.py")
+        for f in pl.get("photos", []):
+            if f.get("foto") not in fotos or not f.get("t") or not f.get("x"):
+                erro(f"week.json · greek.place.photos: esperado foto (de media.photos), t e x: {f}")
+
+
+# ---------------------------------------------------------------- acento
+ATONAS = {"ὁ", "ἡ", "οἱ", "αἱ", "εἰς", "ἐν", "ἐκ", "ἐξ", "οὐ", "οὐκ", "οὐχ", "ὡς", "εἰ"}
+ENCLITICAS = {"ἐστιν", "ἐστι", "εἰσιν", "εἰσι", "τε", "γε", "μου", "σου", "μοι", "σοι", "με", "σε"}
+
+
+def avisar_acentos(d: dict) -> None:
+    """Só avisa: acento que as regras mecânicas não explicam. Não substitui a conferência."""
+    import unicodedata
+    AG, GR, CI = "\u0301", "\u0300", "\u0342"
+
+    def silabas(p: str) -> list:
+        """Os acentos de cada sílaba, da última para a primeira."""
+        out, ant = [], ""
+        n = unicodedata.normalize("NFD", p.lower())
+        letras = []
+        for c in n:
+            if unicodedata.combining(c):
+                letras[-1][1] += c
+            else:
+                letras.append([c, ""])
+        for c, m in letras:
+            if c not in "αεηιουω":
+                ant = ""
+                continue
+            junta = ant and "\u0308" not in m and (c == "ι" and ant in "αεου" or c == "υ" and ant in "αεοη")
+            if junta:
+                out[-1] += m
+                ant = ""
+            else:
+                out.append(m)
+                ant = "" if any(x in m for x in (AG, GR, CI)) else c
+        return ["".join(x for x in m if x in (AG, GR, CI)) for m in out][::-1]
+
+    for i, fr in enumerate(d.get("greek", {}).get("sentences", []), 1):
+        for j, w in enumerate(fr):
+            pal, pont = re.sub(r"[.,·;]", "", w[1]), w[1][-1] in ".,·;"
+            nfc = unicodedata.normalize("NFC", pal)
+            mm = nfc[:1].lower() + nfc[1:]
+            s = silabas(nfc)
+            n = sum(len(x) for x in s)
+            prox = re.sub(r"[.,·;]", "", fr[j + 1][1]) if j + 1 < len(fr) else ""
+            nfc_prox = unicodedata.normalize("NFC", prox)
+            encl = nfc_prox in ENCLITICAS and not pont
+            diz = lambda t: aviso(f"acento · frase {i}: {pal!r} — {t}")
+            if mm in ATONAS or mm in ENCLITICAS or not s or pal[-1] in "’'":      # elisão perde o acento
+                continue
+            if nfc_prox in ("ἐστίν", "ἐστί", "εἰσίν", "εἰσί") and not pont and not (len(s) > 1 and s[1] == AG and n == 1):
+                diz(f"{prox!r} só leva acento próprio depois de paroxítona")
+            elif n == 0:
+                diz("sem acento nenhum")
+            elif n > 1 and not encl:
+                diz("dois acentos sem enclítica depois")
+            elif s[0] == GR and (pont or not prox):
+                diz("acento grave antes de pontuação; seria agudo")
+            elif s[0] == GR and encl:
+                diz("antes de enclítica a oxítona fica com agudo")
+            elif s[0] == AG and n == 1 and not pont and prox and not encl and mm not in ("τίς", "τί"):
+                diz("oxítona no meio da frase; seria grave")
+            elif encl and n == 1 and (len(s) > 1 and s[1] == CI or len(s) > 2 and s[2] == AG):
+                diz(f"falta o segundo acento, agudo na última, antes de {prox!r}")
+            elif encl and n == 1 and len(s) > 1 and s[1] == AG and prox.startswith(("ἐστ", "εἰσ")):
+                diz(f"depois de paroxítona, {prox!r} leva acento próprio")
+
+
+# ---------------------------------------------------------------- frase repetida
+def moldes(g: dict) -> list:
+    """O esqueleto de cada frase: os lemas de conteúdo, sem nomes próprios, artigos nem ligações."""
+    lem = {_norm_forma(k): v for k, v in (g.get("lemma") or {}).items()}
+    fora = ("nome", "artigo", "conjunção")
+    out = []
+    for fr in g.get("sentences", []):
+        ls = [lem.get(_norm_forma(w[1]), [_norm_forma(w[1]), ""]) for w in fr]
+        out.append(" ".join(sorted({v[0] for v in ls if not v[1].startswith(fora)})))
+    return out
+
+
+def avisar_repeticao(d: dict) -> None:
+    """Só avisa: a palavra volta, a frase não (invariante 12). Compara com state/historias.md."""
+    p, vistos, sem = ROOT / "state" / "historias.md", {}, None
+    for l in p.read_text(encoding="utf-8").splitlines() if p.exists() else []:
+        m = re.match(r"## Semana (\d+)", l)
+        c = [x.strip() for x in l.split(" | ")]
+        if m:
+            sem = int(m.group(1))
+        elif sem and len(c) == 3 and sem != d.get("week"):
+            vistos.setdefault(c[2], f"semana {sem}")
+    for i, (fr, m) in enumerate(zip(d.get("greek", {}).get("sentences", []), moldes(d.get("greek", {}))), 1):
+        if len(m.split()) > 1 and m in vistos:
+            aviso(f"repetição · frase {i}: {' '.join(w[1] for w in fr)!r} repete o molde de uma frase da {vistos[m]}")
+        vistos.setdefault(m, "mesma semana")
+
+
 # ---------------------------------------------------------------- manifesto
 IGNORAR = {".git", ".github", "docs", "__pycache__", ".DS_Store"}
 
@@ -480,7 +615,8 @@ def main() -> int:
 #   · se o português corrido corresponde às frases daquele dia;
 #   · se toda palavra grega do texto está no léxico (as formas são flexionadas
 #     e não há lematizador aqui);
-#   · acentuação, aumento, aspecto, concordância;
+#   · acentuação (avisar_acentos só aponta os casos mecânicos), aumento, aspecto,
+#     concordância;
 #   · exatidão histórica.
 # Ver "Controle de qualidade" em courses/GREEK_COURSE.md.
 
