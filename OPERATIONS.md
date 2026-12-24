@@ -47,7 +47,7 @@ repositório sozinho: no domingo, a aba Check-in já vem preenchida; dê as trê
 ## O check-in
 
 Três notas de 1 a 5, uma por trilha, mais as palavras que não vieram e, enquanto a fase 1
-durar, o teste do sábado: com o apoio escondido, quantas das 13 frases você entendeu. A escala é de
+durar, o teste do sábado: com o apoio escondido, quantas frases da história você entendeu (são 18 desde a semana 16). A escala é de
 experiência, não de diagnóstico — você não precisa saber qual regra falhou:
 
 | | |

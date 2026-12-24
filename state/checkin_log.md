@@ -6,7 +6,7 @@
 >
 > Formato de uma linha: `data | GR | IT | EN | misses | frases` — notas de 1 a 5, `misses` é a
 > lista de itens não recordados, separada por vírgula, ou `—`; `frases` (desde 18/10/2026) é
-> quantas das 13 frases do sábado ele entendeu com o apoio escondido, 0 a 13, ou `—`. As
+> quantas das 13 frases do sábado ele entendeu com o apoio escondido, 0 a 13, ou `—` (0 a 18 desde a semana 16). As
 > linhas antigas não têm a coluna.
 > Escala em `OPERATIONS.md`.
 

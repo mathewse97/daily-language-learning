@@ -52,10 +52,10 @@ fazem, relate e não conserte.
    palavras não vieram — as respostas do Ἀνάμνησις (e do Ripasso) que ele não conseguiu
    lembrar antes de tocar em "Mostrar". Se ele não anotou, não adivinhe: trate como
    check-in sem misses utilizáveis (regra conservadora do passo 4). Pergunte também,
-   enquanto a fase 1 durar, **quantas das 13 frases ele entendeu no sábado, com o apoio
+   enquanto a fase 1 durar, **quantas das frases (18; eram 13 até a semana 15) ele entendeu no sábado, com o apoio
    escondido** (o teste do portão, em `courses/GREEK_COURSE.md`). Acrescente uma linha a
    state/checkin_log.md no formato `data | gr | it | en | misses | frases` (`frases` é um
-   número de 0 a 13, ou `—`). Se ele não quiser dar as notas, siga sem elas
+   número de 0 a 18, ou `—`). Se ele não quiser dar as notas, siga sem elas
    e use a regra conservadora do passo 4.
 
    1-2  desacelere — sem avanço de fase, metade dos itens novos, repita estruturas
@@ -93,7 +93,7 @@ fazem, relate e não conserte.
    Siga os currículos em courses/.
 
    As frases gregas da semana vão UMA VEZ SÓ em greek.sentences, e cada dia declara
-   só `upTo`: 3, 5, 7, 9, 11, 13, 13. Não existe outro lugar onde escrever texto
+   só `upTo`: 3, 6, 9, 12, 15, 18, 18. Não existe outro lugar onde escrever texto
    grego, e é isso que torna a invariante 12 impossível de violar. Palavra cuja
    FORMA tem exp ≥ 5 leva null no lugar da glosa e da transliteração; forma nova de
    palavra conhecida leva apoio completo (LEXICON_SCHEMA.md).
@@ -146,6 +146,9 @@ fazem, relate e não conserte.
    · abertura: `head` e `cover` em `greek` e em cada texto de italiano e inglês, e
      `python3 tools/foto.py capa <chave> <tom>` em cada foto de abertura; `greek.place` com as fotos
      do lugar, se houver uma nova;
+   · recorte: `python3 tools/foto.py recorte <pasta do modelo> <chave> ...` em toda foto de objeto sobre
+     fundo liso (peça de museu). A ferramenta recusa cenas, que ficam com a foto inteira. Confira o
+     resultado com os olhos antes de publicar;
    · áudio: `python3 tools/audio.py --modelos <pasta>` (precisa do Kokoro; pedir
      autorização a Mathews se for a primeira vez na sessão; uns dois minutos). Ele grava `audio` no
      pacote.
@@ -153,7 +156,7 @@ fazem, relate e não conserte.
 
 7. Atualize state/logbook.md: avance de fase só se o portão do currículo tiver sido
    cumprido — diga qual portão e por quê. Na fase 1, olhe a coluna `frases` do
-   checkin_log: 10 ou mais, três semanas seguidas, cumpre o portão. Limpe `probed`. Escreva LAST_REPORT com a
+   checkin_log: três quartos ou mais (10 de 13; 14 de 18), três semanas seguidas, cumpre o portão. Limpe `probed`. Escreva LAST_REPORT com a
    data e as três notas que você consumiu.
 
 8. Rode `python3 validate.py` e `python3 build.py`. Se o validador reprovar,

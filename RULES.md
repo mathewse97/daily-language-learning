@@ -82,7 +82,7 @@ pedagógico com grego atestado. A página diz isso em "Sobre esta semana", no fi
 janela. Homero e Heródoto são recontados em ático até a fase 5.
 
 **12 · Uma história por semana, um capítulo por dia.** Segunda abre a história com 3 frases;
-de terça a sábado, cada dia acrescenta exatamente 2. De terça a sexta o aluno lê só o capítulo
+de terça a sábado, cada dia acrescenta outras 3: dezoito no sábado. De terça a sexta o aluno lê só o capítulo
 do dia; os anteriores ficam recolhidos em "A história até aqui", a um toque, se ele quiser reler. Sábado
 e domingo trazem a história inteira. Na segunda seguinte começa outra. **Na forma dos dados
 isso é estrutural:** as frases ficam uma vez só em `greek.sentences` e cada dia declara `upTo`.
@@ -432,4 +432,5 @@ disputa com Posídon. A análise das semanas 8 a 15 confirmou, e ele aprovou a m
 | Antes | Agora | Por quê |
 |---|---|---|
 | 12 · cada dia repetia todas as frases anteriores | cada dia lê só o capítulo novo; a história inteira volta no sábado e no domingo | a frase de segunda era lida sete vezes; repetir a palavra em situações novas fixa mais que reler a mesma frase |
+| 12 · 2 frases novas por dia, 13 na semana | 3 por dia, 18 na semana, desde a semana 16 | sem reler o anterior, duas frases eram pouco para um capítulo |
 | 12 · nada impedia reciclar frases entre semanas | nenhuma frase repete o molde de outra, com aviso do validador | nas semanas 10 a 15, uma em cada seis frases repetia uma anterior |

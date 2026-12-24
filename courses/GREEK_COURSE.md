@@ -85,7 +85,8 @@ Texto: 40–70 palavras, frases de 4–8 palavras, sem subordinação.
 Cultura: casa, família, campo, animais, trabalho agrícola, refeições, o dia do agricultor.
 **Portão:** 3 leituras seguidas com ≥3/4 de compreensão. Como se mede, desde 18/10/2026:
 no sábado, com o apoio escondido (no sábado a página já abre assim),
-ele lê as 13 frases e conta quantas entendeu. **10 ou mais** (≈3/4) é uma leitura que passa;
+ele lê a história inteira e conta quantas frases entendeu. **Três quartos** é uma leitura que passa
+(10 de 13 até a semana 15; 14 de 18 depois);
 **três sábados seguidos** cumprem o portão. A nota de 1 a 5 do check-in não entra: mede a
 experiência da semana, não a compreensão do texto. O número vai na coluna `frases` do
 `state/checkin_log.md`.
@@ -128,7 +129,7 @@ acento agudo = subida, circunflexo = subida e queda.
 ### Fase 2 — a aldeia e a cidade (semanas 9–20, →500)
 Voz média. 3ª declinação. Imperfeito. Particípio presente. Genitivo e dativo plenos.
 Preposições com múltiplos casos.
-Texto: 70–110 palavras, subordinação simples com `ὅτι`, `ἐπεί`, `ὅτε`.
+Texto: uns 25 palavras por capítulo, até 150 na história da semana, subordinação simples com `ὅτι`, `ἐπεί`, `ὅτε`.
 Cultura: vizinhos, a estrada, a viagem a Atenas, a ágora, o templo, as Panateneias.
 **Portão:** ler particípio presente sem glossa em 2 textos consecutivos.
 
@@ -206,7 +207,7 @@ Vocativo em `-ε` para a 2ª declinação masculina: `ὦ δοῦλε`.
 - Palavras vencidas do Léxico (`due`) **devem** ser tecidas no texto da semana. Essa é a
   revisão espaçada principal — ela chega como história, não como lista.
 - Cada semana é um arco: uma história em capítulos, não cenas soltas. Ver a seção seguinte.
-- **Um capítulo por dia.** Segunda tem 3 frases; de terça a sábado entram 2 por dia; domingo
+- **Um capítulo por dia.** Segunda tem 3 frases; de terça a sábado entram 3 por dia; domingo
   relê. As frases ficam uma vez só em `greek.sentences` e cada dia declara `upTo` (invariante 12).
 - Nada de subordinação além do que a fase liberou, mesmo que soe melhor.
 
@@ -228,7 +229,7 @@ das frases, quase toda cena era "fulano vê algo e se alegra", e mitos eram cita
    consultada; as outras versões ficam na curiosidade.
 5. **A palavra volta; a frase, não.** Palavra vencida volta num papel novo na história. Nenhuma
    frase repete o molde de outra (`python3 validate.py` avisa). `χαίρει` no máximo uma vez por texto.
-6. **Verbos variados:** ao menos 9 diferentes nas 13 frases. Use os do léxico que nunca aparecem.
+6. **Verbos variados:** ao menos 11 diferentes nas 18 frases. Use os do léxico que nunca aparecem.
 7. **Vocabulário:** 3 ou 4 palavras novas por semana (o teto continua 4, invariante 8), menos se a
    nota de grego for 1 ou 2, e ao menos duas do inventário-semente que ainda têm `exp` 0.
 8. **Ligações dentro do que a fase liberou:** pergunta e resposta, `ἀλλά`, `οὐ … ἀλλά`, `γάρ`, `δέ`.

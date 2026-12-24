@@ -15,21 +15,37 @@ assombroso, mas ninguém vive dele. Atena planta a oliveira, que dá fruto e aze
 Atena, e Posídon não gosta. Nícias viu essa história no templo, em Atenas; Cloé come a azeitona.
 
 Palavras novas: ὁ βασιλεύς (só nominativo), παίει, ἡ θάλαττα, φυτεύει. Nomes novos: Ποσειδῶν e
-Κέκροψ (só nominativo). Estreiam do inventário-semente: ἡ χώρα, ἡ γῆ, δεινός.
+Κέκροψ (só nominativo). Estreiam do inventário-semente: ἡ χώρα, ἡ γῆ, δεινός, ἰσχυρός, νῦν.
 
+Segunda
 - Ὁ Νικίας καὶ ἡ Χλόη τὴν ἐλαίαν ὁρῶσιν. — Nícias e Cloé olham a oliveira.
 - Ἡ Χλόη ἐρωτᾷ· τί ἡ ἐλαία τῆς Ἀθηνᾶς ἐστιν; — Cloé pergunta: por que a oliveira é de Atena?
 - Ἡ Μέλιττα λέγει· ὁ μῦθος παλαιός ἐστιν. — Melita diz: a história é antiga.
+
+Terça
 - Ὁ Ποσειδῶν καὶ ἡ Ἀθηνᾶ τὴν χώραν φιλοῦσιν. — Posídon e Atena amam a mesma terra.
-- Ὁ βασιλεὺς Κέκροψ ἐρωτᾷ· τίς τὸ ἀγαθὸν δῶρον φέρει; — O rei Cécrope pergunta: quem traz o presente bom?
-- Ὁ Ποσειδῶν τὴν γῆν παίει, καὶ ἡ γῆ θάλατταν ἔχει. — Posídon golpeia a terra, e na terra surge um mar.
+- Ὁ Κέκροψ τῆς χώρας βασιλεύς ἐστιν. — Cécrope é o rei da terra.
+- Ὁ βασιλεὺς ἐρωτᾷ· τίς τὸ ἀγαθὸν δῶρον φέρει; — O rei pergunta: quem traz o presente bom?
+
+Quarta
+- Ὁ Ποσειδῶν ἰσχυρός ἐστιν, καὶ τὴν γῆν παίει. — Posídon é forte, e golpeia a terra.
+- Νῦν ἡ γῆ θάλατταν ἔχει. — Agora a terra tem um mar.
 - Ἡ θάλαττα δεινή ἐστιν, ἀλλ’ οὐκ ἀγαθή. — O mar é assombroso, mas não é bom.
+
+Quinta
 - Ἡ Ἀθηνᾶ τὴν γῆν οὐ παίει, ἀλλὰ τὴν ἐλαίαν φυτεύει. — Atena não golpeia a terra: planta a oliveira.
-- Ἡ ἐλαία μικρά ἐστιν, ἀλλὰ τὸν καρπὸν καὶ τὸ ἔλαιον φέρει. — A oliveira é pequena, mas dá o fruto e o azeite.
-- Ὁ βασιλεὺς λέγει· τὸ δῶρον τῆς Ἀθηνᾶς ἀγαθόν ἐστιν. — O rei diz: o presente de Atena é bom.
+- Ἡ ἐλαία μικρά ἐστιν, καὶ ὁ Ποσειδῶν οὐ θαυμάζει. — A oliveira é pequena, e Posídon não se impressiona.
+- Ἀλλὰ τὸ δένδρον τὸν καρπὸν καὶ τὸ ἔλαιον φέρει. — Mas a árvore dá o fruto e o azeite.
+
+Sexta
+- Ὁ βασιλεὺς τὴν θάλατταν καὶ τὴν ἐλαίαν ὁρᾷ. — O rei olha o mar e a oliveira.
+- Ὁ Κέκροψ λέγει· τὸ δῶρον τῆς Ἀθηνᾶς ἀγαθόν ἐστιν. — Cécrope diz: o presente de Atena é bom.
 - Ἡ χώρα τῆς Ἀθηνᾶς ἐστιν, καὶ ὁ Ποσειδῶν οὐ χαίρει. — A terra fica com Atena, e Posídon não gosta.
+
+Sábado
 - Ὁ Νικίας λέγει· ἐν ταῖς Ἀθήναις ὁ ναὸς τὸν μῦθον ἔχει. — Nícias diz: em Atenas, o templo conta essa história.
-- Ἡ Χλόη τὸν καρπὸν ἐσθίει, καὶ λέγει· ἡ θάλαττα οὐκ ἀγαθή ἐστιν. — Cloé come a azeitona e diz: o mar não é bom.
+- Νῦν ἡ Χλόη τὴν ἐλαίαν θαυμάζει. — Agora Cloé admira a oliveira.
+- Τὸν καρπὸν ἐσθίει, καὶ λέγει· ἡ θάλαττα οὐκ ἀγαθή ἐστιν. — Ela come a azeitona e diz: o mar não é bom.
 
 ## Semana 8 · Argos e Odisseu
 
