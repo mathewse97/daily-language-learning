@@ -30,76 +30,60 @@ Consequências que vale dizer por extenso:
 
 - **Ninguém escreve HTML de lição.** Não há como uma execução inventar markup, cor ou
   classe: ela só produz dados. A invariante 4 deixa de depender de disciplina.
-- **A tabela do alfabeto, a linha do check-in e os rótulos de seção são do
+- **A tabela do alfabeto, o check-in de domingo e os rótulos de seção são do
   renderizador.** Não aparecem nos dados e não podem faltar num dia.
 - **Se o JSON não abrir, a página diz isso** em vez de aparecer em branco, e aponta o
   arquivo-fonte. Um pacote quebrado é visível, não silencioso.
 - A página nunca é reduzida a um único dia: os sete estão sempre lá, e o script abre o de
   hoje pelo `getDay()` do navegador.
 
-## Vocabulário de classes
+## Como a página é montada
 
-Para quem for mexer no renderizador — não para quem compõe.
+Tudo é um arquivo só, `page/template.html`: o estilo, os ícones (Tabler Icons 3.31, licença MIT)
+e o código. `build.py` acrescenta aos dados da semana três coisas derivadas: o SVG dos mapas
+(`viz.py`), o lugar da história (`page/lugares.json`) e a lista de palavras já testadas
+(`state/lexicon.md` e `state/checkin_log.md`).
 
-| Classe | Uso |
-|---|---|
-| `.ph` | cabeçalho: `.eyebrow` → `h1` → `.sub` |
-| `dl.stats` | faixa de números: `dt` rótulo mono, `dd` número em serifa |
-| `nav.days` | pílulas de dia; `data-d` é 1–6 = segunda a sábado, 0 = domingo |
-| `section.day` | um dia; `hidden` em todos menos o visível |
-| `article.card` | um bloco de língua |
-| `.b.gr` `.b.it` `.b.en` | etiqueta da língua |
-| `.b.tag` | etiqueta neutra: registro, `composto`, `adaptado`, `autêntico` |
-| `.min` | duração, alinhada à direita |
-| `.setting` | a linha de contexto |
-| `.il` + `.w` (`.pt` `.gr` `.tr`) | o texto interlinear, uma pilha por palavra; com `greek.pt`, a tradução da frase (`.spt`) vai acima da linha e a glosa `.pt` de cada palavra some (vem ao toque) |
-| `.w.known` | palavra com `exp` ≥ 5: glosa e transliteração escondidas |
-| `.w.new` | palavra de uma frase acrescentada hoje |
-| `.br` | quebra entre frases |
-| `.rec` | o Ἀνάμνησις / Ripasso |
-| `.ita` `.eng` | texto italiano e inglês |
-| `.glosses` | glosas: `<b>` termo — texto |
-| `.sound` | a nota de pronúncia |
-| `.note` | a observação (italiano) |
-| `.form` | a nota de forma do grego: uma linha, só em dia com forma nova |
-| `.curio` | a curiosidade, grego e italiano: só em dia com gancho, com fonte |
-| `.fix` | as correções da auditoria mensal, no topo do cartão de segunda |
-| `.cast` | "Quem é quem": o elenco, recolhido, em todo cartão de grego |
-| `.sect` | rótulo de subseção |
-| `details` + `.dz` | chave, português corrido, alfabeto, gabarito — recolhidos |
-| `.ans` | respostas: `<i>` rótulo · conteúdo |
-| `.letters` | a tabela do alfabeto |
-| `.err` | a mensagem de pacote ilegível |
+De cima para baixo, em cada língua de cada dia:
 
-## O que a página faz além de desenhar os cartões
+1. **Abertura**: a foto (`cover`), o título na língua do texto e a tradução (`head`), os sete
+   dias. A foto define a cor de destaque da página (`tone`) e a luz de fundo (`amb`). O botão do
+   sol troca entre escuro e claro.
+2. **Abas**: grego, italiano ou inglês; no domingo, também o check-in.
+3. **Lembrar** (`recall`): uma pergunta por vez. O cartão tem sempre a mesma altura — a página
+   mede todas as faces do dia e usa a maior — e os botões não saem do lugar. εἰς, πρός e ἐν têm
+   cena animada própria; os substantivos com foto mostram a foto como pista.
+4. **O texto.** Grego: frase a frase; as novas em destaque, com a tradução aberta. Italiano e
+   inglês: diálogo em balões, texto corrido em parágrafos.
+5. **De novo**: só se alguma palavra não veio em Lembrar.
+6. **Painéis**: forma, som, curiosidade, mapas e linhas do tempo (`viz`); no grego, ainda "Onde a
+   história acontece" (`place`), "Quem é quem" (`cast`), alfabeto e palavras. No italiano e no
+   inglês, as perguntas, com a resposta ao toque.
+7. **Sobre esta semana**: o resumo, as notas do rodapé, o registro dos textos, o aviso da voz
+   sintética e o botão que apaga as marcas.
 
-Tudo isso mora em `page/template.html`, é código e não conteúdo, e **degrada sozinho**: sem
-o dado correspondente, o recurso simplesmente não aparece.
+Sempre presentes: a **pílula** (ouvir o texto, apoio, "li hoje"), que entra quando o texto
+aparece na tela e fica até o fim da página; e o **player**, com ±5 s, velocidade e "ouça e
+repita", que para no fim de cada frase pelo tempo de repetir.
 
-- **Abas por idioma** dentro de cada dia (grego, italiano ou inglês, e o teste de sábado e o
-  resumo de domingo). As abas ficam fixas no topo; tocar numa leva ao começo da página.
-- **Card ao toque** em toda palavra do grego, do italiano e do inglês, e em expressões e
-  nomes inteiros: tradução, uma dica curta, "ver mais", foto quando houver, e "▶ daqui".
-- **Áudio**: um player único (pausar, ±5 s, velocidade, arrastar); a palavra lida ganha cor
-  no instante em que é falada. Botões flutuantes "Ouvir o texto" e "Apoio" aparecem
-  enquanto o texto está na tela e os botões de baixo não estão.
-- **Fotos** com tela cheia e zoom de pinça; o crédito e a explicação ficam nessa tela.
-- **Mapas e linhas do tempo**, desenhados por `viz.py` na hora do build.
-- **Marcas do aluno, só no aparelho** (`localStorage`): "não lembrei" em cada item do
-  Ἀνάμνησις e do Ripasso, "esqueci" no card, "li hoje", a contagem das 13 frases do sábado
-  e, no domingo, o resumo pronto para colar na conversa. Nada disso sai do aparelho e nada
-  disso é dado do curso: quem decide promoção é o planejador, a partir do que Mathews diz.
-- **Opções** (dentro de "Sobre esta semana"): cores nas terminações, tema claro, zerar marcas.
+Tudo isso **degrada sozinho**: sem o dado correspondente, o recurso não aparece. Sem `cover`, a
+página usa a primeira foto que tiver; sem `head`, usa o cabeçalho da semana ou a linha de contexto.
 
-Ordem das partes de um cartão de italiano ou de inglês: texto · perguntas · conferir ·
-nota · curiosidade · produção · modelo.
+**Marcas do aluno, só no aparelho** (`localStorage`, uma chave por semana): as respostas de
+Lembrar, "esqueci" no card, "li hoje", as frases do sábado e as notas de domingo. No domingo o
+check-in já vem preenchido com elas; falta só dar as três notas e copiar. Nada disso sai do
+aparelho sozinho e nada disso é dado do curso: quem decide promoção é o planejador, a partir do
+que Mathews diz.
 
 ## Marcação inline nos dados
 
 Os campos de texto aceitam, e só, `<b> <i> <em> <code> <a> <span class="gi">`. Tudo o
-mais é escapado. `.gi` é grego dentro de texto português.
+mais é escapado, pela função `R()`. `.gi` é grego dentro de texto português.
 
-## Tema
+## Tema e tons
 
-Escuro por padrão. O claro existe apenas em `:root[data-theme="light"]` e só aparece se o
-leitor escolher. Nunca inverta isso: a página é lida às 5h da manhã.
+Escuro por padrão; o claro só aparece se o leitor escolher, no botão do sol. Nunca inverta isso:
+a página é lida às 5h da manhã.
+
+Os tons da abertura são seis: `terracota`, `lima`, `azul`, `ouro`, `mar` e `rosa`. Escolhe-se o
+que já está na foto. `python3 tools/foto.py capa <chave> <tom>` prepara a foto.

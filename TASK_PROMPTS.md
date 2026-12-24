@@ -50,7 +50,7 @@ fazem, relate e não conserte.
 2. Pergunte a Mathews as três notas da semana (a página de domingo, ao fim da semana, monta um resumo
    com notas, dias lidos, frases do sábado e palavras marcadas que ele pode colar na conversa), de 1 a 5, uma por trilha, e quais
    palavras não vieram — as respostas do Ἀνάμνησις (e do Ripasso) que ele não conseguiu
-   lembrar antes de abrir "Conferir". Se ele não anotou, não adivinhe: trate como
+   lembrar antes de tocar em "Mostrar". Se ele não anotou, não adivinhe: trate como
    check-in sem misses utilizáveis (regra conservadora do passo 4). Pergunte também,
    enquanto a fase 1 durar, **quantas das 13 frases ele entendeu no sábado, com o apoio
    escondido** (o teste do portão, em `courses/GREEK_COURSE.md`). Acrescente uma linha a
@@ -95,7 +95,7 @@ fazem, relate e não conserte.
    Preencha greek.cast com o elenco, nome e quem é.
 
    O CARTÃO DE GREGO TEM QUATRO PARTES: Ἀνάμνησις, texto interlinear, português
-   corrido recolhido, nota de som. Admite só três acréscimos, todos opcionais:
+   corrido de cada frase, nota de som. Admite só três acréscimos, todos opcionais:
    `form` — até três linhas, com o PORQUÊ da forma, nunca só o que se vê; só no dia
    em que uma forma nova aparece pela primeira vez;
    `curio` — 2 a 3 linhas, só em dia com gancho, sempre terminando com a fonte;
@@ -138,8 +138,12 @@ fazem, relate e não conserte.
      licença e autor; as miniaturas da Wikimedia falham muito) e confira a imagem baixada antes de escrever
      o `alt`. Uma `p` vence a palavra solta: se a palavra de `tap.f` cai dentro de uma `p`, ponha a chave da
      foto no 3º item da `p` (o validador reprova se faltar);
+   · abertura: `head` e `cover` em `greek` e em cada texto de italiano e inglês, e
+     `python3 tools/foto.py capa <chave> <tom>` em cada foto de abertura; `greek.place` com as fotos
+     do lugar, se houver uma nova;
    · áudio: `python3 tools/audio.py --modelos <pasta>` (precisa do Kokoro; pedir
-     autorização a Mathews se for a primeira vez na sessão). Ele grava `audio` no pacote.
+     autorização a Mathews se for a primeira vez na sessão; uns dois minutos). Ele grava `audio` no
+     pacote.
    Rode o áudio por último: ele reescreve `state/week.json`.
 
 7. Atualize state/logbook.md: avance de fase só se o portão do currículo tiver sido

@@ -68,7 +68,7 @@ renderização:
 escritos lá. É o que o entregador copia para `probed` no Logbook. Sem Ἀνάμνησις naquele
 dia, o campo `recall` simplesmente não existe — não se escreve um vazio.
 
-A tabela do alfabeto e a linha do check-in são do renderizador, não dos dados: aparecem
+A tabela do alfabeto e o check-in de domingo são do renderizador, não dos dados: aparecem
 em todo cartão de grego sem que ninguém as escreva.
 
 ### Cartão de italiano — `lang: "it"`
@@ -104,10 +104,19 @@ objeto e por que está ali** (se for de outra época ou lugar, diz isso); `cred`
 com autor e licença; `page` é o link da página da foto. Foto sem `cred` e sem `expl` não
 entra (invariante 23): o validador reprova.
 
+**`head`** e **`cover`** (desde 24/12/2026) — a abertura de cada texto, em `greek` e em cada cartão
+de italiano e de inglês. `head` é `[título na língua do texto, tradução curta]`: `["Al mercato", "No
+mercado"]`; no inglês, a segunda linha também é em inglês (invariante 7). `cover` é a chave de uma
+foto de `media.photos`, a que melhor mostra o assunto, larga e sem texto. A foto de abertura leva
+dois campos a mais, `tone` e `amb`, gravados por `python3 tools/foto.py capa <chave> <tom>`; `pos`
+(opcional, como `"50% 30%"`) diz que parte da foto fica à vista. Dê uma foto a cada texto da semana,
+também ao de sábado.
+**`greek.place`** — "Onde a história acontece": `{base, photos: [{foto, t, x}]}`. `base` é um lugar de
+`page/lugares.json` (hoje só `atica`), com relevo, satélite, pontos e traçados já prontos; `photos`
+são fotos de `media.photos`, de escavação ou do lugar, com título e duas ou três frases. Lugar novo se
+descreve em `page/lugares.json` e se desenha com `tools/relevo.py`.
 **`greek.pt`** — lista com a **tradução corrida de cada frase**, na ordem de `greek.sentences` (uma
-por frase). A página a mostra acima de cada frase, no lugar da glosa palavra a palavra, e o botão de
-apoio a esconde. Sem `greek.pt`, a página volta ao desenho antigo (glosa por palavra e "Em
-português corrido" no fim). O `pt` de cada dia continua obrigatório.
+por frase). A página a mostra acima de cada frase: aberta nas novas, desfocada nas já lidas. O `pt` de cada dia continua obrigatório.
 **`greek.glossary`** — `{forma: [glosa, transliteração]}` de **toda** palavra do texto, até
 as que já perderam o apoio (`null` nas frases). É o que o card ao toque mostra. O validador
 reprova palavra sem apoio que falte aqui.
@@ -160,8 +169,9 @@ Sem `scale` a linha só mostra a ordem e cada item traz `x` de 0 a 1.
 5. Todo cartão de grego tem `sound`; todo `register` está preenchido.
 6. `form` é curta; `curio` termina com a fonte; `fix` só na segunda.
 7. No italiano, todo número em algarismos é seguido do extenso entre parênteses.
-8. Toda mídia citada existe em `docs/` e toda foto tem `cred` e `expl`.
-9. Toda palavra sem apoio tem entrada em `greek.glossary` (se ele existir).
+8. `head` e `cover` em cada texto; a foto de abertura tem `tone` e `amb`.
+9. Toda mídia citada existe em `docs/` e toda foto tem `cred` e `expl`.
+10. Toda palavra sem apoio tem entrada em `greek.glossary` (se ele existir).
 
 Campos novos e opcionais não mudam o número do `schema`: um pacote antigo continua
 válido. O número sobe quando um campo muda de sentido ou passa a ser obrigatório.

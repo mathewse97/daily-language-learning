@@ -84,7 +84,7 @@ desses blocos. As demais formas novas podem ganhar a nota de forma de uma linha 
 Texto: 40–70 palavras, frases de 4–8 palavras, sem subordinação.
 Cultura: casa, família, campo, animais, trabalho agrícola, refeições, o dia do agricultor.
 **Portão:** 3 leituras seguidas com ≥3/4 de compreensão. Como se mede, desde 18/10/2026:
-no sábado, com o apoio escondido (toque no texto até sumirem a glosa e a transliteração),
+no sábado, com o apoio escondido (no sábado a página já abre assim),
 ele lê as 13 frases e conta quantas entendeu. **10 ou mais** (≈3/4) é uma leitura que passa;
 **três sábados seguidos** cumprem o portão. A nota de 1 a 5 do check-in não entra: mede a
 experiência da semana, não a compreensão do texto. O número vai na coluna `frases` do
@@ -99,7 +99,7 @@ verdade — `ὁ οἶκος καλός ἐστιν` — e não uma lista de cor
 nunca por data ou por número de lição**: enquanto o `exp` da forma que está no texto for
 menor que 5, ela leva glosa e transliteração; ao chegar a 5, perde as duas e não as
 recupera. Forma nova de palavra conhecida recomeça com apoio — `χαίρουσιν` não herda o
-`exp` de `χαίρει` (decidido em 04/10/2026; contagem em `LEXICON_SCHEMA.md`). A tabela do alfabeto é permanente, recolhida, em todo cartão. Ver a invariante
+`exp` de `χαίρει` (decidido em 04/10/2026; contagem em `LEXICON_SCHEMA.md`). A tabela do alfabeto é permanente em todo cartão. Ver a invariante
 16 em `RULES.md`.
 
 > A escada por lição que este arquivo descrevia até 17/09/2026 foi substituída pelo
@@ -216,9 +216,9 @@ Vocativo em `-ε` para a 2ª declinação masculina: `ὦ δοῦλε`.
 
 **Quatro partes, nesta ordem** — invariante 14 em `RULES.md`:
 
-1. **Ἀνάμνησις**, com a chave recolhida logo abaixo.
+1. **Ἀνάμνησις**, uma pergunta por vez, com a resposta no toque.
 2. **O texto interlinear.**
-3. **Em português corrido**, recolhido, logo abaixo do texto.
+3. **A tradução de cada frase**, acima dela: aberta nas novas, desfocada nas já lidas.
 4. **A nota de som.**
 
 E três acréscimos opcionais, nenhum deles exercício:
@@ -255,7 +255,7 @@ Reconhecer uma palavra ao lê-la e conseguir produzi-la do zero são processos d
 Ler um micro-texto de revisão treina o primeiro e dá a ilusão do segundo.
 
 **Forma.** De 2 a 5 prompts curtos, cada um respondível em segundos e **sem olhar para
-trás**. A chave vem logo abaixo, recolhida.
+trás**. A resposta aparece no toque em "Mostrar".
 
 | Tipo | |
 |---|---|

@@ -6,8 +6,10 @@ roda-se este script. Ver PAGE_TEMPLATE.md.
 
 Uso:  python3 build.py
 """
+import collections
 import json
 import pathlib
+import re
 import sys
 
 import viz
@@ -16,7 +18,45 @@ ROOT = pathlib.Path(__file__).resolve().parent
 WEEK = ROOT / "state" / "week.json"
 TEMPLATE = ROOT / "page" / "template.html"
 OUT = ROOT / "docs" / "index.html"
+LUGARES = ROOT / "page" / "lugares.json"
+LEXICO = ROOT / "state" / "lexicon.md"
+CHECKINS = ROOT / "state" / "checkin_log.md"
 MARKER = "__WEEK_JSON__"
+
+
+def lugar(week: dict):
+    """Junta o lugar pedido pela semana (`greek.place`) à base desenhada por tools/relevo.py."""
+    pl = (week.get("greek") or {}).get("place")
+    if not pl:
+        return None
+    b = json.loads(LUGARES.read_text(encoding="utf-8"))[pl["base"]]
+    so = lambda d, *ks: {k: d[k] for k in ks if k in d}
+    return {"img": b["img"], "antes": b["antes"], "hoje": b["hoje"], "fotos": pl.get("photos", []),
+            "pontos": [so(q, "g", "t", "c", "xy") for q in b["pontos"]],
+            "tracos": [so(q, "tipo", "xy") for q in b["tracos"]]}
+
+
+def palavras() -> list:
+    """O que a página mostra do léxico: [termo, glosa, caixa, vezes que não veio].
+
+    Só entram itens já testados. A contagem sai das linhas de state/checkin_log.md, com a
+    grafia do léxico; o que não estiver lá com a mesma grafia não conta.
+    """
+    so = lambda x: re.sub(r"\s*\(.*", "", x).strip()          # sem "(+ac)" nem "(marcada no card)"
+    falhas = collections.Counter()
+    for l in CHECKINS.read_text(encoding="utf-8").splitlines():
+        c = [x.strip() for x in l.split(" | ")]
+        if re.match(r"\d{4}-\d\d-\d\d", l) and len(c) >= 5:
+            falhas.update({so(x) for x in re.split(r"[;,]\s*(?!-)", c[4])})
+    out, secao = [], ""
+    for l in LEXICO.read_text(encoding="utf-8").splitlines():
+        m = re.match(r"\[([A-Z-]+)\]", l)
+        c = [x.strip() for x in l.split(" | ")]
+        if m:
+            secao = m.group(1)
+        elif secao in ("GR", "GR-BLOCO") and len(c) == 7 and c[3] in ("recalled", "missed"):
+            out.append([c[0], re.split(r" [—(]", c[1])[0], int(c[4]), falhas[so(c[0])]])
+    return out
 
 
 def main() -> int:
@@ -40,9 +80,11 @@ def main() -> int:
         return 1
 
     # json.dumps normaliza o bloco e garante que o que vai para a página é
-    # exatamente o que o validador aprovou. Só os mapas e as linhas do tempo
-    # ganham algo a mais — o SVG, desenhado por viz.py a partir dos dados.
-    payload = json.dumps(viz.expandir(data), ensure_ascii=False, indent=2)
+    # exatamente o que o validador aprovou. A página ganha três coisas a mais, todas
+    # derivadas: o SVG dos mapas (viz.py), o lugar da história e a lista de palavras.
+    pagina = viz.expandir(data)
+    pagina["lugar"], pagina["lexico"] = lugar(data), palavras()
+    payload = json.dumps(pagina, ensure_ascii=False, indent=2)
     html = template.replace(MARKER, payload)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
