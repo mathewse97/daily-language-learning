@@ -442,7 +442,7 @@ def avisar_acentos(d: dict) -> None:
             nfc_prox = unicodedata.normalize("NFC", prox)
             encl = nfc_prox in ENCLITICAS and not pont
             diz = lambda t: aviso(f"acento · frase {i}: {pal!r} — {t}")
-            if mm in ATONAS or mm in ENCLITICAS or not s:
+            if mm in ATONAS or mm in ENCLITICAS or not s or pal[-1] in "’'":      # elisão perde o acento
                 continue
             if nfc_prox in ("ἐστίν", "ἐστί", "εἰσίν", "εἰσί") and not pont and not (len(s) > 1 and s[1] == AG and n == 1):
                 diz(f"{prox!r} só leva acento próprio depois de paroxítona")
