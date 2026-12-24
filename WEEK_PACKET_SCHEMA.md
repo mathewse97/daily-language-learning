@@ -37,7 +37,7 @@ duas. A decisão é de quem compõe, que tem o Léxico à mão; o renderizador n
 
 **Por que as frases ficam num lugar só.** Cada dia declara apenas `upTo`: quantas das
 frases já entraram. Segunda `upTo: 3`, terça `5`, e assim por diante até `13` no sábado e no
-domingo. A página mostra o capítulo de ontem e o de hoje e recolhe os anteriores; no sábado e
+domingo. A página mostra o capítulo do dia e recolhe os anteriores; no sábado e
 no domingo, mostra tudo. A invariante 12 — a história não muda de um dia para o outro — deixa de
 depender de disciplina e passa a ser impossível de violar: não existe onde escrever uma
 variação. As frases acrescentadas hoje são as que o renderizador marca como novas,

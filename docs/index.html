@@ -259,10 +259,16 @@ html{-webkit-text-size-adjust:100%}
 .lem>.hd{margin-bottom:0}
 .pn .txt+.txt,.cx .txt+.txt{margin-top:8px}
 .onde{color:var(--soft);padding:12px 0 2px}
-.ate{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:62px;margin:14px 0 6px;padding:10px 18px;border-radius:20px;background:var(--v);font:500 17px/1.3 var(--grego)}
-.ate small{display:block;font:400 13px/1.4 var(--sans);color:var(--soft)}
-.ate svg{width:20px;height:20px;color:var(--soft);transition:transform .2s}
-.ate[aria-expanded=true] svg{transform:rotate(180deg)}
+.ate{margin:14px -16px 0;padding:0 16px;border-radius:24px;background:var(--v);box-shadow:inset 0 0 0 1px var(--rule)}
+.atb{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:66px;padding:10px 0;font:500 17px/1.3 var(--grego)}
+.atb small{display:block;font:400 13px/1.4 var(--sans);color:var(--soft)}
+.atb svg,.atf svg{width:20px;height:20px;color:var(--soft)}
+.ab .atb svg,.atf svg{transform:rotate(180deg)}
+.ate .fr{padding:12px 48px 14px 0}
+.ate .pl{top:26px}
+.cap{font-weight:500;font-size:13.5px;color:var(--soft);padding:14px 0 0}
+.cap.hoje{color:var(--ac2);font-size:15px;padding:26px 0 2px}
+.atf{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% + 32px);margin:10px -16px 0;min-height:54px;font-weight:500;font-size:14px;color:var(--soft);border-top:1px solid var(--rule-2)}
 .lt{padding-top:12px}
 .lt p{margin-bottom:.8em}
 #pop .pa+.gl{margin-top:6px}
@@ -5289,7 +5295,7 @@ function adapta(w) {
     t: au ? au.t[i] : null, i: au ? au.sent[i] : null
   }));
   const ini = new Date(w.range.split('/')[0] + 'T12:00:00');
-  let antes = 0, ontem = 0;
+  let antes = 0;
   const dias = w.days.map((d, i) => {
     const o = { d: d.d, nome: d.label, n: d.n, data: new Date(ini.getTime() + i * 864e5), abas: [] };
     (d.cards || []).forEach((c, j) => {
@@ -5297,8 +5303,8 @@ function adapta(w) {
       o[id] = c; o.abas.push(id);
       if (c.lang === 'gr') {
         c.de = antes; antes = c.upTo;
-        // um capítulo por dia: abre com o de ontem e o de hoje; sábado e domingo leem a história inteira
-        c.ini = d.d === 6 || d.d === 0 ? 0 : ontem; ontem = c.de;
+        // um capítulo por dia: só o de hoje fica aberto; sábado e domingo leem a história inteira
+        c.ini = d.d === 6 || d.d === 0 ? 0 : c.de;
       }
     });
     return o;
@@ -5388,11 +5394,16 @@ function frase(s, i) {
   }).join('');
   return `<section class="fr ${nova ? 'nova' : ''}" id="f${i}"><button class="pt ${v ? '' : 'v'}" data-a="abre" data-v="${i}" aria-label="${v ? 'Esconder' : 'Ver'} a tradução da frase ${i + 1}">${E(s.pt)}</button><div class="ws">${ws}</div>${s.i ? `<button class="pl" data-a="frase" data-v="${i}" aria-label="Ouvir a frase ${i + 1}">${IC.play}</button>` : ''}</section>`;
 }
+// os dias anteriores moram num cartão só, com o nome de cada dia e um fim visível
+function ate(g) {
+  const dias = D.dias.slice(0, D.dias.indexOf(dia()));
+  return `<section class="ate ${inteiro ? 'ab' : ''}" id="ate"><button class="atb" data-a="inteiro" aria-expanded="${inteiro}"><span>A história até aqui<small>${g.ini} frases dos dias anteriores</small></span>${IC.seta}</button>${inteiro ? dias.map(d => `<p class="cap">${E(d.nome)}</p>${D.s.slice(d.gr.de, d.gr.upTo).map((s, i) => frase(s, d.gr.de + i)).join('')}`).join('') + `<button class="atf" data-a="inteiro" data-v="fim">${IC.seta}Recolher os dias anteriores</button>` : ''}</section>`;
+}
 const cx = (t, h) => `<div class="cx"><div class="hd">${t}</div><p class="txt">${R(h)}</p></div>`;
 const vizes = c => (c.viz || []).map(v => `<div class="cx viz"><div class="hd">${E(v.title)}</div>${v.svg || ''}${v.cap ? `<p class="cred">${R(v.cap)}</p>` : ''}</div>`).join('');
 function grego() {
   const g = dia().gr;
-  return `<div class="texto ${oculto ? 'sem' : ''}">${g.setting ? `<p class="onde">${R(g.setting)}</p>` : ''}${g.ini ? `<button class="ate" data-a="inteiro" aria-expanded="${inteiro}"><span>A história até aqui<small>${g.ini} frases dos dias anteriores</small></span>${IC.seta}</button>` : ''}${abertas().map(i => frase(D.s[i], i)).join('')}</div>${S.d === 6 ? teste() : ''}${voltam()}
+  return `<div class="texto ${oculto ? 'sem' : ''}">${g.setting ? `<p class="onde">${R(g.setting)}</p>` : ''}${g.ini ? ate(g) + '<p class="cap hoje">Hoje</p>' : ''}${abertas().filter(i => i >= g.ini).map(i => frase(D.s[i], i)).join('')}</div>${S.d === 6 ? teste() : ''}${voltam()}
   <div class="pn">${g.form ? forma(g.form) : ''}${g.sound ? som(g.sound) : ''}${g.curio ? cx('Curiosidade', g.curio) : ''}${vizes(g)}</div>${lugar()}${gente()}${alfa()}${palavras()}`;
 }
 function forma(h) {
@@ -5669,7 +5680,8 @@ const ACT = {
   marca(v, e) { const k = rk(e.closest('.lem').dataset.i), m = M.rec[k]; if (m) m[1] = v; else M.rec[k] = [v]; virada = 0; save(); redes(); },
   refaz() { rec().key.forEach((_, i) => delete M.rec[rk(i)]); virada = 0; save(); redes(); },
   abre(v, e) { const n = !vis(+v); rev[S.d + '-' + v] = n; e.classList.toggle('v', !n); e.setAttribute('aria-label', (n ? 'Esconder' : 'Ver') + ' a tradução da frase ' + (+v + 1)); ap(); },
-  inteiro() { inteiro = !inteiro; para(); redes(); },
+  // recolher pelo fim do cartão leva ao texto de hoje, em vez de deixar a tela num ponto solto
+  inteiro(v) { inteiro = !inteiro; para(); redes(); if (v === 'fim') scrollTo(0, $('#ate').getBoundingClientRect().top + scrollY - 70); },
   // um toque mostra tudo; o seguinte esconde tudo
   apoio() { const x = tudo(); oculto = x; abertas().forEach(i => { rev[S.d + '-' + i] = !x; }); $('.texto').classList.toggle('sem', oculto); $$('.pt').forEach(q => q.classList.toggle('v', !vis(+q.dataset.v))); ap(); },
   resp(v) { const k = S.d + S.l + v; resp[k] = !resp[k]; redes(); },

@@ -76,8 +76,8 @@ fazem, relate e não conserte.
    Caixas: 1=+1d 2=+3d 3=+7d 4=+21d 5=+60d.
 
 4a. Atualize a coluna `exp`. Para cada palavra grega da semana que acabou, conte as
-   aparições nos dias em que a frase estava à vista: o dia em que entrou, o seguinte, o
-   sábado e o domingo (a de sexta conta 3; a de sábado, 2). Até a semana 15 valia a regra
+   aparições nos dias em que a frase estava à vista: o dia em que entrou, o
+   sábado e o domingo (3 vezes; a de sábado, 2). Até a semana 15 valia a regra
    antiga: todos os dias desde que entrou. Vai somando sob o lema; o artigo não é item de léxico. Some também
    à forma, em [GR-FORMA], toda aparição que não for a forma de citação (regra em
    LEXICON_SCHEMA.md). `exp` governa apoio de leitura e elegibilidade para teste,
