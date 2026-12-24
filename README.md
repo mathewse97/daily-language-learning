@@ -9,7 +9,7 @@ como levar tudo embora.
 
 ## Como funciona, em cinco linhas
 
-Um agricultor chamado Κλεισθένης mora em Acarnas, na primavera de 432 a.C. A cada dia o
+Um agricultor chamado Κλεισθένης mora em Acarnas, em 432 a.C. A cada dia o
 aluno lê um texto em grego que cresce dentro da semana, mais uma trilha de italiano ou
 inglês. O vocabulário grego é um inventário fechado: nada entra num texto que não esteja
 no Léxico. A revisão é espaçada e só promove uma palavra que tenha sido efetivamente

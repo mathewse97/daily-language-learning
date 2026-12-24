@@ -47,7 +47,7 @@ dele for relevante ao enredo, diga o que era, sem eufemismo e sem sermão.
 
 ## Onde e quando
 
-**Ἀχαρναί, primavera de 432 a.C.** A data é fixa e nada posterior a ela pode aparecer.
+**Ἀχαρναί, 432 a.C.** O ano é fixo e nada posterior a ele pode aparecer.
 
 Âncoras verificadas que sustentam o cenário:
 

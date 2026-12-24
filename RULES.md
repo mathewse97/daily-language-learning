@@ -189,7 +189,7 @@ coloquialismos ou idiomatismos. Escreva como um bom livro-texto.
 ## Mundo
 
 **22 · A história vem primeiro.** Cada pacote continua a vida de uma família em Ἀχαρναί,
-primavera de 432 a.C. A gramática fica ao fundo: exposição repetida e contexto carregam o
+em 432 a.C. A gramática fica ao fundo: exposição repetida e contexto carregam o
 aprendizado. A leitura é a lição; tudo o mais é menor que ela.
 
 **23 · O mundo é real; a família não é.** Personagens e diálogos são inventados. Pessoas,
@@ -416,3 +416,6 @@ para o app. O conteúdo do curso não mudou; estas invariantes foram ajustadas a
 | 14 · apoio em painéis recolhidos; português corrido no fim; nada depois do texto | painéis abertos depois do texto; tradução por frase; a palavra que não veio volta uma vez, no cartão "De novo" | lembrar de novo depois de um intervalo fixa mais que conferir na hora |
 | 16 · chave recolhida abaixo da lista | uma pergunta por vez, resposta no toque em "Mostrar" | ver só uma pergunta evita ler as respostas das outras |
 | 17 · tradução de toda frase sempre visível | visível nas frases novas, desfocada nas já lidas, a um toque de distância | dá a chance de lembrar antes de ler, sem retirar o apoio |
+
+No mesmo dia, Mathews tirou da invariante 22 a estação do ano: era "primavera de 432 a.C.", agora é
+"432 a.C.". O ano continua fixo; a estação acompanha a cena de cada semana (a da semana 15 é dezembro).

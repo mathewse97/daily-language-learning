@@ -24,7 +24,7 @@ lesson: 27 — semana 15 (texto novo, cresce 3 → 13 frases)
 apoio: por FORMA desde 04/10 — forma nova de palavra conhecida volta a ter glosa
   ([GR-FORMA] no léxico); exp do lema governa só o teste. Nota de forma, curiosidade
   e "Quem é quem" no cartão (RULES 14)
-setting: Ἀχαρναί, primavera de 432 a.C.
+setting: Ἀχαρναί, 432 a.C.
 words: 89 — novas na semana 15: ἡ ἐλαία e τὸ ἔλαιον; τὸ δένδρον vem do inventário-semente
 unlocked: presente ativo 3sg/3pl (-ουσι(ν) explicado na semana 5 e retomado na 6);
   artigo; 1ª/2ª decl. nom./ac.; plural nom. masc. (οἱ θεοί) e neutro em -α (τὰ ὀστᾶ),
