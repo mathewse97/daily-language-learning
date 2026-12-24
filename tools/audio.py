@@ -19,12 +19,14 @@ voz sintética de uma língua que ninguém ouviu, não áudio atestado. A págin
 
 Preparação, uma vez:
   pip install kokoro-onnx==0.6.1 espeakng-loader numpy onnx      (e ffmpeg no PATH)
-  kokoro-v1.0.onnx, kokoro-v1.0.int8.onnx e voices-v1.0.bin, das releases de
+  kokoro-v1.0.onnx e voices-v1.0.bin, das releases de
   github.com/thewh1teagle/kokoro-onnx, numa pasta qualquer. Na primeira vez o script grava ao lado
-  uma cópia de cada modelo que também informa a duração dos fonemas (ver `com_duracoes`).
+  uma cópia do modelo que também informa a duração dos fonemas (ver `com_duracoes`).
 
 Cada frase é sintetizada uma vez só (desde 24/12/2026; antes, uma vez por palavra): a semana sai em
 cerca de dois minutos, e o destaque acompanha a palavra no instante em que ela é dita.
+Italiano e inglês (versão escolhida por Mathews, de ouvido, em 24/12/2026): modelo completo, sem o
+silêncio que o modelo deixa nas pontas de cada frase, pausas curtas de conversa e 64 kbps.
 
 Uso:  python3 tools/audio.py --modelos PASTA [--libs PASTA_COM_OS_PACOTES]
 """
@@ -148,7 +150,7 @@ def main() -> int:
     from kokoro_onnx import Kokoro
     mod = pathlib.Path(a.modelos)
     abre = lambda n: Kokoro(str(com_duracoes(mod, n)), str(mod / "voices-v1.0.bin"))
-    leve, cheio = abre("kokoro-v1.0.int8.onnx"), abre("kokoro-v1.0.onnx")
+    cheio = abre("kokoro-v1.0.onnx")
     sil = lambda s: np.zeros(int(SR * s), dtype=np.float32)
 
     def frase(model, voz, vel, lang, itens, fon=False):
@@ -180,6 +182,12 @@ def main() -> int:
             ini[i] = prox = prox if ini[i] is None else ini[i]
         return x, ini
 
+    def apara(x, ini):
+        """Tira o silêncio das pontas da frase e desconta dos tempos o que saiu do começo."""
+        som = np.nonzero(np.abs(x) > .012)[0]
+        de, ate = max(0, som[0] - int(.03 * SR)), min(len(x), som[-1] + int(.06 * SR))
+        return x[de:ate], [min(max(0.0, t - de / SR), (ate - de) / SR) for t in ini]
+
     def partes(tokens):
         out, cur = [], []
         for t in tokens:
@@ -201,14 +209,14 @@ def main() -> int:
                 if not any(f for _, f in s):          # só o rótulo de quem fala: nada a dizer
                     tempos += [round(t, 2)] * len(s)
                     continue
-                x, ini = frase(model, vz, vel, lang, s)
+                x, ini = apara(*frase(model, vz, vel, lang, s))
                 amostras.append(x)
                 tempos += [round(t + v, 2) for v in ini]
                 t += len(x) / SR
-                g = 0.6 if si == len(ps) - 1 else 0.3
+                g = 0.5 if si == len(ps) - 1 else 0.28
                 amostras.append(sil(g))
                 t += g
-        mp3(np, np.concatenate(amostras), OUT / nome)
+        mp3(np, np.concatenate(amostras), OUT / nome, 64)
         return tempos
 
     week = json.loads(WEEK.read_text(encoding="utf-8"))
@@ -270,7 +278,7 @@ def main() -> int:
             if c["lang"] == "it" and c.get("text") and d["d"] != 0:
                 arq = f"{pre}it{d['d']}.mp3"
                 pars, vz = dialogo(tok_it(c["text"]), ["im_nicola", ("mistura", "im_nicola", "em_santa", 0.6)])
-                tempos = faixa(leve, vz, 0.95, "it", pars, arq)
+                tempos = faixa(cheio, vz, 0.95, "it", pars, arq)
                 c["audio"] = {"file": arq, "t": tempos}
                 print("italiano", d["d"], len(tempos), "palavras", flush=True)
             if c["lang"] == "en" and c.get("body") and c.get("title"):
@@ -289,7 +297,7 @@ def main() -> int:
                 else:
                     pars = [[(tk, re.sub(r"[“”\"]", "", tk) or None) for tk in p.split()] for p in c["body"]]
                     vz = "am_michael"
-                tempos = faixa(leve, vz, 0.97, "en-us", pars, arq)
+                tempos = faixa(cheio, vz, 0.97, "en-us", pars, arq)
                 c["audio"] = {"file": arq, "t": tempos}
                 print("inglês", d["d"], len(tempos), "palavras", flush=True)
 
