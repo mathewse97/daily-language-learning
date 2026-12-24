@@ -25,6 +25,10 @@ a foto mostra e por que ela está ali. O crédito já vem preenchido.
       — como met-folha, mas na Wikimedia Commons (só licenças aceitas); imprime título, licença e autor
         de cada miniatura. Escolhido o arquivo, use `commons "<título>" <chave>`.
 
+  python3 tools/foto.py capa cupola terracota
+      — prepara uma foto de `media.photos` para abrir um texto (`cover`): grava nela o tom da
+        página (terracota, lima, azul, ouro, mar, rosa) e a luz de fundo (`amb`, 24 px).
+
 Wikimedia limita pedidos seguidos (HTTP 429, retry-after de poucos segundos): o script espera 5 s
 entre pedidos à Wikimedia e, se mesmo assim cair em 429, espera e repete.
 """
@@ -181,7 +185,28 @@ def commons_folha(buscas: list, destino: pathlib.Path):
     print("folha:", destino)
 
 
+TONS = ("terracota", "lima", "azul", "ouro", "mar", "rosa")
+
+
+def capa(chave: str, tom: str) -> None:
+    """Grava `tone` e `amb` na foto; a página tira daí a cor de destaque e a luz de fundo."""
+    import base64
+    if tom not in TONS:
+        raise SystemExit("tom desconhecido; use " + ", ".join(TONS))
+    arq = ROOT / "state" / "week.json"
+    w = json.loads(arq.read_text(encoding="utf-8"))
+    f = w["media"]["photos"][chave]
+    mini = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / f["file"]), "-vf",
+                           "scale=24:-2,sidedata=mode=delete", "-q:v", "6", "-f", "mjpeg", "-"], capture_output=True, check=True).stdout
+    f["tone"], f["amb"] = tom, "data:image/jpeg;base64," + base64.b64encode(mini).decode()
+    arq.write_text(json.dumps(w, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(chave, tom, len(f["amb"]), "caracteres")
+
+
 def main() -> int:
+    if len(sys.argv) == 4 and sys.argv[1] == "capa":
+        capa(sys.argv[2], sys.argv[3])
+        return 0
     if len(sys.argv) >= 3 and sys.argv[1] == "commons-busca":
         for b in sys.argv[2:]:
             print(f"[{b}]", flush=True)

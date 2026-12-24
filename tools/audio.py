@@ -18,9 +18,13 @@ oferece (voz `grc`) com as correções do curso (aspiradas, ζ = zd, ditongos lo
 voz sintética de uma língua que ninguém ouviu, não áudio atestado. A página diz isso.
 
 Preparação, uma vez:
-  pip install kokoro-onnx espeakng-loader numpy      (e ffmpeg no PATH)
+  pip install kokoro-onnx==0.6.1 espeakng-loader numpy onnx      (e ffmpeg no PATH)
   kokoro-v1.0.onnx, kokoro-v1.0.int8.onnx e voices-v1.0.bin, das releases de
-  github.com/thewh1teagle/kokoro-onnx, numa pasta qualquer.
+  github.com/thewh1teagle/kokoro-onnx, numa pasta qualquer. Na primeira vez o script grava ao lado
+  uma cópia de cada modelo que também informa a duração dos fonemas (ver `com_duracoes`).
+
+Cada frase é sintetizada uma vez só (desde 24/12/2026; antes, uma vez por palavra): a semana sai em
+cerca de dois minutos, e o destaque acompanha a palavra no instante em que ela é dita.
 
 Uso:  python3 tools/audio.py --modelos PASTA [--libs PASTA_COM_OS_PACOTES]
 """
@@ -82,6 +86,59 @@ def fonemas_gregos():
     return lambda txt: atico(fon(txt))
 
 
+# ---------------------------------------------------------------- modelo com durações
+def com_duracoes(pasta, nome):
+    """Devolve o caminho do modelo com a saída `duration` (criado uma vez, ao lado do original).
+
+    O Kokoro calcula por dentro quantos quadros cada fonema dura, mas o arquivo publicado não
+    mostra esse número. Aqui ele só ganha uma saída a mais; nada no som muda. É isso que dá o
+    início exato de cada palavra com uma única síntese por frase.
+    """
+    novo = pasta / nome.replace(".onnx", ".dur.onnx")
+    if novo.exists():
+        return novo
+    import onnx
+    m = onnx.load(str(pasta / nome))
+    redondos = {n.output[0] for n in m.graph.node if n.op_type == "Round"}
+    alvo = next(n.output[0] for n in m.graph.node if n.op_type in ("Clip", "Max") and n.input[0] in redondos)
+    m.graph.node.append(onnx.helper.make_node("Identity", [alvo], ["duration"], name="dur_out"))
+    m.graph.output.append(onnx.helper.make_tensor_value_info("duration", onnx.TensorProto.FLOAT, None))
+    onnx.save(m, str(novo))
+    return novo
+
+
+def distancia(a, b):
+    """Distância de edição entre duas cadeias de fonemas."""
+    lin = list(range(len(b) + 1))
+    for i, x in enumerate(a, 1):
+        ant, lin[0] = lin[0], i
+        for j, y in enumerate(b, 1):
+            ant, lin[j] = lin[j], min(lin[j] + 1, lin[j - 1] + 1, ant + (x != y))
+    return lin[-1]
+
+
+def inicios(frase, soltas):
+    """Em que posição de `frase` (fonemas da frase inteira) começa cada palavra.
+
+    Falada em sequência, uma palavra se cola à outra ("for the" vira um bloco só) ou se abre em
+    duas ("$35"). Por isso o corte não pode seguir os espaços: escolhe-se, entre todos, o que
+    deixa cada trecho mais parecido com a palavra dita sozinha, de preferência num espaço.
+    """
+    melhor = {0: (0.0, [])}
+    for k, p in enumerate(soltas):
+        prox, p = {}, p.replace(" ", "")
+        resta = len(soltas) - k - 1
+        for de, (custo, cortes) in melhor.items():
+            fins = [len(frase)] if not resta else range(de + 1, min(len(frase) - resta, de + len(p) + 7) + 1)
+            for ate in fins:
+                c = custo + distancia(p, frase[de:ate].replace(" ", ""))
+                c += 0 if ate == len(frase) or frase[ate - 1] == " " else .4
+                if ate not in prox or c < prox[ate][0]:
+                    prox[ate] = (c, cortes + [de])
+        melhor = prox
+    return melhor[len(frase)][1]
+
+
 # ---------------------------------------------------------------- síntese
 def main() -> int:
     a = args()
@@ -90,8 +147,8 @@ def main() -> int:
     import numpy as np
     from kokoro_onnx import Kokoro
     mod = pathlib.Path(a.modelos)
-    leve = Kokoro(str(mod / "kokoro-v1.0.int8.onnx"), str(mod / "voices-v1.0.bin"))
-    cheio = Kokoro(str(mod / "kokoro-v1.0.onnx"), str(mod / "voices-v1.0.bin"))
+    abre = lambda n: Kokoro(str(com_duracoes(mod, n)), str(mod / "voices-v1.0.bin"))
+    leve, cheio = abre("kokoro-v1.0.int8.onnx"), abre("kokoro-v1.0.onnx")
     sil = lambda s: np.zeros(int(SR * s), dtype=np.float32)
 
     def frase(model, voz, vel, lang, itens, fon=False):
@@ -99,27 +156,29 @@ def main() -> int:
         `voz` é o nome de uma voz ou ('mistura', a, b, peso): estilo = peso·a + (1−peso)·b."""
         if isinstance(voz, tuple):
             _, va, vb, w_ = voz
-            voz = w_ * model.get_voice_style(va) + (1 - w_) * model.get_voice_style(vb)
+            estilo = w_ * model.get_voice_style(va) + (1 - w_) * model.get_voice_style(vb)
+        else:
+            estilo = model.get_voice_style(voz)
+        tk = model.tokenizer
         sp = [s for _, s in itens if s]
-        D, last = [0.0], None
-        for k in range(1, len(sp) + 1):
-            x, _ = model.create(" ".join(sp[:k]), voice=voz, speed=vel, lang=lang, is_phonemes=fon, trim=False)
-            D.append(len(x) / SR)
-            last = x
+        if not sp:
+            return sil(0), [0.0] * len(itens)
+        fala = lambda x: "".join(tk.known(x if fon else tk.phonemize(x, lang))).strip()
+        ph = fala(" ".join(sp))
+        pos = inicios(ph, [fala(s) for s in sp])
+        ids = tk.tokenize(ph)
+        assert len(ids) == len(ph), "um fonema por símbolo"
+        x, d = model._infer(ids, model._style_for(estilo, len(ids)), vel)
+        c = np.concatenate([[0], np.cumsum(d)]) * 600 / SR          # 600 amostras por quadro
+        assert abs(c[-1] - len(x) / SR) < .05, "durações não batem com o áudio"
         ini, j = [], 0
         for _, s in itens:
-            if s:
-                ini.append(max(0.0, D[j] - 0.06))
-                j += 1
-            else:
-                ini.append(None)
-        nxt = None
-        for i in range(len(ini) - 1, -1, -1):
-            if ini[i] is None:
-                ini[i] = nxt if nxt is not None else D[-1]
-            else:
-                nxt = ini[i]
-        return last, ini
+            ini.append(float(c[pos[j] + 1]) if s else None)         # +1: o símbolo de início
+            j += bool(s)
+        prox = float(c[-1])
+        for i in range(len(ini) - 1, -1, -1):                       # o que não é falado começa junto com o seguinte
+            ini[i] = prox = prox if ini[i] is None else ini[i]
+        return x, ini
 
     def partes(tokens):
         out, cur = [], []
@@ -139,6 +198,9 @@ def main() -> int:
             ps = partes(par)
             vz = voz[pi] if isinstance(voz, list) else voz
             for si, s in enumerate(ps):
+                if not any(f for _, f in s):          # só o rótulo de quem fala: nada a dizer
+                    tempos += [round(t, 2)] * len(s)
+                    continue
                 x, ini = frase(model, vz, vel, lang, s)
                 amostras.append(x)
                 tempos += [round(t + v, 2) for v in ini]
