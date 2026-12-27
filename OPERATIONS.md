@@ -33,19 +33,21 @@ notas do check-in e deixar ele compor a semana seguinte. O procedimento está em
 
 ## O que a página tem, e o que ela guarda
 
-Toque numa palavra, expressão ou nome para ver o card; botões para ouvir o texto, as frases e
-cada palavra; fotos; mapas. Tudo isso vem do pacote da semana e dos arquivos em `docs/audio/` e
+Cada texto abre com uma foto e o título na língua dele. Antes do texto, Lembrar; depois, as notas,
+o lugar da história, os personagens, o alfabeto e as palavras. Toque numa palavra, expressão ou
+nome para ver o card, e na tradução desfocada para abri-la. A pílula do rodapé tem ouvir, apoio
+(mostra tudo; no toque seguinte, esconde tudo) e "li hoje". Tudo isso vem do pacote da semana e dos arquivos em `docs/audio/` e
 `docs/media/` (o planejador os gera aos domingos, e o `daily.py` não mexe neles).
 
-O que você marca na página — "não lembrei", "esqueci", "li hoje", as notas de domingo e as
+O que você marca na página — as respostas de Lembrar, "esqueci", "li hoje", as notas de domingo e as
 frases do teste — **fica só no seu aparelho** (`localStorage`). Nada disso chega ao
-repositório sozinho: no domingo, o botão "Copiar resumo" gera o texto para você colar na
-conversa, e é o agente quem grava `state/checkin_log.md`.
+repositório sozinho: no domingo, a aba Check-in já vem preenchida; dê as três notas, toque em
+"Copiar o check-in" e cole na conversa, e é o agente quem grava `state/checkin_log.md`.
 
 ## O check-in
 
 Três notas de 1 a 5, uma por trilha, mais as palavras que não vieram e, enquanto a fase 1
-durar, o teste do sábado: com o apoio escondido, quantas das 13 frases você entendeu. A escala é de
+durar, o teste do sábado: com o apoio escondido, quantas frases da história você entendeu (são 18 desde a semana 16). A escala é de
 experiência, não de diagnóstico — você não precisa saber qual regra falhou:
 
 | | |
@@ -57,7 +59,7 @@ experiência, não de diagnóstico — você não precisa saber qual regra falho
 | **5** | fácil demais — pode acelerar |
 
 **"Palavras que não vieram"** são as respostas do Ἀνάμνησις (grego) e do Ripasso
-(italiano) que você não conseguiu lembrar antes de abrir "Conferir". É o único jeito de o
+(italiano) que você não conseguiu lembrar antes de tocar em "Mostrar". É o único jeito de o
 sistema saber o que falhou: o que você testou e não nomeou é tratado como lembrado e sobe
 de caixa. Basta guardar de cabeça, ou numa nota do telefone, e dizer no domingo — por
 exemplo, "não veio ὁ οἶνος na terça". Se não anotou, diga isso: o planejador então só

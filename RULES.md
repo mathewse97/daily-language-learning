@@ -74,17 +74,24 @@ apenas o apoio de leitura (17); a promoção entre caixas é outra coisa. Regra 
 `TASK_PROMPTS.md`, passo 4 do planejador; campos em `LEXICON_SCHEMA.md`.
 
 **10 · Rótulos de registro.** Todo texto grego é marcado `[composto]`, `[adaptado]` ou
-`[autêntico]`. Sem exceção — ele nunca deve confundir grego pedagógico com grego atestado.
+`[autêntico]`, no campo `register` do pacote. Sem exceção — ele nunca deve confundir grego
+pedagógico com grego atestado. A página diz isso em "Sobre esta semana", no fim; um texto
+`[adaptado]` ou `[autêntico]` diz também junto do texto, na linha de contexto, de quem ele é.
 
 **11 · Dialeto.** O grego é ático. Koiné só a partir da fase 3, sempre rotulada como
 janela. Homero e Heródoto são recontados em ático até a fase 5.
 
-**12 · O texto cresce dentro da semana, e isso não é opcional.** Segunda tem 3 frases
-curtas. De terça a sábado, cada dia repete **palavra por palavra** todas as frases
-anteriores e acrescenta exatamente 2. Domingo relê tudo e não acrescenta nada. Na segunda
-seguinte começa um texto novo, carregando o vocabulário acumulado. **Na forma dos dados
-isso é estrutural:** as frases ficam uma vez só em `greek.sentences` e cada dia declara
-`upTo`. Não existe onde escrever uma variação — e é assim que deve continuar.
+**12 · Uma história por semana, um capítulo por dia.** Segunda abre a história com 3 frases;
+de terça a sábado, cada dia acrescenta outras 3: dezoito no sábado. De terça a sexta o aluno lê só o capítulo
+do dia; os anteriores ficam recolhidos em "A história até aqui", a um toque, se ele quiser reler. Sábado
+e domingo trazem a história inteira. Na segunda seguinte começa outra. **Na forma dos dados
+isso é estrutural:** as frases ficam uma vez só em `greek.sentences` e cada dia declara `upTo`.
+Não existe onde escrever uma variação — e é assim que deve continuar.
+
+**A palavra volta; a frase, não.** O que fixa uma palavra é reencontrá-la em situações
+diferentes. Nenhuma frase repete outra da mesma semana nem de semana anterior trocando só o
+nome de quem age; o validador avisa, comparando com `state/historias.md`. Como se escreve a
+história está em `courses/GREEK_COURSE.md`, "Como se conta a história da semana".
 
 **13 · Conteúdo culturalmente sofisticado, língua simples.** Deuses, heróis, templos,
 escudos, festivais. Nunca "conteúdo simples porque o grego é simples" — o que ele já
@@ -93,8 +100,8 @@ conhece é o que torna a língua desconhecida compreensível.
 ## Forma da lição
 
 **14 · A forma do cartão de grego é fixa e curta.** Quatro partes, nesta ordem: o
-Ἀνάμνησις com a chave recolhida; o texto interlinear; o português corrido, recolhido,
-logo abaixo do texto; a nota de som. Admitem-se só três acréscimos, todos opcionais e
+Ἀνάμνησις (na página, "Lembrar"), uma pergunta por vez, com a resposta escondida até o toque;
+o texto; a tradução de cada frase, acima dela; a nota de som. Admitem-se só três acréscimos, todos opcionais e
 nenhum deles exercício:
 
 - **a nota de forma**, logo antes da nota de som: **curta, até três linhas**, no máximo
@@ -107,19 +114,23 @@ nenhum deles exercício:
 - **as correções da auditoria mensal**, no topo do cartão de segunda (passo 11 do
   planejador).
 
-**Apresentação.** A página pode agrupar as notas de apoio (forma, som, curiosidade), o
-mapa, a linha do tempo e o elenco ("Quem é quem") em painéis que abrem dentro do cartão, e
-pode oferecer sobre o próprio texto o card ao toque em cada palavra, o áudio (do texto, de
-cada frase e de cada palavra) e os botões de ocultar o apoio. Isso muda a apresentação,
-nunca o conteúdo nem a ordem: **o texto continua sendo a lição**, e nada disso é exercício.
-Mapas e linhas do tempo só trazem fatos que o planejador conferiu (invariante 23). A voz é
-sintética, e a página avisa.
+**Apresentação.** Cada texto abre com uma foto, o título na língua do texto e a tradução
+pequena embaixo. As notas de apoio (forma, som, curiosidade), o lugar da história (relevo,
+satélite de hoje e fotos de escavação), "Quem é quem", o alfabeto e a lista de palavras
+ficam abertos, em painéis próprios, depois do texto. Sobre o texto há o card ao toque em cada
+palavra, o áudio (do texto, de cada frase e de cada palavra) e a pílula flutuante, com ouvir,
+apoio e "li hoje". Isso muda a apresentação, nunca o conteúdo: **o texto continua sendo a
+lição**. Mapas e linhas do tempo só trazem fatos que o planejador conferiu (invariante 23), e
+traçado aproximado se diz aproximado. A voz é sintética, e a página diz isso em "Sobre esta
+semana".
 
-A tabela do alfabeto fica recolhida em todo cartão; depois vem a linha do check-in e o
-cartão termina. **Nenhum exercício depois do texto** — sem Ἐρωτήσεις, sem Σκόπει, sem
-etimologia, sem Θησαυρός. A leitura é a lição. A forma de quatro partes foi decidida em
-17/09, depois de duas semanas de uso; os três acréscimos, em 04/10; a apresentação em
-painéis, o toque e o áudio, em 01/11 (ver as reconciliações no fim deste arquivo).
+**Depois do texto há uma só volta:** a palavra que ele marcou como "não lembrei" no Ἀνάμνησις
+reaparece uma vez, no cartão "De novo". Nenhum outro exercício vem depois do texto — sem
+Ἐρωτήσεις, sem Σκόπει, sem etimologia, sem Θησαυρός. A leitura é a lição. O cartão "De novo"
+não promove nada: para a caixa, vale a primeira resposta. "Ouça e repita", no player, é um
+modo do áudio, não uma tarefa. A forma de quatro partes foi decidida em 17/09, depois de duas
+semanas de uso; os três acréscimos, em 04/10; o toque e o áudio, em 01/11; esta apresentação,
+em 24/12 (ver as reconciliações no fim deste arquivo).
 
 **15 · Recuperação, não reconhecimento.** O Ἀνάμνησις são 2 a 5 prompts respondíveis de
 memória sem olhar para trás, metade deles português → grego, no máximo um de múltipla
@@ -127,25 +138,27 @@ escolha, nenhum respondível pelo texto do próprio dia. Testa **apenas itens co
 contado por lema — essa é a única janela; não há semana de estreia. Os itens testados são exatamente o que
 vai para `probed` no Logbook.
 
-**16 · A chave do Ἀνάμνησις fica logo abaixo dele, recolhida.** Recuperação sem
+**16 · A chave do Ἀνάμνησις fica no próprio cartão, escondida até o toque em "Mostrar".** Recuperação sem
 verificação imediata não consolida, e resposta visível na mesma tela transforma
 recuperação de volta em leitura. Nas trilhas de italiano e inglês, que ainda têm
 exercícios, as respostas vão no fim do cartão. O cartão de grego não tem gabarito porque
 não tem exercício além do Ἀνάμνησις.
 
 **17 · O apoio de leitura é a tradução corrida de cada frase, generoso, e nunca é retirado como teste.** Todo
-texto grego é montado frase a frase: a tradução portuguesa natural da frase, em itálico, acima; o grego com a
-transliteração abaixo de cada palavra. A glosa de cada palavra — `ἐν τῷ ἀγρῷ` lê-se "em / o / campo" — não fica
+texto grego é montado frase a frase: a tradução portuguesa natural da frase acima; o grego com a transliteração
+abaixo de cada palavra. A glosa de cada palavra — `ἐν τῷ ἀγρῷ` lê-se "em / o / campo" — não fica
 escrita acima do grego: abre ao toque na palavra, no card, que traz a glosa de **toda** palavra do texto, também
-das que já perderam a transliteração. A tradução da frase é apoio fixo: não some por data nem por `exp`; só o
-aluno a esconde, pelo botão de apoio. A transliteração some **por palavra, nunca por data**: uma palavra carrega
+das que já perderam a transliteração. A tradução da frase está sempre lá: não some por data nem por `exp`. Nas
+frases novas do dia ela aparece aberta; nas frases que ele já leu em dias anteriores ela aparece desfocada, e um
+toque nela a abre ou a fecha de novo. O botão de apoio abre todas de uma vez, e no toque seguinte esconde tudo,
+com a transliteração. No sábado, o dia do teste, tudo começa escondido; no domingo, tudo aberto. A transliteração some **por palavra, nunca por data**: uma palavra carrega
 transliteração enquanto o `exp` **da forma em que ela aparece** for menor que 5; ao chegar a 5 perde-a e não a
 recupera. Forma nova de palavra conhecida — `χαίρουσιν` depois de `χαίρει`, `καλή` depois de `καλός` — recomeça
 com a transliteração completa: reconhecer uma forma não é reconhecer a outra. A revisão espaçada e o Ἀνάμνησις
 continuam por lema (invariante 15). Como contar está em `LEXICON_SCHEMA.md`. Enquanto o planejador não tiver
 contado ao menos uma semana inteira, **toda palavra leva transliteração**. Como a tradução corrida já está em
 cada frase, não há controle "Em português corrido" no fim do texto. A tabela do alfabeto é permanente em todo
-cartão de grego, recolhida. Nunca uma linha romanizada em paralelo. Uma nota de som por lição, sobre som presente
+cartão de grego. Nunca uma linha romanizada em paralelo. Uma nota de som por lição, sobre som presente
 no texto daquele dia.
 
 **17b · O planejador mantém o `exp`.** Todo domingo ele conta as aparições de cada palavra
@@ -181,7 +194,7 @@ coloquialismos ou idiomatismos. Escreva como um bom livro-texto.
 ## Mundo
 
 **22 · A história vem primeiro.** Cada pacote continua a vida de uma família em Ἀχαρναί,
-primavera de 432 a.C. A gramática fica ao fundo: exposição repetida e contexto carregam o
+em 432 a.C. A gramática fica ao fundo: exposição repetida e contexto carregam o
 aprendizado. A leitura é a lição; tudo o mais é menor que ela.
 
 **23 · O mundo é real; a família não é.** Personagens e diálogos são inventados. Pessoas,
@@ -395,3 +408,29 @@ conversa, a 04/12/2026. A página e o pacote (`greek.pt`, `greek.glossary`) já 
 | Antes | Agora | Por quê |
 |---|---|---|
 | 17 · glosa palavra a palavra acima do grego; "Em português corrido" recolhido no fim do texto | tradução corrida de cada frase acima do grego; glosa de cada palavra ao toque; sem o controle no fim | a glosa por palavra já abre no card ao tocar; o apoio sempre visível passa a ser o sentido da frase inteira |
+
+## Reconciliação — 24/12/2026
+
+Mathews pediu uma repaginação completa do visual e do funcionamento da página, escolheu entre
+três direções, refinou a escolhida em três rodadas e, a 24/12/2026, em conversa, mandou levá-la
+para o app. O conteúdo do curso não mudou; estas invariantes foram ajustadas ao que a página faz:
+
+| Antes | Agora | Por quê |
+|---|---|---|
+| 10 · o rótulo do registro aparecia no alto do cartão | fica no pacote e em "Sobre esta semana"; texto adaptado ou autêntico diz isso junto do texto | ele pediu para tirar o aviso de perto do texto; enquanto todo texto é composto, o aviso repetido não informa |
+| 14 · apoio em painéis recolhidos; português corrido no fim; nada depois do texto | painéis abertos depois do texto; tradução por frase; a palavra que não veio volta uma vez, no cartão "De novo" | lembrar de novo depois de um intervalo fixa mais que conferir na hora |
+| 16 · chave recolhida abaixo da lista | uma pergunta por vez, resposta no toque em "Mostrar" | ver só uma pergunta evita ler as respostas das outras |
+| 17 · tradução de toda frase sempre visível | visível nas frases novas, desfocada nas já lidas, a um toque de distância | dá a chance de lembrar antes de ler, sem retirar o apoio |
+
+No mesmo dia, Mathews tirou da invariante 22 a estação do ano: era "primavera de 432 a.C.", agora é
+"432 a.C.". O ano continua fixo; a estação acompanha a cena de cada semana (a da semana 15 é dezembro).
+
+Ainda a 24/12/2026, Mathews apontou que as frases se repetiam demais, muitas genéricas e já usadas em
+outras histórias, e que faltava construção: a semana 15 dizia que a oliveira é de Atena sem contar a
+disputa com Posídon. A análise das semanas 8 a 15 confirmou, e ele aprovou a mudança em conversa:
+
+| Antes | Agora | Por quê |
+|---|---|---|
+| 12 · cada dia repetia todas as frases anteriores | cada dia lê só o capítulo novo; a história inteira volta no sábado e no domingo | a frase de segunda era lida sete vezes; repetir a palavra em situações novas fixa mais que reler a mesma frase |
+| 12 · 2 frases novas por dia, 13 na semana | 3 por dia, 18 na semana, desde a semana 16 | sem reler o anterior, duas frases eram pouco para um capítulo |
+| 12 · nada impedia reciclar frases entre semanas | nenhuma frase repete o molde de outra, com aviso do validador | nas semanas 10 a 15, uma em cada seis frases repetia uma anterior |

@@ -47,7 +47,7 @@ dele for relevante ao enredo, diga o que era, sem eufemismo e sem sermão.
 
 ## Onde e quando
 
-**Ἀχαρναί, primavera de 432 a.C.** A data é fixa e nada posterior a ela pode aparecer.
+**Ἀχαρναί, 432 a.C.** O ano é fixo e nada posterior a ele pode aparecer.
 
 Âncoras verificadas que sustentam o cenário:
 
@@ -84,8 +84,9 @@ desses blocos. As demais formas novas podem ganhar a nota de forma de uma linha 
 Texto: 40–70 palavras, frases de 4–8 palavras, sem subordinação.
 Cultura: casa, família, campo, animais, trabalho agrícola, refeições, o dia do agricultor.
 **Portão:** 3 leituras seguidas com ≥3/4 de compreensão. Como se mede, desde 18/10/2026:
-no sábado, com o apoio escondido (toque no texto até sumirem a glosa e a transliteração),
-ele lê as 13 frases e conta quantas entendeu. **10 ou mais** (≈3/4) é uma leitura que passa;
+no sábado, com o apoio escondido (no sábado a página já abre assim),
+ele lê a história inteira e conta quantas frases entendeu. **Três quartos** é uma leitura que passa
+(10 de 13 até a semana 15; 14 de 18 depois);
 **três sábados seguidos** cumprem o portão. A nota de 1 a 5 do check-in não entra: mede a
 experiência da semana, não a compreensão do texto. O número vai na coluna `frases` do
 `state/checkin_log.md`.
@@ -99,7 +100,7 @@ verdade — `ὁ οἶκος καλός ἐστιν` — e não uma lista de cor
 nunca por data ou por número de lição**: enquanto o `exp` da forma que está no texto for
 menor que 5, ela leva glosa e transliteração; ao chegar a 5, perde as duas e não as
 recupera. Forma nova de palavra conhecida recomeça com apoio — `χαίρουσιν` não herda o
-`exp` de `χαίρει` (decidido em 04/10/2026; contagem em `LEXICON_SCHEMA.md`). A tabela do alfabeto é permanente, recolhida, em todo cartão. Ver a invariante
+`exp` de `χαίρει` (decidido em 04/10/2026; contagem em `LEXICON_SCHEMA.md`). A tabela do alfabeto é permanente em todo cartão. Ver a invariante
 16 em `RULES.md`.
 
 > A escada por lição que este arquivo descrevia até 17/09/2026 foi substituída pelo
@@ -128,7 +129,7 @@ acento agudo = subida, circunflexo = subida e queda.
 ### Fase 2 — a aldeia e a cidade (semanas 9–20, →500)
 Voz média. 3ª declinação. Imperfeito. Particípio presente. Genitivo e dativo plenos.
 Preposições com múltiplos casos.
-Texto: 70–110 palavras, subordinação simples com `ὅτι`, `ἐπεί`, `ὅτε`.
+Texto: uns 25 palavras por capítulo, até 150 na história da semana, subordinação simples com `ὅτι`, `ἐπεί`, `ὅτε`.
 Cultura: vizinhos, a estrada, a viagem a Atenas, a ágora, o templo, as Panateneias.
 **Portão:** ler particípio presente sem glossa em 2 textos consecutivos.
 
@@ -205,20 +206,43 @@ Vocativo em `-ε` para a 2ª declinação masculina: `ὦ δοῦλε`.
   o cenário não for dedutível. É ambientação, não comentário histórico.
 - Palavras vencidas do Léxico (`due`) **devem** ser tecidas no texto da semana. Essa é a
   revisão espaçada principal — ela chega como história, não como lista.
-- Cada semana é um arco: sete textos que contam uma história, não sete cenas soltas.
-- **O texto cresce dentro da semana.** Segunda tem 3 frases; de terça a sábado cada dia
-  repete as anteriores palavra por palavra e acrescenta exatamente 2; domingo relê e não
-  acrescenta. Na prática isso é garantido pela forma dos dados: as frases ficam uma vez
-  só em `greek.sentences` e cada dia declara `upTo`. Ver `WEEK_PACKET_SCHEMA.md`.
+- Cada semana é um arco: uma história em capítulos, não cenas soltas. Ver a seção seguinte.
+- **Um capítulo por dia.** Segunda tem 3 frases; de terça a sábado entram 3 por dia; domingo
+  relê. As frases ficam uma vez só em `greek.sentences` e cada dia declara `upTo` (invariante 12).
 - Nada de subordinação além do que a fase liberou, mesmo que soe melhor.
+
+## Como se conta a história da semana
+
+Decidido com Mathews em 24/12/2026, depois da análise das semanas 8 a 15: seis verbos faziam 80%
+das frases, quase toda cena era "fulano vê algo e se alegra", e mitos eram citados sem ser contados.
+
+1. **Escreva o enredo em português primeiro**, em cinco linhas, e só depois o grego. Toda história tem:
+   uma pergunta ou um desejo (segunda), um problema (terça), duas viradas (quarta e quinta), um
+   desfecho (sexta) e uma volta à família com algo que mudou (sábado).
+2. **Cada frase faz a história andar.** O teste: tire a frase; se a história não perde nada, ela
+   não entra. Troque duas frases de lugar; se nada muda, elas não estão ligadas.
+3. **Ninguém entra sem motivo.** Uma personagem nova é apresentada dizendo quem é e o que faz ali,
+   antes de agir. (No primeiro rascunho da semana 16, Cécrope aparecia no meio, sem explicação, e
+   Mathews estranhou.)
+4. **Mito citado é mito contado:** o que cada um queria, o que fez, quem ganhou, o que ficou no
+   mundo real por causa disso — um templo, um culto, uma escultura. Uma versão atestada, com fonte
+   consultada; as outras versões ficam na curiosidade.
+5. **A palavra volta; a frase, não.** Palavra vencida volta num papel novo na história. Nenhuma
+   frase repete o molde de outra (`python3 validate.py` avisa). `χαίρει` no máximo uma vez por texto.
+6. **Verbos variados:** ao menos 11 diferentes nas 18 frases. Use os do léxico que nunca aparecem.
+7. **Vocabulário:** 3 ou 4 palavras novas por semana (o teto continua 4, invariante 8), menos se a
+   nota de grego for 1 ou 2, e ao menos duas do inventário-semente que ainda têm `exp` 0.
+8. **Ligações dentro do que a fase liberou:** pergunta e resposta, `ἀλλά`, `οὐ … ἀλλά`, `γάρ`, `δέ`.
+9. **Curiosidade em pelo menos três dias**, cada uma continuando a história do dia, com fonte
+   consultada. Sem fonte, o dia fica sem ela.
 
 ## Forma da lição
 
 **Quatro partes, nesta ordem** — invariante 14 em `RULES.md`:
 
-1. **Ἀνάμνησις**, com a chave recolhida logo abaixo.
+1. **Ἀνάμνησις**, uma pergunta por vez, com a resposta no toque.
 2. **O texto interlinear.**
-3. **Em português corrido**, recolhido, logo abaixo do texto.
+3. **A tradução de cada frase**, acima dela: aberta nas novas, desfocada nas já lidas.
 4. **A nota de som.**
 
 E três acréscimos opcionais, nenhum deles exercício:
@@ -255,7 +279,7 @@ Reconhecer uma palavra ao lê-la e conseguir produzi-la do zero são processos d
 Ler um micro-texto de revisão treina o primeiro e dá a ilusão do segundo.
 
 **Forma.** De 2 a 5 prompts curtos, cada um respondível em segundos e **sem olhar para
-trás**. A chave vem logo abaixo, recolhida.
+trás**. A resposta aparece no toque em "Mostrar".
 
 | Tipo | |
 |---|---|

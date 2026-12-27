@@ -36,8 +36,9 @@ elemento próprio.
 duas. A decisão é de quem compõe, que tem o Léxico à mão; o renderizador não decide nada.
 
 **Por que as frases ficam num lugar só.** Cada dia declara apenas `upTo`: quantas das
-frases ele lê. Segunda `upTo: 3`, terça `5`, e assim por diante até `13` no sábado e no
-domingo. A invariante 11 — cada dia repete o anterior palavra por palavra — deixa de
+frases já entraram. Segunda `upTo: 3`, terça `6`, e assim por diante até `18` no sábado e no
+domingo. A página mostra o capítulo do dia e recolhe os anteriores; no sábado e
+no domingo, mostra tudo. A invariante 12 — a história não muda de um dia para o outro — deixa de
 depender de disciplina e passa a ser impossível de violar: não existe onde escrever uma
 variação. As frases acrescentadas hoje são as que o renderizador marca como novas,
 comparando com o `upTo` do dia anterior.
@@ -58,7 +59,7 @@ renderização:
 | `fix` | não | lista de correções da auditoria mensal — só no cartão de segunda |
 | `setting` | não | uma frase, só quando o cenário não for dedutível |
 | `recall` | não | `{prompts, key, probed}` — o Ἀνάμνησις |
-| `upTo` | sim | quantas frases de `greek.sentences` este dia lê |
+| `upTo` | sim | quantas frases de `greek.sentences` já entraram até este dia |
 | `pt` | sim | o português corrido do texto **daquele dia** |
 | `form` | não | a nota de forma: até três linhas, com a causa, só no dia em que uma forma nova aparece |
 | `sound` | sim | a nota de som, sobre som presente no texto do dia |
@@ -68,7 +69,7 @@ renderização:
 escritos lá. É o que o entregador copia para `probed` no Logbook. Sem Ἀνάμνησις naquele
 dia, o campo `recall` simplesmente não existe — não se escreve um vazio.
 
-A tabela do alfabeto e a linha do check-in são do renderizador, não dos dados: aparecem
+A tabela do alfabeto e o check-in de domingo são do renderizador, não dos dados: aparecem
 em todo cartão de grego sem que ninguém as escreva.
 
 ### Cartão de italiano — `lang: "it"`
@@ -104,10 +105,22 @@ objeto e por que está ali** (se for de outra época ou lugar, diz isso); `cred`
 com autor e licença; `page` é o link da página da foto. Foto sem `cred` e sem `expl` não
 entra (invariante 23): o validador reprova.
 
+`cut` (opcional) é o arquivo do objeto recortado do fundo, gravado por `python3 tools/foto.py recorte`:
+a página o usa no Lembrar e no card da palavra, onde a foto inteira ficaria cortada.
+
+**`head`** e **`cover`** (desde 24/12/2026) — a abertura de cada texto, em `greek` e em cada cartão
+de italiano e de inglês. `head` é `[título na língua do texto, tradução curta]`: `["Al mercato", "No
+mercado"]`; no inglês, a segunda linha também é em inglês (invariante 7). `cover` é a chave de uma
+foto de `media.photos`, a que melhor mostra o assunto, larga e sem texto. A foto de abertura leva
+dois campos a mais, `tone` e `amb`, gravados por `python3 tools/foto.py capa <chave> <tom>`; `pos`
+(opcional, como `"50% 30%"`) diz que parte da foto fica à vista. Dê uma foto a cada texto da semana,
+também ao de sábado.
+**`greek.place`** — "Onde a história acontece": `{base, photos: [{foto, t, x}]}`. `base` é um lugar de
+`page/lugares.json` (hoje só `atica`), com relevo, satélite, pontos e traçados já prontos; `photos`
+são fotos de `media.photos`, de escavação ou do lugar, com título e duas ou três frases. Lugar novo se
+descreve em `page/lugares.json` e se desenha com `tools/relevo.py`.
 **`greek.pt`** — lista com a **tradução corrida de cada frase**, na ordem de `greek.sentences` (uma
-por frase). A página a mostra acima de cada frase, no lugar da glosa palavra a palavra, e o botão de
-apoio a esconde. Sem `greek.pt`, a página volta ao desenho antigo (glosa por palavra e "Em
-português corrido" no fim). O `pt` de cada dia continua obrigatório.
+por frase). A página a mostra acima de cada frase: aberta nas novas, desfocada nas já lidas. O `pt` de cada dia continua obrigatório.
 **`greek.glossary`** — `{forma: [glosa, transliteração]}` de **toda** palavra do texto, até
 as que já perderam o apoio (`null` nas frases). É o que o card ao toque mostra. O validador
 reprova palavra sem apoio que falte aqui.
@@ -160,8 +173,9 @@ Sem `scale` a linha só mostra a ordem e cada item traz `x` de 0 a 1.
 5. Todo cartão de grego tem `sound`; todo `register` está preenchido.
 6. `form` é curta; `curio` termina com a fonte; `fix` só na segunda.
 7. No italiano, todo número em algarismos é seguido do extenso entre parênteses.
-8. Toda mídia citada existe em `docs/` e toda foto tem `cred` e `expl`.
-9. Toda palavra sem apoio tem entrada em `greek.glossary` (se ele existir).
+8. `head` e `cover` em cada texto; a foto de abertura tem `tone` e `amb`.
+9. Toda mídia citada existe em `docs/` e toda foto tem `cred` e `expl`.
+10. Toda palavra sem apoio tem entrada em `greek.glossary` (se ele existir).
 
 Campos novos e opcionais não mudam o número do `schema`: um pacote antigo continua
 válido. O número sobe quando um campo muda de sentido ou passa a ser obrigatório.

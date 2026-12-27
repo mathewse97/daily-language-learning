@@ -25,6 +25,17 @@ a foto mostra e por que ela está ali. O crédito já vem preenchido.
       — como met-folha, mas na Wikimedia Commons (só licenças aceitas); imprime título, licença e autor
         de cada miniatura. Escolhido o arquivo, use `commons "<título>" <chave>`.
 
+  python3 tools/foto.py capa cupola terracota
+      — prepara uma foto de `media.photos` para abrir um texto (`cover`): grava nela o tom da
+        página (terracota, lima, azul, ouro, mar, rosa) e a luz de fundo (`amb`, 24 px).
+
+  python3 tools/foto.py recorte PASTA_DO_MODELO uvas atena ...
+      — recorta o objeto do fundo e grava docs/media/<chave>_rec.webp e o campo `cut` da foto; a página
+        usa o recorte no Lembrar e no card da palavra, e a foto inteira na tela cheia. Só serve para
+        objeto sobre fundo liso (peça de museu): se a imagem for uma cena, avisa e não recorta. Precisa
+        de numpy, Pillow, onnxruntime e do modelo isnet-general-use.onnx, das releases de
+        github.com/danielgatis/rembg. Cerca de 1 s por foto.
+
 Wikimedia limita pedidos seguidos (HTTP 429, retry-after de poucos segundos): o script espera 5 s
 entre pedidos à Wikimedia e, se mesmo assim cair em 429, espera e repete.
 """
@@ -181,7 +192,65 @@ def commons_folha(buscas: list, destino: pathlib.Path):
     print("folha:", destino)
 
 
+TONS = ("terracota", "lima", "azul", "ouro", "mar", "rosa")
+
+
+def capa(chave: str, tom: str) -> None:
+    """Grava `tone` e `amb` na foto; a página tira daí a cor de destaque e a luz de fundo."""
+    import base64
+    if tom not in TONS:
+        raise SystemExit("tom desconhecido; use " + ", ".join(TONS))
+    arq = ROOT / "state" / "week.json"
+    w = json.loads(arq.read_text(encoding="utf-8"))
+    f = w["media"]["photos"][chave]
+    mini = subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(OUT / f["file"]), "-vf",
+                           "scale=24:-2,sidedata=mode=delete", "-q:v", "6", "-f", "mjpeg", "-"], capture_output=True, check=True).stdout
+    f["tone"], f["amb"] = tom, "data:image/jpeg;base64," + base64.b64encode(mini).decode()
+    arq.write_text(json.dumps(w, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(chave, tom, len(f["amb"]), "caracteres")
+
+
+def recorte(modelo: pathlib.Path, chaves: list) -> None:
+    import numpy as np
+    import onnxruntime as ort
+    from PIL import Image, ImageFilter
+    s = ort.InferenceSession(str(modelo / "isnet-general-use.onnx"), providers=["CPUExecutionProvider"])
+    arq = ROOT / "state" / "week.json"
+    w = json.loads(arq.read_text(encoding="utf-8"))
+    for k in chaves:
+        f = w["media"]["photos"][k]
+        im = Image.open(OUT / f["file"]).convert("RGB")
+        a = np.asarray(im.resize((1024, 1024), Image.LANCZOS)).astype("f4")
+        o = s.run(None, {s.get_inputs()[0].name: (a / a.max() - .5).transpose(2, 0, 1)[None]})[0][0, 0]
+        o = (o - o.min()) / (o.max() - o.min())
+        borda = np.concatenate([o[:12].ravel(), o[-12:].ravel(), o[:, :12].ravel(), o[:, -12:].ravel()])
+        g = a.mean(2)
+        relevo = np.abs(np.diff(g, axis=0))[:, :-1] + np.abs(np.diff(g, axis=1))[:-1]
+        fundo = float(relevo[o[:-1, :-1] < .05].mean())          # fundo de estúdio é liso; o de uma cena, não
+        if (borda > .5).mean() > .06 or not .04 < (o > .5).mean() < .8 or fundo > 5:
+            print(f"{k}: parece uma cena, não um objeto (fundo {fundo:.1f}); fica a foto inteira")
+            continue
+        m = Image.fromarray((np.clip((o - .12) / .76, 0, 1) * 255).astype("u1")).resize(im.size, Image.LANCZOS)
+        m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(.6))   # tira o halo do fundo claro
+        r = im.convert("RGBA")
+        r.putalpha(m)
+        r = r.crop(m.point(lambda v: 255 * (v > 24)).getbbox())
+        r.thumbnail((720, 720), Image.LANCZOS)
+        r.save(OUT / f"{k}_rec.webp", quality=84, method=6)
+        f["cut"] = f"{k}_rec.webp"
+        if "CC BY" in f["cred"] and "Fundo removido" not in f["cred"]:
+            f["cred"] += " Fundo removido no card."
+        print(k, f"fundo {fundo:.1f}", r.size, (OUT / f["cut"]).stat().st_size // 1000, "kB")
+    arq.write_text(json.dumps(w, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
+    if len(sys.argv) >= 4 and sys.argv[1] == "recorte":
+        recorte(pathlib.Path(sys.argv[2]), sys.argv[3:])
+        return 0
+    if len(sys.argv) == 4 and sys.argv[1] == "capa":
+        capa(sys.argv[2], sys.argv[3])
+        return 0
     if len(sys.argv) >= 3 and sys.argv[1] == "commons-busca":
         for b in sys.argv[2:]:
             print(f"[{b}]", flush=True)

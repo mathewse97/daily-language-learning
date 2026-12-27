@@ -6,7 +6,7 @@
 >
 > Formato de uma linha: `data | GR | IT | EN | misses | frases` — notas de 1 a 5, `misses` é a
 > lista de itens não recordados, separada por vírgula, ou `—`; `frases` (desde 18/10/2026) é
-> quantas das 13 frases do sábado ele entendeu com o apoio escondido, 0 a 13, ou `—`. As
+> quantas das 13 frases do sábado ele entendeu com o apoio escondido, 0 a 13, ou `—` (0 a 18 desde a semana 16). As
 > linhas antigas não têm a coluna.
 > Escala em `OPERATIONS.md`.
 
@@ -25,6 +25,7 @@ FORMAT: data | gr | it | en | misses | frases
 2026-12-06 | 4 | 4 | 4 | devono; ἀμπέλου (marcada no card) | 10
 2026-12-13 | 3 | 4 | 4 | εἰς (+ac), ἡ ἄμπελος, il trionfo, la cava, la fermata | 13
 2026-12-20 | 3 | 3 | 3 | εἰς (+ac), la fermata, la cava | 10
+2026-12-27 | 4 | 4 | 4 | — | 12
 ```
 
 A linha de 04/10 tem `—` em misses porque eles não foram anotados, não porque não houve:
@@ -55,6 +56,8 @@ A linha de 06/12 é da semana 12 (30/11–06/12), com os sete dias lidos (seg a 
 A linha de 13/12 é da semana 13 (07/12–13/12), com seis dias lidos (seg a sáb) e 13 das 13 frases no sábado 12/12. Notas GR 3 · IT 4 · EN 4: progressão normal. Não vieram: εἰς (+ac) e ἡ ἄμπελος (testadas na semana e falhadas) e, em italiano, il trionfo, la cava e la fermata (sem caixa). Nenhuma palavra marcada no card.
 
 A linha de 20/12 é da semana 14 (14/12–20/12), com os sete dias lidos (seg a dom) e 10 das 13 frases no sábado 19/12. Notas GR 3 · IT 3 · EN 3: ritmo mantido. Não vieram: εἰς (+ac), testada e falhada pela terceira vez, e, em italiano, la fermata e la cava (sem caixa). Nenhuma palavra marcada no card.
+
+A linha de 27/12 é da semana 15 (21/12–27/12), com os sete dias lidos (seg a dom) e 12 das 13 frases no sábado 26/12. Notas 4·4·4: progressão normal. Nenhuma palavra ficou sem vir, nem foi marcada no card: εἰς, que tinha falhado três vezes, veio.
 
 Semanas sem linha são semanas sem check-in. O planejador aplica a regra conservadora
 nesses casos e nunca preenche o que não recebeu.
