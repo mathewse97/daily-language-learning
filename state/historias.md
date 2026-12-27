@@ -6,47 +6,6 @@ repete outra (invariante 12). `python3 build.py --arquivar` acrescenta a semana 
 
 As semanas 1 a 7 são anteriores ao histórico deste repositório e não foram reconstruídas.
 
-## Rascunho da semana 16 · A disputa de Atena e Posídon
-
-Enredo, já com o ajuste pedido por Mathews em 24/12 (Cécrope é apresentado antes de agir):
-Cloé pergunta por que a oliveira é de Atena, e Melita conta. Posídon e Atena amam a mesma terra.
-Cécrope, o rei dali, pergunta quem traz o melhor presente. Posídon golpeia o chão e dá um mar:
-assombroso, mas ninguém vive dele. Atena planta a oliveira, que dá fruto e azeite. O rei decide por
-Atena, e Posídon não gosta. Nícias viu essa história no templo, em Atenas; Cloé come a azeitona.
-
-Palavras novas: ὁ βασιλεύς (só nominativo), παίει, ἡ θάλαττα, φυτεύει. Nomes novos: Ποσειδῶν e
-Κέκροψ (só nominativo). Estreiam do inventário-semente: ἡ χώρα, ἡ γῆ, δεινός, ἰσχυρός, νῦν.
-
-Segunda
-- Ὁ Νικίας καὶ ἡ Χλόη τὴν ἐλαίαν ὁρῶσιν. — Nícias e Cloé olham a oliveira.
-- Ἡ Χλόη ἐρωτᾷ· τί ἡ ἐλαία τῆς Ἀθηνᾶς ἐστιν; — Cloé pergunta: por que a oliveira é de Atena?
-- Ἡ Μέλιττα λέγει· ὁ μῦθος παλαιός ἐστιν. — Melita diz: a história é antiga.
-
-Terça
-- Ὁ Ποσειδῶν καὶ ἡ Ἀθηνᾶ τὴν χώραν φιλοῦσιν. — Posídon e Atena amam a mesma terra.
-- Ὁ Κέκροψ τῆς χώρας βασιλεύς ἐστιν. — Cécrope é o rei da terra.
-- Ὁ βασιλεὺς ἐρωτᾷ· τίς τὸ ἀγαθὸν δῶρον φέρει; — O rei pergunta: quem traz o presente bom?
-
-Quarta
-- Ὁ Ποσειδῶν ἰσχυρός ἐστιν, καὶ τὴν γῆν παίει. — Posídon é forte, e golpeia a terra.
-- Νῦν ἡ γῆ θάλατταν ἔχει. — Agora a terra tem um mar.
-- Ἡ θάλαττα δεινή ἐστιν, ἀλλ’ οὐκ ἀγαθή. — O mar é assombroso, mas não é bom.
-
-Quinta
-- Ἡ Ἀθηνᾶ τὴν γῆν οὐ παίει, ἀλλὰ τὴν ἐλαίαν φυτεύει. — Atena não golpeia a terra: planta a oliveira.
-- Ἡ ἐλαία μικρά ἐστιν, καὶ ὁ Ποσειδῶν οὐ θαυμάζει. — A oliveira é pequena, e Posídon não se impressiona.
-- Ἀλλὰ τὸ δένδρον τὸν καρπὸν καὶ τὸ ἔλαιον φέρει. — Mas a árvore dá o fruto e o azeite.
-
-Sexta
-- Ὁ βασιλεὺς τὴν θάλατταν καὶ τὴν ἐλαίαν ὁρᾷ. — O rei olha o mar e a oliveira.
-- Ὁ Κέκροψ λέγει· τὸ δῶρον τῆς Ἀθηνᾶς ἀγαθόν ἐστιν. — Cécrope diz: o presente de Atena é bom.
-- Ἡ χώρα τῆς Ἀθηνᾶς ἐστιν, καὶ ὁ Ποσειδῶν οὐ χαίρει. — A terra fica com Atena, e Posídon não gosta.
-
-Sábado
-- Ὁ Νικίας λέγει· ἐν ταῖς Ἀθήναις ὁ ναὸς τὸν μῦθον ἔχει. — Nícias diz: em Atenas, o templo conta essa história.
-- Νῦν ἡ Χλόη τὴν ἐλαίαν θαυμάζει. — Agora Cloé admira a oliveira.
-- Τὸν καρπὸν ἐσθίει, καὶ λέγει· ἡ θάλαττα οὐκ ἀγαθή ἐστιν. — Ela come a azeitona e diz: o mar não é bom.
-
 ## Semana 8 · Argos e Odisseu
 
 Ἡ Χλόη τὸν Ἄργον ὁρᾷ. | Cloé vê Argos. | ὁράω
@@ -158,3 +117,19 @@ Sábado
 Ὁ Νικίας πρὸς τὴν οἰκίαν βαδίζει. | Nícias caminha para casa. | βαδίζω οἰκία πρός
 Ἡ Μέλιττα καὶ ἡ Χλόη τὸν Νικίαν ὁρῶσιν, καὶ χαίρουσιν. | Melita e Cloé veem Nícias e se alegram. | χαίρω ὁράω
 Ὁ Νικίας λέγει· ὁ ναὸς τῆς Ἀθηνᾶς καλός ἐστιν. | Nícias diz: o templo de Atena é bonito. | εἰμί καλός λέγω ναός
+
+## Semana 15 · A oliveira de Atena
+
+Ἡ ἐλαία δένδρον ἐστίν. | A oliveira é uma árvore. | δένδρον εἰμί ἐλαία
+Ὁ Νικίας εἰς τὸν ἀγρὸν βαδίζει. | Nícias caminha para o campo. | βαδίζω εἰς ἀγρός
+Ὁ Δᾶος τὸν καρπὸν τῆς ἐλαίας ἔχει. | Daos tem o fruto da oliveira. | καρπός ἐλαία ἔχω
+Ὁ καρπὸς μικρός ἐστιν, ἀλλὰ καλός. | O fruto é pequeno, mas é bom. | εἰμί καλός καρπός μικρός
+Ὁ Νικίας τὸν καρπὸν ὁρᾷ, καὶ χαίρει. | Nícias vê o fruto e se alegra. | καρπός χαίρω ὁράω
+Ὁ Δᾶος τὸν καρπὸν εἰς τὴν οἰκίαν φέρει. | Daos leva o fruto para casa. | εἰς καρπός οἰκία φέρω
+Ἡ Μέλιττα τὸ ἔλαιον ἔχει. | Melita tem o azeite. | ἔλαιον ἔχω
+Ἡ ἐλαία τῆς Ἀθηνᾶς δῶρόν ἐστιν. | A oliveira é um presente de Atena. | δῶρον εἰμί ἐλαία
+Ὁ Σῖμος τὸν οἶνον τῆς ἀμπέλου καὶ τὸ ἔλαιον ἐν τῇ ἀγορᾷ ἔχει. | Simo tem na ágora o vinho da vinha e o azeite. | οἶνος ἀγορά ἄμπελος ἐν ἔλαιον ἔχω
+Ὁ Νικίας πρὸς τὸν Σῖμον βαδίζει, καὶ τὸ ἔλαιον φέρει. | Nícias caminha em direção a Simo e leva o azeite. | βαδίζω πρός φέρω ἔλαιον
+Ὁ Δᾶος καὶ ὁ Νικίας ἐν Ἀχαρναῖς πονοῦσιν. | Daos e Nícias trabalham em Acarnas. | πονέω ἐν
+Ἡ Χλόη τὸν ἄρτον καὶ τὸ ἔλαιον ἐσθίει, καὶ χαίρει. | Cloé come o pão e o azeite, e se alegra. | χαίρω ἄρτος ἐσθίω ἔλαιον
+Ὁ Νικίας λέγει· ἡ ἐλαία τῆς Ἀθηνᾶς ἐστιν. | Nícias diz: a oliveira é de Atena. | εἰμί λέγω ἐλαία

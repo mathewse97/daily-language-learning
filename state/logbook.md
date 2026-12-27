@@ -15,17 +15,17 @@ Campos e contrato em `STATE_SCHEMA.md`.
 UPDATED: 2026-12-26
 DAY: 109
 STREAK: 0
-LAST_REPORT: 2026-12-20 GR3 IT3 EN3
+LAST_REPORT: 2026-12-27 GR4 IT4 EN4
 probed: —
 
 [GREEK]
 phase: 2
-lesson: 27 — semana 15 (texto novo, cresce 3 → 13 frases)
+lesson: 28 — semana 16 (uma história em capítulos de 3 frases, 18 no sábado)
 apoio: por FORMA desde 04/10 — forma nova de palavra conhecida volta a ter glosa
   ([GR-FORMA] no léxico); exp do lema governa só o teste. Nota de forma, curiosidade
   e "Quem é quem" no cartão (RULES 14)
 setting: Ἀχαρναί, 432 a.C.
-words: 89 — novas na semana 15: ἡ ἐλαία e τὸ ἔλαιον; τὸ δένδρον vem do inventário-semente
+words: 93 — novas na semana 16: ὁ βασιλεύς, παίει, ἡ θάλαττα, φυτεύει; do inventário-semente, ἡ χώρα, ἡ γῆ, δεινός, ἰσχυρός, νῦν
 unlocked: presente ativo 3sg/3pl (-ουσι(ν) explicado na semana 5 e retomado na 6);
   artigo; 1ª/2ª decl. nom./ac.; plural nom. masc. (οἱ θεοί) e neutro em -α (τὰ ὀστᾶ),
   explicados em nota de forma; ἐν+dat. como bloco; πατήρ/μήτηρ só nom., como bloco;
@@ -33,43 +33,43 @@ unlocked: presente ativo 3sg/3pl (-ουσι(ν) explicado na semana 5 e retomado
   τοῦ Κλεισθένους) e feminino (τῆς Μελίττης, τῆς ἀμπέλου); ἡ ὁδός e ἡ ἄμπελος, femininas em -ος;
   genitivo de τράγος, ἑορτή e Διόνυσος (τοῦ τράγου, τῆς ἑορτῆς, τοῦ Διονύσου);
   genitivo de Νικίας e de Ἀθηνᾶ (τοῦ Νικίου, τῆς Ἀθηνᾶς); 3pl de verbo contrato (ὁρῶσιν); genitivo de ἐλαία
-  (τῆς ἐλαίας, -α depois de ι); εἰς τὸν ἀγρόν; dois sujeitos + verbo no plural (πονοῦσιν)
+  (τῆς ἐλαίας, -α depois de ι); εἰς τὸν ἀγρόν; dois sujeitos + verbo no plural (πονοῦσιν); semana 16: τί = por quê?;
+  -εύς (ὁ βασιλεύς, só nom.); elisão e οὐκ (ἀλλ’ οὐκ); feminino do adjetivo em -α ou -η; acusativo τὴν θάλατταν
 cast: Κλεισθένης, Μέλιττα, Νικίας, Χλόη, Δᾶος, Σῖμος, Ἄργος; reais ou míticos, só em cena
-  pontual: Δημήτηρ (semana 9), Διόνυσος (13, só o altar), Ἀθηνᾶ (14 o templo, 15 a oliveira), Ὀδυσσεύς (8), Σωκράτης (7), Προμηθεύς e Ζεύς (6)
-recent: Odisseu e Argos (semana 8); o grão e Deméter (9); a oferenda (10); Simo na ágora (11);
-  Simo volta com uma lamparina (12); a festa de Dioniso em Acarnas (13); um dia em Atenas (14); a colheita da azeitona e a oliveira de Atena (15)
-weak: εἰς (+ac), `missed` em 20/12 pela terceira vez (caixa 1, due 21/12); ἡ ἄμπελος voltou à caixa 2; voltam no texto e no Ἀνάμνησις
-gate: 3 sábados seguidos com ≥10 das 13 frases entendidas, com o apoio escondido (coluna
-  `frases` do checkin_log). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11.
+  pontual: Δημήτηρ (semana 9), Διόνυσος (13, só o altar), Ἀθηνᾶ (14 o templo, 15 a oliveira, 16), Ποσειδῶν e Κέκροψ (16), Ὀδυσσεύς (8), Σωκράτης (7), Προμηθεύς e Ζεύς (6)
+recent: Simo volta com uma lamparina (12); a festa de Dioniso em Acarnas (13); um dia em Atenas (14); a colheita da azeitona (15);
+  a disputa de Atena e Posídon (16) — todas em state/historias.md
+weak: εἰς (+ac) veio em 26/12 depois de três falhas (caixa 2, due 30/12): continua no texto e no Ἀνάμνησις da semana 16
+gate: 3 sábados seguidos com 3/4 das frases entendidas, com o apoio escondido (coluna
+  `frases` do checkin_log; são 18 desde a semana 16). Fase 1 cumprida: 13, 10, 10 e 12 das 13; fase 2 aberta em 22/11.
   Portão da fase 2: particípio presente sem glosa em 2 textos seguidos
-next: semana 16: a disputa de Atena e Posídon (rascunho em state/historias.md; ajustar ao check-in
-  da semana 15); ὅτι só depois
+next: semana 17: outra história com pergunta, disputa e desfecho (courses/GREEK_COURSE.md); γάρ ou ὅτι, se a nota for ≥4
 
 [ITALIAN]
 phase: 1
-lesson: 19 — semana 15: Florença e a cúpula (seg) / mercado, diálogo (qua) / Taranto (sex)
+lesson: 20 — semana 16: Castel Sant'Angelo (seg) / pensão, diálogo (qua) / Bronzes de Riace (sex)
 unlocked: artigos; preposições articuladas (nel/dal/sul/del/al); essere e avere completos;
   presente regular (-are, -ere, -ire); andare, venire, fare, potere, volere, dovere; in/a/di + artigo
   (nel, nella, nei, alla, della, al); di + artigo no plural (dei, delle); il ponte masculino;
   nessuno sem non; gli/i; da + cidade; chi = quem; clítico mi; ogni + singular; solo = só; un etto / mezzo chilo + di;
-  anche a Lei
-recent: Ravenna, bar e Verona (semana 11); Foro, Coliseu (direções) e Palio (12); Bolonha, tempo e Nápoles (13); Matera, estação e Agrigento (14); Florença, mercado e Taranto (15)
-weak: la fermata, la cava: não vieram em 19/12 (il trionfo saiu da lista)
+  anche a Lei; la/lo antes do verbo (la vuole, nessuno lo sa); dalle… alle… com horas
+recent: Ravenna, bar e Verona (semana 11); Foro, Coliseu (direções) e Palio (12); Bolonha, tempo e Nápoles (13); Matera, estação e Agrigento (14); Florença, mercado e Taranto (15); Castel Sant'Angelo, pensão e Riace (16)
+weak: —
 gate: artigos + preposições articuladas sem erro em 2 produções
-next: diálogo na quarta: 16 pensão, depois restaurante (padaria, se couber)
+next: diálogo na quarta: 17 restaurante (padaria, se couber)
 
 [ENGLISH]
-register_last: public writing
-lesson: 20 — semana 15, ritmo normal (nota 3): portão de parque nacional (ter) / correio e ZIP code
-  (qui) / estudo de caso público que abre pelo resultado (sáb)
+register_last: client-facing
+lesson: 21 — semana 16, progressão normal (nota 4): estrada fechada no Wyoming (ter) / véspera de Ano-Novo
+  no Tennessee (qui) / cobrar uma página extra (sáb)
 topics_done: hierarquia visual; API de componente; acessibilidade; escaneabilidade;
   handoff; estudo de caso; pricing e scoping; design tokens; teste de usabilidade;
   rationale ao cliente; crítica assíncrona; problema no estudo de caso; rodada de revisões;
   pedir feedback; bio de portfólio; dizer não ao cliente; propor componente; resultados;
-  layout fluido; movimento; mensagens de erro; relatório de bug; estudo de caso público; vida nos EUA (loja, camping, restaurante, pesca, diner, trilha, loja de moscas, posto, parque nacional, correio)
-collocations: 190
+  layout fluido; movimento; mensagens de erro; relatório de bug; estudo de caso público; vida nos EUA (loja, camping, restaurante, pesca, diner, trilha, loja de moscas, posto, parque nacional, correio, motel, Ano-Novo); preço de trabalho extra
+collocations: 205
 weak: —
-next: novo tópico; seguir rotação client/async/public (próximo: client-facing); 5 colocações por texto
+next: novo tópico; seguir rotação client/async/public (próximo: async); 5 colocações por texto
 
 [SISTEMA]
 (sem campos — planner_enabled e planner_must_return_by eram do arranjo de tarefa
@@ -77,6 +77,8 @@ agendada anterior e não se aplicam mais; ver "Pendências registradas")
 ```
 
 ## Pendências registradas
+
+**27/12 · check-in da semana 15 consumido; semana 16 composta.** Notas GR 4 · IT 4 · EN 4; sete dias lidos; **12 das 13 frases** do sábado; nenhuma palavra ficou sem vir. A semana 16 estreia a página nova e os capítulos de três frases (reconciliações de 24/12 em RULES.md): a disputa de Atena e Posídon em grego; Castel Sant'Angelo, uma pensão e os Bronzes de Riace em italiano; uma estrada fechada no Wyoming, a véspera de Ano-Novo no Tennessee e o preço de uma página extra em inglês. **Só entra no `main` depois do pacote de domingo 27/12 e com o "sim" de Mathews** (PR #17). O texto da semana 12, já lido, saiu com um acento a corrigir na auditoria: `Μελίττης ἐστιν` devia ser `Μελίττης ἐστίν`.
 
 **20/12 · check-in da semana 14 consumido; semana 15 composta.** Notas GR 3 · IT 3 · EN 3; sete dias lidos; **10 das 13 frases** do sábado. Não vieram: εἰς (+ac), pela terceira vez (caixa 1, volta duas vezes no texto da semana 15), e, em italiano, la fermata e la cava. Nenhuma palavra marcada no card. A semana 15 é a colheita da azeitona (ἡ ἐλαία, τὸ ἔλαιον), com Florença, o mercado (um etto) e Taranto no italiano e, no inglês, o portão de um parque nacional, o correio e um estudo de caso público. Antes disso, o visualizador de fotos ganhou três jeitos de fechar (arrastar para baixo, tocar fora, botão Voltar; PR #14). **A semana 15 só entra no `main` depois do pacote de domingo (20/12).**
 
