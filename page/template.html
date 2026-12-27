@@ -133,7 +133,9 @@ h2{font:500 28px/1.1 var(--grego);letter-spacing:-.02em;margin:56px 0 16px}
 .som{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:center}
 .som .hd{grid-column:1/-1}
 .som .L{font:500 84px/.95 var(--grego);color:var(--ac2);display:flex;gap:10px;align-items:baseline}
+.som .duas{font-size:56px;gap:8px}
 .som .L span{font-size:44px;color:var(--soft)}
+.som .duas span{font-size:30px}
 .som button{margin-top:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:14px;background:var(--v);font:500 18px var(--grego)}
 .som button svg{width:18px}
 .lugar{margin-inline:calc(50% - 50vw);position:relative;max-width:100vw;overflow:hidden}
@@ -547,7 +549,7 @@ function forma(h) {
 }
 function som(h) {
   const g = [...h.matchAll(/<span class="gi">(.*?)<\/span>/g)].map(x => x[1]), p = g[1] && D.pal[chave(g[1])], L = g[0] || '';
-  const letra1 = L && [...L].length <= 3 ? `<div class="L" lang="grc">${E(L)}<span>${E(maius(L))}</span></div>` : '';
+  const letra1 = L && [...L].length <= 3 ? `<div class="L${[...L].length > 1 ? ' duas' : ''}" lang="grc">${E(L)}<span>${E(maius(L))}</span></div>` : '';
   return `<div class="cx som ${letra1 ? '' : 'so1'}"><div class="hd">Som</div>${letra1}<div><p>${R(h)}</p>${p && p.a ? `<button data-a="clip" data-v="${p.a}" lang="grc">${IC.vol}${E(p.f)}</button>` : ''}</div></div>`;
 }
 // sábado: as treze sem apoio nenhum; a contagem é só uma medição
@@ -748,7 +750,7 @@ function pos(rola) {
 function fecha() { const p = $('#pop'); if (p.hidden) return; p.hidden = true; $$('.ab').forEach(e => e.classList.remove('ab')); alvo = null; ve(); }
 const im = k => k && D.fotos[k] ? `<button class="ft" data-a="lupa" data-v="${E(k)}" aria-label="Ampliar a foto">${figura(k, 'peq')}</button>` : '';
 const bEsq = k => `<button data-a="esq" data-v="${E(k)}" aria-pressed="${!!M.fail[k]}">${M.fail[k] ? IC.flagc : IC.flag}Esqueci</button>`;
-const letras = f => `<div class="mai" lang="grc" aria-label="Em maiúsculas: ${E(maius(f))}">${[...f.normalize('NFC')].map(c => `<span>${E(maius(c))}<i>${E(c)}</i></span>`).join('')}</div>`;
+const letras = f => `<div class="mai" lang="grc" aria-label="Em maiúsculas: ${E(maius(f))}">${[...f.normalize('NFC')].filter(c => /\p{L}/u.test(c)).map(c => `<span>${E(maius(c))}<i>${E(c)}</i></span>`).join('')}</div>`;
 function pal(k, e) {
   const p = D.pal[k], i = +e.dataset.i, j = +e.dataset.j, m = w => D.pal[w[1]].l[0] === p.l[0] && D.pal[w[1]].l[1] === p.l[1];
   const on = p.l[1] === 'artigo' ? [] : D.s.slice(0, dia().gr.upTo).map((s, a) => [s, a]).filter(([s, a]) => a !== i && s.w.some(m));
