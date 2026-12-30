@@ -12,11 +12,11 @@
 Campos e contrato em `STATE_SCHEMA.md`.
 
 ```
-UPDATED: 2026-12-29
-DAY: 112
+UPDATED: 2026-12-30
+DAY: 113
 STREAK: 0
 LAST_REPORT: 2026-12-27 GR4 IT4 EN4
-probed: εἰς (+ac), ἐσθίει, ἐν τῷ ἀγρῷ, ὁ βωμός
+probed: χαίρει, ἐν τῷ ἀγρῷ, ὁ ἄρτος, εἰς (+ac)
 
 [GREEK]
 phase: 2
