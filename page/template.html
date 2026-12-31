@@ -312,6 +312,7 @@ a{color:var(--ac2)}
 .conta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 16px;color:var(--soft)}
 .conta b{display:block;font:500 48px/1.1 var(--grego);color:var(--ink)}
 .cx .chs{margin:10px 0 0}
+.lem .chs{margin:0 0 22px}
 .env{margin:12px 0 10px;display:flex;align-items:center;justify-content:center;gap:9px}
 .env svg{width:20px;height:20px}
 .env:disabled{background:var(--v);color:var(--soft);cursor:default}
@@ -495,13 +496,14 @@ function face(i, volta, verso, passo, n) {
     ? '<div class="acoes"><button class="bt" data-a="marca" data-v="nao">Não lembrei</button><button class="bt p" data-a="marca" data-v="sim">Lembrei</button></div>'
     : '<button class="bt p" data-a="vira">Mostrar</button>'}</section>`;
 }
+const FIM = 'Lembradas de primeira. As outras voltam depois do texto.';
 const cardFim = (tit, num, sub, lista) => `<section class="lem cx"><div class="hd">${tit}${pontos(lista.length, lista.length)}</div><div class="mid"><p class="res">${num}</p><p class="sub">${sub}</p><div class="chs">${lista.map(([k, ok]) => `<span class="${ok ? '' : 'no'}">${ok ? IC.check : IC.flag}${E(limpaK(k))}</span>`).join('')}</div></div><button class="bt" data-a="refaz">Refazer</button></section>`;
 function lembrar() {
   const r = rec(); if (!r) return '';
   const n = r.key.length, i = r.key.findIndex((_, j) => !M.rec[rk(j)]);
   if (i >= 0) return face(i, 0, virada, i, n);
   const L = r.key.map((k, j) => [k, M.rec[rk(j)][0] === 'sim']), ok = L.filter(x => x[1]).length;
-  return cardFim(S.l === 'it' ? 'Ripasso' : 'Lembrar', `${ok} de ${n}`, ok < n ? 'Lembradas de primeira. As outras voltam depois do texto.' : 'Lembradas de primeira.', L);
+  return cardFim(S.l === 'it' ? 'Ripasso' : 'Lembrar', `${ok} de ${n}`, ok < n ? FIM : 'Lembradas de primeira.', L);
 }
 // a palavra que não veio volta uma vez, depois do texto: conferir logo não é o mesmo que lembrar mais tarde
 function voltam() {
@@ -514,7 +516,8 @@ function voltam() {
 function mede() {
   const c = $('main .c'), r = rec(); if (!c || !r) return;
   const m = document.createElement('div'); m.className = 'medida'; m.style.width = c.clientWidth + 'px';
-  m.innerHTML = r.key.map((_, i) => face(i, 0, 0, i, r.key.length) + face(i, 0, 1, i, r.key.length)).join('');
+  m.innerHTML = r.key.map((_, i) => face(i, 0, 0, i, r.key.length) + face(i, 0, 1, i, r.key.length)).join('')
+    + cardFim('Lembrar', '0', FIM, r.key.map(k => [k, 0]));
   B.append(m); const a = Math.max(...[...m.children].map(e => e.offsetHeight)); m.remove();
   B.style.setProperty('--lh', a + 'px');
 }
