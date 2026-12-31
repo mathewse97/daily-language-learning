@@ -313,6 +313,13 @@ a{color:var(--ac2)}
 .conta b{display:block;font:500 48px/1.1 var(--grego);color:var(--ink)}
 .cx .chs{margin:10px 0 0}
 .lem .chs{margin:0 0 22px}
+.lem .sub{font:400 21px/1.35 var(--grego);letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.lem .res+.sub{margin-top:2px}
+.dica{display:flex;align-items:center;gap:9px;font-size:14.5px;line-height:1.4;color:var(--soft);margin:-8px 0 22px}
+.lem .sub+.dica{margin-top:-14px}
+.dica .gi{line-height:1}
+.dica svg{flex:none;width:18px;height:18px;color:var(--ac2)}
+p{text-wrap:pretty}
 .env{margin:12px 0 10px;display:flex;align-items:center;justify-content:center;gap:9px}
 .env svg{width:20px;height:20px}
 .env:disabled{background:var(--v);color:var(--soft);cursor:default}
@@ -386,6 +393,7 @@ const IC = {
   flagc:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 5a1 1 0 0 1 .3 -.714a6 6 0 0 1 8.213 -.176l.351 .328a4 4 0 0 0 5.272 0l.249 -.227c.61 -.483 1.527 -.097 1.61 .676l.005 .113v9a1 1 0 0 1 -.3 .714a6 6 0 0 1 -8.213 .176l-.351 -.328a4 4 0 0 0 -5.136 -.114v6.552a1 1 0 0 1 -1.993 .117l-.007 -.117v-16z"/></svg>',
   vol:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8a5 5 0 0 1 0 8"/><path d="M17.7 5a9 9 0 0 1 0 14"/><path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/></svg>',
   sol:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg>',
+  volta:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4"/><path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4"/></svg>',
   mic:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 2m0 3a3 3 0 0 1 3 -3h0a3 3 0 0 1 3 3v5a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3z"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M8 21l8 0"/><path d="M12 17l0 4"/></svg>',
   copia:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z"/><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"/></svg>',
   menos:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0"/></svg>',
@@ -491,33 +499,33 @@ function face(i, volta, verso, passo, n) {
   const f = gr && !t && !GREGO.test(q) && (acha(k) || {}).ph, lang = x => GREGO.test(x) ? ' lang="grc"' : '';
   const pequeno = [...k].length > 8 ? ' m' : '';
   return `<section class="lem cx" data-i="${i}"><div class="hd">${volta ? 'De novo' : S.l === 'it' ? 'Ripasso' : 'Lembrar'}${pontos(passo + 1, n)}</div><div class="mid">${verso
-    ? `<p class="res${pequeno}"${lang(k)}>${E(k)}</p><p class="sub"${lang(q)}>${E(q)}${t && t !== 'en' ? '. O que vem depois fica na forma do objeto.' : ''}</p>${t ? cenas(t) : ''}`
+    ? `<p class="res${pequeno}"${lang(k)}>${E(k)}</p><p class="sub"${lang(q)}>${E(q)}</p>${t && t !== 'en' ? '<p class="dica">O que vem depois fica na forma do objeto.</p>' : ''}${t ? cenas(t) : ''}`
     : `${t ? `<div class="so">${cena(t)}</div>` : f ? figura(f, 'gde') : ''}<p class="cue"${lang(q)}>${E(q)}</p>`}</div>${verso
     ? '<div class="acoes"><button class="bt" data-a="marca" data-v="nao">Não lembrei</button><button class="bt p" data-a="marca" data-v="sim">Lembrei</button></div>'
     : '<button class="bt p" data-a="vira">Mostrar</button>'}</section>`;
 }
-const FIM = 'Lembradas de primeira. As outras voltam depois do texto.';
-const cardFim = (tit, num, sub, lista) => `<section class="lem cx"><div class="hd">${tit}${pontos(lista.length, lista.length)}</div><div class="mid"><p class="res">${num}</p><p class="sub">${sub}</p><div class="chs">${lista.map(([k, ok]) => `<span class="${ok ? '' : 'no'}">${ok ? IC.check : IC.flag}${E(limpaK(k))}</span>`).join('')}</div></div><button class="bt" data-a="refaz">Refazer</button></section>`;
+const FIM = N => N.length ? `<p class="dica">${IC.volta}<span>${N.length > 1 ? 'As marcadas voltam' : `<span class="gi">${E(limpaK(N[0]))}</span> volta`} depois do texto</span></p>` : '';
+const cardFim = (tit, num, sub, lista, dica = '') => `<section class="lem cx"><div class="hd">${tit}${pontos(lista.length, lista.length)}</div><div class="mid"><p class="res">${num}</p><p class="sub">${sub}</p><div class="chs">${lista.map(([k, ok]) => `<span class="${ok ? '' : 'no'}">${ok ? IC.check : IC.flag}${E(limpaK(k))}</span>`).join('')}</div>${dica}</div><button class="bt" data-a="refaz">Refazer</button></section>`;
 function lembrar() {
   const r = rec(); if (!r) return '';
   const n = r.key.length, i = r.key.findIndex((_, j) => !M.rec[rk(j)]);
   if (i >= 0) return face(i, 0, virada, i, n);
   const L = r.key.map((k, j) => [k, M.rec[rk(j)][0] === 'sim']), ok = L.filter(x => x[1]).length;
-  return cardFim(S.l === 'it' ? 'Ripasso' : 'Lembrar', `${ok} de ${n}`, ok < n ? FIM : 'Lembradas de primeira.', L);
+  return cardFim(S.l === 'it' ? 'Ripasso' : 'Lembrar', `${ok} de ${n}`, 'lembradas de primeira', L, FIM(L.filter(x => !x[1]).map(x => x[0])));
 }
 // a palavra que não veio volta uma vez, depois do texto: conferir logo não é o mesmo que lembrar mais tarde
 function voltam() {
   const r = rec(); if (!r || r.key.some((_, j) => !M.rec[rk(j)])) return '';
   const N = r.key.map((_, j) => j).filter(j => M.rec[rk(j)][0] === 'nao'); if (!N.length) return '';
   const v = N.filter(j => M.rec[rk(j)][1] !== 'sim');
-  return `<div class="volta">${v.length ? face(v[0], 1, virada, N.length - v.length, N.length) : cardFim('De novo', 'Agora sim', 'Você lembrou de todas.', N.map(j => [r.key[j], 1]))}</div>`;
+  return `<div class="volta">${v.length ? face(v[0], 1, virada, N.length - v.length, N.length) : cardFim('De novo', 'Agora sim', 'você lembrou de todas', N.map(j => [r.key[j], 1]))}</div>`;
 }
 // mede todas as faces do dia e fixa a altura pela maior: o botão nunca sai do lugar
 function mede() {
   const c = $('main .c'), r = rec(); if (!c || !r) return;
   const m = document.createElement('div'); m.className = 'medida'; m.style.width = c.clientWidth + 'px';
   m.innerHTML = r.key.map((_, i) => face(i, 0, 0, i, r.key.length) + face(i, 0, 1, i, r.key.length)).join('')
-    + cardFim('Lembrar', '0', FIM, r.key.map(k => [k, 0]));
+    + cardFim('Lembrar', '0', 'lembradas de primeira', r.key.map(k => [k, 0]), FIM(['', '']));
   B.append(m); const a = Math.max(...[...m.children].map(e => e.offsetHeight)); m.remove();
   B.style.setProperty('--lh', a + 'px');
 }
